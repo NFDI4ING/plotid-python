@@ -5,28 +5,28 @@ example workflow for integrating plotIDs
 @author: Richter
 """
 
-# Module einbinden
+#%% Module einbinden
 import sys
 import numpy as np
 from numpy import random
+import h5py as h5
 
-# Pfade hinzufügen
+#%% Pfade hinzufügen
 
 sys.path.append("fcn_core")
 sys.path.append("fcn_help")
                 
 
-# Project ID
+#%% Project ID
 
 ProjectID= "MR01"
 
-#Data
+#%% Daten erzeugen
 x = np.linspace(0,10,100)
 y= random.rand(100) + 2
-dataset1 = [x,y]
-file = open("test_data.py", "w")
-file.write(dataset1)
 
 
+
+#%% figure erstellen
 
 
