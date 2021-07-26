@@ -10,6 +10,7 @@ import sys
 import numpy as np
 from numpy import random
 import h5py as h5
+import matplotlib.pyplot as plt
 
 #%% Pfade hinzufügen
 
@@ -24,9 +25,7 @@ ProjectID= "MR01"
 #%% Daten erzeugen
 x = np.linspace(0,10,100)
 y= random.rand(100) + 2
-
-
-
 #%% figure erstellen
-
+plt.plot(x,y)
+plt.show()
 
