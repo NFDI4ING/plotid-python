@@ -18,19 +18,32 @@ def TagPlot(figs,prefix):
     The ID is placed visual on the figure window and as Tag (Property of figure)
     TagPlot can tag multiple figures at once
     """
-    
+    #%% ID erzeugen
     ID = prefix + '_' +'Test'
+    print(ID)
     
-    # figs.add_subplot(231)
-    #%%
-    b = figs.gca()
-    a = figs.get_axes()
-    print(a,b)
-    figs.set_label('Hallo')
+    #%% Figure um Graphen erweitern
     x = np.linspace(0,10,100)
     y_2 = np.cos(x) +2 
     colors = Colors()
     plt.plot(x,y_2, color= colors.get_rgb('blue'))
+    
+    #%% Figure um Beschriftung x-Achse erweitern
+    plt.xlabel('x-Achse')
+    
+    #%% Textfeld mit ID anlegen
+    # Position bestimmen
+    #aktuelle Achse erhalten
+    
+    # Limits for relative Positioning
+    # plt.text(10, 10, ID)
+    #x_lim = figs.axes.get_xlim()
+    x_lim = plt.xlim()
+    y_lim = plt.ylim()
+    y_mitte = 0.4*(y_lim[1]+y_lim[0])
+    #print(x_lim)
+    #y_lim = 
+    plt.text(x_lim[1], y_mitte, ID, ha='left', rotation=90, wrap=True)
     plt.draw()
     
     # Titel über get Funktion anpassen
@@ -41,5 +54,5 @@ def TagPlot(figs,prefix):
     
     
     
-    
+    #%% Rückgabewerte
     return(figs, ID)
