@@ -11,7 +11,7 @@ import numpy as np
 from numpy import random
 import h5py as h5
 import matplotlib.pyplot as plt
-
+from FST_colors import Colors
 #%% Pfade hinzufügen
 
 sys.path.append("fcn_core")
@@ -25,10 +25,22 @@ ProjectID= "MR01"
 #%% Daten erzeugen
 x = np.linspace(0,10,100)
 y= random.rand(100) + 2
-
 y_2 = np.sin(x) +2 
+
+#%% Daten speichern
+dataset1 = "test_data.npy"
+np.save(dataset1, x,y, y_2)
+
 #%% figure erstellen
-plt.plot(x,y)
-plt.plot(x,y_2)
+
+# Farben
+colors = Colors() # create instance from class
+color_list = colors.get_color_names()
+
+plt.plot(x,y, color= colors.get_rgb('black'))
+plt.plot(x,y_2, color= colors.get_rgb('yellow'))
+
+
+
 plt.show()
 
