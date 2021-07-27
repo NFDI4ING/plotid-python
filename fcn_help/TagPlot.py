@@ -18,6 +18,15 @@ def TagPlot(figs,prefix):
     The ID is placed visual on the figure window and as Tag (Property of figure)
     TagPlot can tag multiple figures at once
     """
+    
+    #%% Eingaben prüfen
+    
+    #%% Schleife zur Erzeugung und Positionierung der IDs
+    
+    for i in range(len(figs)):
+        print(i)
+        
+        
     #%% ID erzeugen
     ID = prefix + '_' +'Test'
     print(ID)
