@@ -43,10 +43,19 @@ color_list = colors.get_color_names()
 # Plot erstellen
 color1 = colors.get_rgb('black')
 color2 = colors.get_rgb('yellow')
-fig = plt.figure()
+#1.Figure
+fig1 = plt.figure()
 plt.plot(x,y, color=color1)
 plt.plot(x,y_2, color= color2)
 plt.draw()
+# 2.Figure
+plt.clf #Figure schließen 
+fig2 = plt.figure()
+plt.plot(x,y, color=color2)
+plt.plot(x,y_2, color= color1)
+plt.draw()
+
+fig = [fig1, fig2]
 
 #print(type(Figure1))
 
@@ -65,6 +74,8 @@ plt.draw()
 # plot taggen
 
 #%% Figure als tiff-Datei abspeichern
-figs.savefig('Test.tiff')
+for i in range(len(figs)):
+    name = "Test"+str(i)+".tiff"
+    figs[i].savefig(name)
 
 

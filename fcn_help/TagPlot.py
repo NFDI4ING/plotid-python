@@ -34,7 +34,6 @@ def TagPlot(figs,prefix):
     #%% Textfeld mit ID anlegen
     # Position bestimmen
     #aktuelle Achse erhalten
-    
     # Limits for relative Positioning
     # plt.text(10, 10, ID)
     #x_lim = figs.axes.get_xlim()
@@ -50,7 +49,6 @@ def TagPlot(figs,prefix):
     # figs ist ein Objekt einer bestimmten Klasse
     
     #Tag als Textobjekt im Diagramm
-    
     
     
     
