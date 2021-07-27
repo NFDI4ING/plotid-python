@@ -25,7 +25,10 @@ ProjectID= "MR01"
 #%% Daten erzeugen
 x = np.linspace(0,10,100)
 y= random.rand(100) + 2
+
+y_2 = np.sin(x) +2 
 #%% figure erstellen
 plt.plot(x,y)
+plt.plot(x,y_2)
 plt.show()
 
