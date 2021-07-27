@@ -64,4 +64,7 @@ plt.draw()
 
 # plot taggen
 
+#%% Figure als tiff-Datei abspeichern
+figs.savefig('Test.tiff')
+
 
