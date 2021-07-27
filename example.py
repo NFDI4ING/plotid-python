@@ -15,8 +15,8 @@ from numpy import random
 import h5py as h5
 import matplotlib.pyplot as plt
 plt.style.use('fcn_help/FST.mplstyle')
-#%matplotlib qt  
-%matplotlib inline
+%matplotlib qt  
+#%matplotlib inline
 from FST_colors import Colors
 from TagPlot import TagPlot
 #%% Pfade hinzufügen
@@ -43,12 +43,10 @@ color_list = colors.get_color_names()
 # Plot erstellen
 color1 = colors.get_rgb('black')
 color2 = colors.get_rgb('yellow')
-#fig = plt.figure()
+fig = plt.figure()
 plt.plot(x,y, color=color1)
 plt.plot(x,y_2, color= color2)
 plt.draw()
-fig = plt.gcf()
-
 
 #print(type(Figure1))
 
@@ -56,10 +54,12 @@ fig = plt.gcf()
 
 #figs.show()
 
-numbers = plt.get_fignums()
-labels = plt.get_figlabels()
-print(numbers)
-print(labels)
+# numbers = plt.get_fignums()
+# labels = plt.get_figlabels()
+# print(numbers)
+# print(labels)
+
+# plt.draw()
 
 
 # plot taggen
