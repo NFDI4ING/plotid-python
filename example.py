@@ -17,13 +17,13 @@ import matplotlib.pyplot as plt
 plt.style.use('fcn_help/FST.mplstyle')
 %matplotlib qt  
 from FST_colors import Colors
+from TagPlot import TagPlot
 #%% Pfade hinzufügen
 sys.path.append("fcn_core")
 sys.path.append("fcn_help")
                 
 
 #%% Project ID
-
 ProjectID= "MR01"
 
 #%% Daten erzeugen
@@ -36,11 +36,16 @@ dataset1 = "test_data.npy"
 np.save(dataset1, x,y, y_2)
 
 #%% figure erstellen
-
 # Farben
 colors = Colors() # create instance from class
 color_list = colors.get_color_names()
+# Plot erstellen
 plt.plot(x,y, color= colors.get_rgb('black'))
 plt.plot(x,y_2, color= colors.get_rgb('yellow'))
-plt.draw()
+fig= plt.draw()
+
+[figs, ID] = TagPlot(fig, ProjectID)
+
+# plot taggen
+
 
