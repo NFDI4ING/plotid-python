@@ -11,6 +11,7 @@ import numpy as np
 from numpy import random
 import h5py as h5
 import matplotlib.pyplot as plt
+plt.style.use('fcn_help/FST.mplstyle')
 from FST_colors import Colors
 #%% Pfade hinzufügen
 
