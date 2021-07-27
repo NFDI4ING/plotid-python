@@ -59,23 +59,8 @@ plt.clf #Figure schließen
 
 fig = [fig1, fig2]
 
-#print(type(Figure1))
-
 [figs, ID] = TagPlot(fig, ProjectID)
 
-plt.draw()
-
-#figs.show()
-
-# numbers = plt.get_fignums()
-# labels = plt.get_figlabels()
-# print(numbers)
-# print(labels)
-
-# plt.draw()
-
-
-# plot taggen
 
 #%% Figure als tiff-Datei abspeichern
 for i in range(len(figs)):
