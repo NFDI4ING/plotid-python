@@ -4,6 +4,7 @@ Created on Tue Jul 27 10:50:20 2021
 
 @author: Richter
 """
+import matplotlib
 import matplotlib.pyplot as plt
 plt.style.use('fcn_help/FST.mplstyle')
 #%matplotlib qt  
@@ -25,20 +26,29 @@ def TagPlot(figs,prefix):
     
     for i in range(len(figs)):
         print(i)
+        ID = prefix + '_' +'Test'+str(i)
+        print(ID)
+        fig =figs[i]
+        #plt.figure(i+1)
+        plt.figure(fig.number)
+        print(fig)
+        test = fig.get_axes()
+        print(test)
+        x_lim = plt.xlim()
+        y_lim = plt.ylim()
+        y_mitte = 0.4*(y_lim[1]+y_lim[0])
+        plt.text(x_lim[1], y_mitte, ID, ha='left', rotation=90, wrap=True)
+        plt.draw()
         
-        
-    #%% ID erzeugen
-    ID = prefix + '_' +'Test'
-    print(ID)
     
-    #%% Figure um Graphen erweitern
-    x = np.linspace(0,10,100)
-    y_2 = np.cos(x) +2 
-    colors = Colors()
-    plt.plot(x,y_2, color= colors.get_rgb('blue'))
+    # #%% Figure um Graphen erweitern
+    # x = np.linspace(0,10,100)
+    # y_2 = np.cos(x) +2 
+    # colors = Colors()
+    # plt.plot(x,y_2, color= colors.get_rgb('blue'))
     
-    #%% Figure um Beschriftung x-Achse erweitern
-    plt.xlabel('x-Achse')
+    # #%% Figure um Beschriftung x-Achse erweitern
+    # plt.xlabel('x-Achse')
     
     #%% Textfeld mit ID anlegen
     # Position bestimmen
@@ -46,13 +56,11 @@ def TagPlot(figs,prefix):
     # Limits for relative Positioning
     # plt.text(10, 10, ID)
     #x_lim = figs.axes.get_xlim()
-    x_lim = plt.xlim()
-    y_lim = plt.ylim()
-    y_mitte = 0.4*(y_lim[1]+y_lim[0])
+
     #print(x_lim)
     #y_lim = 
-    plt.text(x_lim[1], y_mitte, ID, ha='left', rotation=90, wrap=True)
-    plt.draw()
+    #plt.text(x_lim[1], y_mitte, ID, ha='left', rotation=90, wrap=True)
+    #plt.draw()
     
     # Titel über get Funktion anpassen
     # figs ist ein Objekt einer bestimmten Klasse

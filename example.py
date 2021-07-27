@@ -13,6 +13,7 @@ import sys
 import numpy as np
 from numpy import random
 import h5py as h5
+import matplotlib
 import matplotlib.pyplot as plt
 plt.style.use('fcn_help/FST.mplstyle')
 %matplotlib qt  
@@ -47,19 +48,22 @@ color2 = colors.get_rgb('yellow')
 fig1 = plt.figure()
 plt.plot(x,y, color=color1)
 plt.plot(x,y_2, color= color2)
-plt.draw()
+#plt.draw()
 # 2.Figure
 plt.clf #Figure schließen 
 fig2 = plt.figure()
 plt.plot(x,y, color=color2)
 plt.plot(x,y_2, color= color1)
-plt.draw()
+#plt.draw()
+plt.clf #Figure schließen
 
 fig = [fig1, fig2]
 
 #print(type(Figure1))
 
 [figs, ID] = TagPlot(fig, ProjectID)
+
+plt.draw()
 
 #figs.show()
 
