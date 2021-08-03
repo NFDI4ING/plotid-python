@@ -34,7 +34,7 @@ def TagPlot(figs,prefix):
         y_lim = plt.ylim()
         y_mitte = 0.4*(y_lim[1]+y_lim[0])
         plt.text(x_lim[1], y_mitte, ID, ha='left', rotation=90, wrap=True)
-        plt.draw()
+        #plt.draw()
 
     #%% Rückgabewerte
     return(figs, ID)
