@@ -11,6 +11,7 @@ plt.style.use('fcn_help/FST.mplstyle')
 #%matplotlib inline 
 import numpy as np
 from FST_colors import Colors
+import CreateID
 
 def TagPlot(figs,prefix):
     
@@ -37,7 +38,10 @@ def TagPlot(figs,prefix):
     
     for i in range(len(figs)):
         print(i)
-        ID = prefix + '_' +'Test'+str(i)
+        #CreateID aufrufen
+        ID = CreateID.CreateID()
+        #ID = prefix + '_' +'Test'+str(i)
+        ID = prefix + '_' + str(ID)
         print(ID)
         fig =figs[i]
         plt.figure(fig.number)
