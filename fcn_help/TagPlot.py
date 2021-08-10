@@ -21,6 +21,12 @@ def TagPlot(figs,prefix):
     """
     
     #%% Eingaben prüfen
+    if prefix:
+        pass
+    else:
+        raise RuntimeError("no prefix set")
+    
+    #isinstance(figs, t)
     
     #%% Schleife zur Erzeugung und Positionierung der IDs
     

@@ -26,7 +26,7 @@ sys.path.append("fcn_help")
                 
 
 #%% Project ID
-ProjectID= "MR01"
+ProjectID= ""
 
 #%% Daten erzeugen
 x = np.linspace(0,10,100)
