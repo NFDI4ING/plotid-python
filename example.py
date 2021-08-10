@@ -26,7 +26,7 @@ sys.path.append("fcn_help")
                 
 
 #%% Project ID
-ProjectID= ""
+ProjectID= "MR01"
 
 #%% Daten erzeugen
 x = np.linspace(0,10,100)
@@ -57,7 +57,8 @@ plt.plot(x,y_2, color= color1)
 #plt.draw()
 plt.clf #Figure schließen
 
-fig = [fig1, fig2]
+#fig = [fig1, fig2]
+fig = []
 #%% TagPlot
 [figs, ID] = TagPlot(fig, ProjectID)
 

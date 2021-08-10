@@ -24,7 +24,12 @@ def TagPlot(figs,prefix):
     if prefix:
         pass
     else:
-        raise RuntimeError("no prefix set")
+        raise RuntimeWarning("no prefix set")
+        
+    if figs:
+        pass
+    else:
+        raise RuntimeWarning("no figures set")
     
     #isinstance(figs, t)
     
