@@ -17,9 +17,9 @@ def CreateID():
     %   Creates an (sometimes unique) identifier based on the selected method
     %   if no method is selected method 1 will be the default method
 
-    Returns
+    Returns 
     -------
-    None.
+    ID
 
     """
     ID = time.time()  # UNIX Time
