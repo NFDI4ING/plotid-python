@@ -11,9 +11,9 @@ import uuid
 #%% Funktion
 
 
-def CreateID(method = 1):
+def CreateID(method):
     """
-    %CreateID Creates an Identifier (str)
+    %   CreateID Creates an Identifier (str)
     %   Creates an (sometimes unique) identifier based on the selected method
     %   if no method is selected method 1 will be the default method
 
@@ -31,6 +31,5 @@ def CreateID(method = 1):
         ID = ID[0:8]            # Verwendung der ersten 8 Ziffern
         time.sleep(0.5)   # Pause  
             
-
     return ID
 
