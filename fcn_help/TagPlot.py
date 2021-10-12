@@ -13,7 +13,7 @@ import numpy as np
 from FST_colors import Colors
 import CreateID
 
-def TagPlot(figs,prefix):
+def TagPlot(figs,prefix, *kwargs):
     
     """
     TagPlot adds IDs to figures
@@ -49,7 +49,8 @@ def TagPlot(figs,prefix):
         x_lim = plt.xlim()
         y_lim = plt.ylim()
         y_mitte = 0.4*(y_lim[1]+y_lim[0])
-        plt.text(x_lim[1], y_mitte, ID, ha='left', rotation=90, wrap=True)
+        plt.text(x = x_lim[1], y = y_mitte, s = ID, ha='left', rotation='vertical', wrap=True, color = "grey")
+        fig.tight_layout()
         #plt.draw()
 
     #%% Rückgabewerte
