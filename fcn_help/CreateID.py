@@ -6,12 +6,12 @@ CreateID
 """
 #%% Module importieren
 import time
-
+import uuid
 
 #%% Funktion
 
 
-def CreateID():
+def CreateID(method = 1):
     """
     %CreateID Creates an Identifier (str)
     %   Creates an (sometimes unique) identifier based on the selected method
@@ -22,9 +22,15 @@ def CreateID():
     ID
 
     """
-    ID = time.time()  # UNIX Time
-    ID = hex(int(ID)) # Hexadezimalzahl
-    time.sleep(0.5)   # Pause
+    if method == 1:
+        ID = time.time()  # UNIX Time
+        ID = hex(int(ID)) # Hexadezimalzahl
+        time.sleep(0.5)   # Pause
+    elif method == 2:
+        ID = str(uuid.uuid4()) # creates a random UUID
+        ID = ID[0:8]            # Verwendung der ersten 8 Ziffern
+        time.sleep(0.5)   # Pause  
+            
 
     return ID
 

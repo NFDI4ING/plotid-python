@@ -39,11 +39,12 @@ def TagPlot(figs,prefix):
     for i in range(len(figs)):
         print(i)
         #CreateID aufrufen
-        ID = CreateID.CreateID()
+        ID = CreateID.CreateID(method=2)
         #ID = prefix + '_' +'Test'+str(i)
         ID = prefix + '_' + str(ID)
         print(ID)
         fig =figs[i]
+        print(type(fig))
         plt.figure(fig.number)
         x_lim = plt.xlim()
         y_lim = plt.ylim()
