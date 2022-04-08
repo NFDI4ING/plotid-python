@@ -8,6 +8,7 @@ plt.style.use('fcn_help/FST.mplstyle')
 # %matplotlib qt
 # %matplotlib inline
 
+
 def TagPlot_matplotlib(figs, prefix, method):
     """
     Adds IDs to figures with matplotlib.
@@ -18,7 +19,7 @@ def TagPlot_matplotlib(figs, prefix, method):
     """
     # isinstance(figs, t)
 
-    location = 'southeast'
+    location = 'nothing'
 
     match location:
         case 'north':
@@ -41,9 +42,10 @@ def TagPlot_matplotlib(figs, prefix, method):
             rotation = 0
             position = (0.5, 0.5)
         case _:
-            warnings.warn('Location "{}" is not a defined location,'
-                          ' TagPlot uses location "east" instead.'
-                          .format(location))
+            warnings.warn(f'Location "{location}" is not a defined location,'
+                          ' TagPlot uses location "east" instead.')
+            rotation = 90
+            position = (0.975, 0.35)
 
     fontsize = 'small'
     color = 'grey'

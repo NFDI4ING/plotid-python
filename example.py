@@ -14,8 +14,8 @@ from fcn_help.FST_colors import Colors
 import sys
 import numpy as np
 from numpy import random
-#import h5py as h5
-import matplotlib
+# import h5py as h5
+# import matplotlib
 import matplotlib.pyplot as plt
 plt.style.use('fcn_help/FST.mplstyle')
 # %matplotlib qt
