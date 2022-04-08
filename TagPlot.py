@@ -44,6 +44,10 @@ def TagPlot(figs, prefix, engine, method=1):
     else:
         raise RuntimeWarning("no figures set")
 
+    try:
+        method = int(method)
+    except ValueError:
+        raise RuntimeWarning('The chosen ID method is not an integer.')
 
     match engine:
         case 'matplotlib' | 'pyplot':

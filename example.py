@@ -10,7 +10,6 @@ example workflow for integrating plotIDs
 # %clear
 # %% Module einbinden
 from TagPlot import TagPlot
-from TagPlot_matplotlib import TagPlot_matplotlib
 from fcn_help.FST_colors import Colors
 import sys
 import numpy as np
