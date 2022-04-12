@@ -37,7 +37,7 @@ y = random.rand(100) + 2
 y_2 = np.sin(x) + 2
 
 # %% Daten speichern
-dataset1 = "test_data.npy"
+dataset1 = "sample_data.npy"
 np.save(dataset1, x, y, y_2)
 
 # %% figure erstellen
@@ -53,17 +53,17 @@ plt.plot(x, y, color=color1)
 plt.plot(x, y_2, color=color2)
 # plt.draw()
 # 2.Figure
-plt.clf  # Figure schließen
+plt.clf  # Close figure
 fig2 = plt.figure()
 plt.plot(x, y, color=color2)
 plt.plot(x, y_2, color=color1)
 # plt.draw()
-plt.clf  # Figure schließen
+plt.clf  # Close figure
 
 fig = [fig1, fig2]
 
 # %% TagPlot
-[figs, ID] = TagPlot(fig, ProjectID, plot_engine)
+[figs, ID] = TagPlot(fig, ProjectID, plot_engine, method='1')
 
 # %% Figure als tiff-Datei abspeichern
 for i in range(len(figs)):

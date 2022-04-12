@@ -37,21 +37,21 @@ def TagPlot(figs, prefix, engine, method=1):
     if prefix:
         pass
     else:
-        raise RuntimeWarning("No prefix set")
+        raise RuntimeWarning("No prefix set.")
 
     if figs:
         pass
     else:
-        raise RuntimeWarning("No figures set")
+        raise RuntimeWarning("No figures set.")
 
     try:
         method = int(method)
     except ValueError:
-        raise RuntimeWarning('The chosen ID method is not an integer.')
+        raise TypeError('The chosen ID method is not an integer.')
 
     match engine:
         case 'matplotlib' | 'pyplot':
             return TagPlot_matplotlib(figs, prefix, method)
         case _:
-            raise RuntimeWarning(f'The plot engine "{engine}"'
+            raise ValueError(f'The plot engine "{engine}"'
                                  ' is not supported.')

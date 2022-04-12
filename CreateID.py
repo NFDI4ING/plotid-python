@@ -23,7 +23,7 @@ def CreateID(method):
         ID = str(uuid.uuid4())  # creates a random UUID
         ID = ID[0:8]            # only use first 8 numbers
     else:
-        raise RuntimeWarning(
+        raise ValueError(
             f'Your chosen ID method "{method}" is not supported.\n'
             'At the moment these methods are available:\n'
             '"1": Unix time converted to hexadecimal\n'

@@ -4,9 +4,7 @@ import warnings
 import CreateID
 from fcn_help.FST_colors import Colors
 import matplotlib.pyplot as plt
-plt.style.use('fcn_help/FST.mplstyle')
-# %matplotlib qt
-# %matplotlib inline
+#plt.style.use('./fcn_help/FST.mplstyle')
 
 
 def TagPlot_matplotlib(figs, prefix, method):
@@ -17,10 +15,11 @@ def TagPlot_matplotlib(figs, prefix, method):
     as Tag (Property of figure).
     TagPlot can tag multiple figures at once
     """
-    # isinstance(figs, t)
+    # isinstance(figs, t) # Check if figure input is valid
 
     location = 'nothing'
 
+    # TODO: Implement backwards combatibility with if-clauses
     match location:
         case 'north':
             rotation = 0
