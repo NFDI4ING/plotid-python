@@ -4,6 +4,7 @@ import warnings
 import CreateID
 from fcn_help.FST_colors import Colors
 import matplotlib.pyplot as plt
+import matplotlib
 #plt.style.use('./fcn_help/FST.mplstyle')
 
 
@@ -15,9 +16,18 @@ def TagPlot_matplotlib(figs, prefix, method):
     as Tag (Property of figure).
     TagPlot can tag multiple figures at once
     """
-    # isinstance(figs, t) # Check if figure input is valid
 
-    location = 'nothing'
+    # Check if figs is a valid figure or a list of valid figures
+    if isinstance(figs, matplotlib.figure.Figure):
+        pass
+    elif isinstance(figs, list):
+        for i in range(len(figs)):
+            if isinstance(figs[i], matplotlib.figure.Figure):
+                pass
+    else:
+        raise TypeError('Figure is not a valid matplotlib-figure.')
+
+    location = 'east'
 
     # TODO: Implement backwards combatibility with if-clauses
     match location:
@@ -50,18 +60,15 @@ def TagPlot_matplotlib(figs, prefix, method):
     color = 'grey'
 
     # Loop to create and position the IDs
-    for i in range(len(figs)):
+    # TODO: loop fails, when only one figure is given
+    for fig in figs:
 
         ID = CreateID.CreateID(method)
-        # ID = prefix + '_' +'Test'+str(i)
         ID = prefix + '_' + str(ID)
-        # print(ID)
-        fig = figs[i]
-        # print(type(fig))
         plt.figure(fig.number)
         plt.figtext(x=position[0], y=position[1], s=ID, ha='left', wrap=True,
                     rotation=rotation, fontsize=fontsize, color=color)
         fig.tight_layout()
         # plt.draw()
-
+        # TODO: Return all IDs, not only the last one
     return(figs, ID)

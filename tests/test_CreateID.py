@@ -10,8 +10,8 @@ import CreateID
 class TestCreateID(unittest.TestCase):
 
     def test_existence(self):
-        self.assertIsNotNone(CreateID.CreateID(1))
-        self.assertIsNotNone(CreateID.CreateID(2))
+        self.assertIsInstance(CreateID.CreateID(1), str)
+        self.assertIsInstance(CreateID.CreateID(2), str)
 
     def test_errors(self):
         with self.assertRaises(ValueError):

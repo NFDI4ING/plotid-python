@@ -34,10 +34,10 @@ def TagPlot(figs, prefix, engine, method=1):
         DESCRIPTION.
     """
     # %% Validate inputs
-    if prefix:
+    if isinstance(prefix, str):
         pass
     else:
-        raise RuntimeWarning("No prefix set.")
+        raise TypeError("Prefix is not a string.")
 
     if figs:
         pass
@@ -53,5 +53,4 @@ def TagPlot(figs, prefix, engine, method=1):
         case 'matplotlib' | 'pyplot':
             return TagPlot_matplotlib(figs, prefix, method)
         case _:
-            raise ValueError(f'The plot engine "{engine}"'
-                                 ' is not supported.')
+            raise ValueError(f'The plot engine "{engine}" is not supported.')

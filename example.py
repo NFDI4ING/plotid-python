@@ -4,19 +4,16 @@ Created on Tue Jul 20 12:22:33 2021
 example workflow for integrating plotIDs
 @author: Richter
 """
-# %% Code und Konsole aufräumen
-# %reset
-# %matplotlib
-# %clear
+
 # %% Module einbinden
-from TagPlot import TagPlot
-from fcn_help.FST_colors import Colors
 import sys
 import numpy as np
 from numpy import random
 # import h5py as h5
 # import matplotlib
 import matplotlib.pyplot as plt
+from TagPlot import TagPlot
+from fcn_help.FST_colors import Colors
 plt.style.use('fcn_help/FST.mplstyle')
 # %matplotlib qt
 # %matplotlib inline
@@ -26,46 +23,42 @@ sys.path.append("fcn_help")
 
 
 # %% Project ID
-ProjectID = "MR01"
+ProjectID = "MR04"
 
 # %% Plot engine
 plot_engine = "matplotlib"
 
-# %% Daten erzeugen
+# %% Create sample data
 x = np.linspace(0, 10, 100)
 y = random.rand(100) + 2
 y_2 = np.sin(x) + 2
 
-# %% Daten speichern
-dataset1 = "sample_data.npy"
-np.save(dataset1, x, y, y_2)
-
-# %% figure erstellen
-# Farben
+# %% Create figure
+# Colors
 colors = Colors()  # create instance from class
 color_list = colors.get_color_names()
-# Plot erstellen
+# Create plot
 color1 = colors.get_rgb('black')
 color2 = colors.get_rgb('yellow')
 # 1.Figure
 fig1 = plt.figure()
 plt.plot(x, y, color=color1)
 plt.plot(x, y_2, color=color2)
-# plt.draw()
+
 # 2.Figure
 plt.clf  # Close figure
 fig2 = plt.figure()
 plt.plot(x, y, color=color2)
 plt.plot(x, y_2, color=color1)
-# plt.draw()
 plt.clf  # Close figure
 
 fig = [fig1, fig2]
 
 # %% TagPlot
-[figs, ID] = TagPlot(fig, ProjectID, plot_engine, method='1')
+[figs, ID] = TagPlot(fig, ProjectID, plot_engine, method='2')
+
 
 # %% Figure als tiff-Datei abspeichern
-for i in range(len(figs)):
+for i, figure in enumerate(figs):
     name = "Test"+str(i)+".tiff"
-    figs[i].savefig(name)
+    figure.savefig(name)
