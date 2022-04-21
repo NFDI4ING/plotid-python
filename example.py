@@ -54,9 +54,9 @@ plt.clf  # Close figure
 
 fig = [fig1, fig2]
 
-# %% TagPlot
-[figs, ID] = TagPlot(fig, ProjectID, plot_engine, method='2')
 
+# %% TagPlot
+[figs, ID] = TagPlot(fig, ProjectID, plot_engine, method='2', location='west')
 
 # %% Figure als tiff-Datei abspeichern
 for i, figure in enumerate(figs):

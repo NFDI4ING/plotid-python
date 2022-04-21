@@ -7,7 +7,7 @@ import unittest
 from TagPlot import TagPlot
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.figure import Figure
+
 
 # %% Create data
 x = np.linspace(0, 10, 100)
@@ -41,11 +41,10 @@ method = 1
 class TestTagPlot(unittest.TestCase):
 
     def test_figures(self):
-        [figs, ID] = TagPlot(fig, ProjectID, plot_engine, method)
-        self.assertIsInstance(figs[0], Figure)
-        self.assertIsInstance(figs[1], Figure)
         with self.assertRaises(TypeError):
             TagPlot('fig', ProjectID, plot_engine, method)
+        with self.assertRaises(TypeError):
+            TagPlot(figs=fig1, prefix=ProjectID, engine=plot_engine)
 
     def test_prefix(self):
         with self.assertRaises(TypeError):
@@ -53,14 +52,23 @@ class TestTagPlot(unittest.TestCase):
 
     def test_plotengine(self):
         with self.assertRaises(ValueError):
-            TagPlot(fig, ProjectID, 3, method)
+            TagPlot(fig, ProjectID, 1, method)
+        with self.assertRaises(ValueError):
             TagPlot(fig, ProjectID, 'xyz', method)
 
     def test_idmethod(self):
         with self.assertRaises(TypeError):
             TagPlot(fig, ProjectID, plot_engine, method='(0,1)')
+        with self.assertRaises(TypeError):
             TagPlot(fig, ProjectID, plot_engine, method='h')
+        with self.assertRaises(TypeError):
             TagPlot(fig, ProjectID, plot_engine, method='[0,1]')
+
+    def test_location(self):
+        with self.assertRaises(TypeError):
+            TagPlot(fig, ProjectID, plot_engine, method, location=1)
+        with self.assertWarns(Warning):
+            TagPlot(fig, ProjectID, plot_engine, method, location='up')
 
 
 if __name__ == '__main__':
