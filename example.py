@@ -23,7 +23,7 @@ sys.path.append("fcn_help")
 
 
 # %% Project ID
-ProjectID = "MR04"
+ProjectID = "MR04_"
 
 # %% Plot engine
 plot_engine = "matplotlib"
@@ -56,7 +56,8 @@ fig = [fig1, fig2]
 
 
 # %% TagPlot
-[figs, ID] = TagPlot(fig, ProjectID, plot_engine, method='2', location='west')
+[figs, ID] = TagPlot(fig, plot_engine, prefix=ProjectID,
+                     method='2', location='west')
 
 # %% Figure als tiff-Datei abspeichern
 for i, figure in enumerate(figs):
