@@ -13,6 +13,7 @@ from numpy import random
 # import matplotlib
 import matplotlib.pyplot as plt
 from TagPlot import TagPlot
+from Publish import Publish
 from fcn_help.FST_colors import Colors
 plt.style.use('fcn_help/FST.mplstyle')
 # %matplotlib qt
@@ -62,3 +63,6 @@ fig = [fig1, fig2]
 for i, figure in enumerate(figs):
     name = "Test"+str(i)+".tiff"
     figure.savefig(name)
+    
+# %% Publish
+Publish('fcn_help', 'data')
