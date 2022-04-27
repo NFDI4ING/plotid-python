@@ -65,4 +65,4 @@ for i, figure in enumerate(figs):
     figure.savefig(name)
     
 # %% Publish
-Publish('fcn_help', 'data')
+Publish('fcn_help', '/home/chief/Dokumente/fst/plotid_python/data', 'individual')

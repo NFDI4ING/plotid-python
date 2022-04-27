@@ -7,9 +7,9 @@ import warnings
 
 def TagPlot(figs, prefix, engine, method=1, location='east'):
     """
-    Determine which plot engine should be used to tag the plots.
+    Tag your figure/plot with an ID.
 
-    After determining the engine, TagPlot calls the corresponding
+    After determining the plot engine, TagPlot calls the corresponding
     function which tags the plot.
 
     Parameters

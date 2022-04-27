@@ -6,7 +6,7 @@ import shutil
 import sys
 
 
-def Publish(src_datapath, dst_dirname):
+def Publish(src_datapath, dst_path, data_storage):
     """
     Save plot, data and measuring script.
 
@@ -15,19 +15,65 @@ def Publish(src_datapath, dst_dirname):
     src_datapath : string
         Path to data that should be published.
     dst_dirname : string
-        Name for the destination directory.
+        Path to the destination directory.
+    data_storage: string
+        Method how the data should be stored. Available options:
+            centralized: The raw data will copied only once. All other plots
+                will reference this data via sym link.
+            individual: The complete raw data will be copied to a folder for
+                every plot, respectively.
 
     Returns
     -------
     None.
 
     """
-    #parent_dir = os.getcwd()
-    #print(parent_dir)
-    # os.mkdir('data')
-    
-    # Copy data to folder
-    shutil.copytree(src_datapath, dst_dirname, dirs_exist_ok=True)
-    # Copy script that calls this function to folder
-    shutil.copy2(sys.argv[0], dst_dirname)
+    # Check if source directory exists
+    if not os.path.exists(src_datapath):
+        raise ValueError('The specified source directory does not exist.')
+
+    dst_path_head, dst_dirname = os.path.split(dst_path)
+    if not os.path.exists(dst_path_head):
+        raise ValueError('The specified destination directory does not exist.')
+
+    # If directory already exists ask user if it should be overwritten or not.
+    if os.path.isdir(dst_path):
+        print(f'Folder {dst_dirname} already exists – plot has already been '
+              'published.')
+        overwrite_dir = input('Do you want to overwrite the existing folder?'
+                              ' (yes/no[default])\n')
+
+        if overwrite_dir == 'yes' or overwrite_dir == 'y':
+            shutil.rmtree(dst_dirname)
+        else:
+            raise RuntimeError('PlotID has finished without an export.\n'
+                               'Rerun TagPlot if you need a new ID or '
+                               'consider overwriting.')
+
+    # Create invisible folder
+    dst_path_invisible = os.path.join(dst_path_head, '.' + dst_dirname)
+    # If invisible Folder exists, delete it (publish was not successful before)
+    if os.path.isdir(dst_path_invisible):
+        shutil.rmtree(dst_path_invisible)
+
+    match data_storage:
+        case 'centralized':
+            # Do nothing, not implemented yet
+            pass
+        case 'individual':
+            # Copy data to invisible folder
+            print('Copying data has been started. Depending on the size of '
+                  'your data this may take a while...')
+            shutil.copytree(src_datapath, dst_path_invisible)
+
+            # Copy script that calls this function to folder
+            shutil.copy2(sys.argv[0], dst_path_invisible)
+        case _:
+            raise ValueError('The data storage method {data_storage} '
+                             'is not available.')
+
+    print('Copying data finished. Starting to clean up.')
+
+    # If export was successful, make the directory visible
+    os.rename(dst_path_invisible, dst_path)
     return
