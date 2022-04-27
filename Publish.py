@@ -4,9 +4,10 @@
 import os
 import shutil
 import sys
+import warnings
 
 
-def Publish(src_datapath, dst_path, data_storage):
+def Publish(src_datapath, dst_path, src_plot_path, data_storage):
     """
     Save plot, data and measuring script.
 
@@ -16,6 +17,8 @@ def Publish(src_datapath, dst_path, data_storage):
         Path to data that should be published.
     dst_dirname : string
         Path to the destination directory.
+    src_plot_path : string
+        Current path to the plot (.jpg/.png/...) that was tagged.
     data_storage: string
         Method how the data should be stored. Available options:
             centralized: The raw data will copied only once. All other plots
@@ -30,16 +33,21 @@ def Publish(src_datapath, dst_path, data_storage):
     """
     # Check if source directory exists
     if not os.path.exists(src_datapath):
-        raise ValueError('The specified source directory does not exist.')
+        raise FileNotFoundError('The specified source directory does not exist.')
 
+    # Check if destination directory is allowed path
     dst_path_head, dst_dirname = os.path.split(dst_path)
     if not os.path.exists(dst_path_head):
-        raise ValueError('The specified destination directory does not exist.')
+        raise FileNotFoundError('The specified destination directory does not exist.')
+
+    # Check if plot file exists
+    if not os.path.isfile(src_plot_path):
+        raise TypeError('The specified plot is not a file.')
 
     # If directory already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
-        print(f'Folder {dst_dirname} already exists – plot has already been '
-              'published.')
+        warnings.warn(f'Folder {dst_dirname} already exists – '
+                      'plot has already been published.')
         overwrite_dir = input('Do you want to overwrite the existing folder?'
                               ' (yes/no[default])\n')
 
@@ -68,6 +76,8 @@ def Publish(src_datapath, dst_path, data_storage):
 
             # Copy script that calls this function to folder
             shutil.copy2(sys.argv[0], dst_path_invisible)
+            # Copy plot file to folder
+            shutil.copy2(src_plot_path, dst_path_invisible)
         case _:
             raise ValueError('The data storage method {data_storage} '
                              'is not available.')

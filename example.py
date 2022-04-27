@@ -63,6 +63,7 @@ fig = [fig1, fig2]
 for i, figure in enumerate(figs):
     name = "Test"+str(i)+".tiff"
     figure.savefig(name)
-    
+
 # %% Publish
-Publish('fcn_help', '/home/chief/Dokumente/fst/plotid_python/data', 'individual')
+Publish('fcn_help', '/home/chief/Dokumente/fst/plotid_python/data',
+        '/home/chief/Dokumente/fst/plotid_python/Test1.tiff', 'individual')
