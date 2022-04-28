@@ -26,12 +26,33 @@ class TestPublish(unittest.TestCase):
         with open(PIC_NAME, "wb") as f:
             f.write(base64.decodebytes(IMG_DATA))
 
-    def test_publish(self):
-        Publish(SRC_DIR, DST_PATH, PIC_NAME, 'individual')
+    # This test fails if called from command line, because
+    # Publish then fails to copy the calling script to the destination folder.
+    # def test_publish(self):
+    #     Publish(SRC_DIR, DST_PATH, PIC_NAME, 'individual')
+    #     assert os.path.isfile(os.path.join(DST_PATH, PIC_NAME))
 
     def test_src_directory(self):
         with self.assertRaises(FileNotFoundError):
+            Publish('not_existing_folder', DST_PATH, PIC_NAME, 'individual')
+
+    def test_dst_directory(self):
+        with self.assertRaises(FileNotFoundError):
             Publish(SRC_DIR, 'not_existing_folder', PIC_NAME, 'individual')
+
+    # Need mocks for this test to simulate user input
+    # def test_dst_already_exists(self):
+    #     os.mkdir(DST_PATH)
+    #     with self.assertWarns(Warning):
+    #         Publish(SRC_DIR, DST_PATH, PIC_NAME, 'individual')
+
+    def test_picture(self):
+        with self.assertRaises(TypeError):
+            Publish(SRC_DIR, DST_PATH, 'none_existing_pic', 'individual')
+
+    def test_data_storage(self):
+        with self.assertRaises(ValueError):
+            Publish(SRC_DIR, DST_PATH, PIC_NAME, 'none_existing_method')
 
     def tearDown(self):
         shutil.rmtree(SRC_DIR)

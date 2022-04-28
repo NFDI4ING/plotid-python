@@ -33,18 +33,20 @@ def Publish(src_datapath, dst_path, src_plot_path, data_storage):
     """
     # Check if source directory exists
     if not os.path.exists(src_datapath):
-        raise FileNotFoundError('The specified source directory does not exist.')
+        raise FileNotFoundError('The specified source directory '
+                                'does not exist.')
 
     # Check if destination directory is allowed path
     dst_path_head, dst_dirname = os.path.split(dst_path)
     if not os.path.exists(dst_path_head):
-        raise FileNotFoundError('The specified destination directory does not exist.')
+        raise FileNotFoundError('The specified destination directory '
+                                'does not exist.')
 
     # Check if plot file exists
     if not os.path.isfile(src_plot_path):
         raise TypeError('The specified plot is not a file.')
 
-    # If directory already exists ask user if it should be overwritten or not.
+    # If dst dir already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
         warnings.warn(f'Folder {dst_dirname} already exists – '
                       'plot has already been published.')
