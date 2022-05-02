@@ -7,7 +7,7 @@ import sys
 import warnings
 
 
-def Publish(src_datapath, dst_path, src_plot_path, data_storage):
+def publish(src_datapath, dst_path, src_plot_path, data_storage):
     """
     Save plot, data and measuring script.
 
@@ -42,19 +42,24 @@ def Publish(src_datapath, dst_path, src_plot_path, data_storage):
         raise FileNotFoundError('The specified destination directory '
                                 'does not exist.')
 
+    # Check if src_plot_path is a string.
+    if not isinstance(src_plot_path, str):
+        raise TypeError('Path to plot must be given as string. Publishing '
+                        'multiple plots at once is currently not supported.')
+
     # Check if plot file exists
     if not os.path.isfile(src_plot_path):
         raise TypeError('The specified plot is not a file.')
 
     # If dst dir already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
-        warnings.warn(f'Folder {dst_dirname} already exists – '
+        warnings.warn(f'Folder "{dst_dirname}" already exists – '
                       'plot has already been published.')
         overwrite_dir = input('Do you want to overwrite the existing folder?'
                               ' (yes/no[default])\n')
 
-        if overwrite_dir == 'yes' or overwrite_dir == 'y':
-            shutil.rmtree(dst_dirname)
+        if overwrite_dir in ('yes', 'y'):
+            shutil.rmtree(dst_path)
         else:
             raise RuntimeError('PlotID has finished without an export.\n'
                                'Rerun TagPlot if you need a new ID or '
@@ -68,7 +73,7 @@ def Publish(src_datapath, dst_path, src_plot_path, data_storage):
 
     match data_storage:
         case 'centralized':
-            # Do nothing, not implemented yet
+            # Does nothing, not implemented yet
             pass
         case 'individual':
             # Copy data to invisible folder
@@ -88,4 +93,7 @@ def Publish(src_datapath, dst_path, src_plot_path, data_storage):
 
     # If export was successful, make the directory visible
     os.rename(dst_path_invisible, dst_path)
+    print(f'Publish was successful.\nYour plot "{src_plot_path}",\n'
+          f'your data "{src_datapath}"\nand your script "{sys.argv[0]}"\n'
+          f'were copied to {dst_path}\nin {data_storage} mode.')
     return

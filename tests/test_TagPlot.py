@@ -4,9 +4,9 @@
 Unittests for TagPlot
 '''
 import unittest
-from TagPlot import TagPlot
 import numpy as np
 import matplotlib.pyplot as plt
+from TagPlot import TagPlot
 
 
 # %% Create data
@@ -22,13 +22,11 @@ color2 = 'yellow'
 fig1 = plt.figure()
 plt.plot(x, y, color=color1)
 plt.plot(x, y_2, color=color2)
-plt.clf  # Close figure
 
 # 2.Figure
 fig2 = plt.figure()
 plt.plot(x, y, color=color2)
 plt.plot(x, y_2, color=color1)
-plt.clf  # Close figure
 
 fig = [fig1, fig2]
 

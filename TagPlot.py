@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from TagPlot_matplotlib import TagPlot_matplotlib
 import warnings
+from TagPlot_matplotlib import TagPlot_matplotlib
 
 
 def TagPlot(figs, prefix, engine, method=1, location='east'):
@@ -89,7 +89,7 @@ def TagPlot(figs, prefix, engine, method=1, location='east'):
             rotation = 90
             position = (0.975, 0.35)
 
-    if engine == 'matplotlib' or engine == 'pyplot':
+    if engine in ('matplotlib', 'pyplot'):
         return TagPlot_matplotlib(figs, prefix, method, rotation, position)
     else:
         raise ValueError(f'The plot engine "{engine}" is not supported.')

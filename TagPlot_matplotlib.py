@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
-import CreateID
 # from fcn_help.FST_colors import Colors
-import matplotlib.pyplot as plt
 import matplotlib
+import matplotlib.pyplot as plt
+import create_id
 # plt.style.use('./fcn_help/FST.mplstyle')
 
 
@@ -19,22 +19,22 @@ def TagPlot_matplotlib(figs, prefix, method, rotation, position):
     if isinstance(figs, matplotlib.figure.Figure):
         pass
     elif isinstance(figs, list):
-        for i in range(len(figs)):
-            if isinstance(figs[i], matplotlib.figure.Figure):
+        for figure in figs:
+            if isinstance(figure, matplotlib.figure.Figure):
                 pass
     else:
         raise TypeError('Figure is not a valid matplotlib-figure.')
 
-    FONTSIZE = 'small'
-    COLOR = 'grey'
+    fontsize = 'small'
+    color = 'grey'
     IDs = []
 
     # Loop to create and position the IDs
     for fig in figs:
-        ID = CreateID.CreateID(method)
+        ID = create_id.create_id(method)
         IDs.append(prefix + '_' + str(ID))
         plt.figure(fig.number)
         plt.figtext(x=position[0], y=position[1], s=ID, ha='left', wrap=True,
-                    rotation=rotation, fontsize=FONTSIZE, color=COLOR)
+                    rotation=rotation, fontsize=fontsize, color=color)
         fig.tight_layout()
     return [figs, IDs]

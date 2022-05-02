@@ -4,7 +4,7 @@ import time
 import uuid
 
 
-def CreateID(method):
+def create_id(method):
     """
     Create an Identifier (str).
 
