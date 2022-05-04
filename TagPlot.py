@@ -5,7 +5,7 @@ import warnings
 from TagPlot_matplotlib import TagPlot_matplotlib
 
 
-def TagPlot(figs, prefix, engine, method=1, location='east'):
+def TagPlot(figs, engine, prefix='', method=1, location='east'):
     """
     Tag your figure/plot with an ID.
 
@@ -42,7 +42,6 @@ def TagPlot(figs, prefix, engine, method=1, location='east'):
     if isinstance(prefix, str):
         pass
     else:
-        # TODO: Make prefix optional.
         raise TypeError("Prefix is not a string.")
 
     if isinstance(figs, list):

@@ -31,8 +31,11 @@ def TagPlot_matplotlib(figs, prefix, method, rotation, position):
 
     # Loop to create and position the IDs
     for fig in figs:
+
         ID = create_id.create_id(method)
-        IDs.append(prefix + '_' + str(ID))
+        ID = prefix + str(ID)
+        IDs.append(ID)
+
         plt.figure(fig.number)
         plt.figtext(x=position[0], y=position[1], s=ID, ha='left', wrap=True,
                     rotation=rotation, fontsize=fontsize, color=color)
