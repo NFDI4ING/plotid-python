@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import create_id
 
 
-def TagPlot_matplotlib(figs, prefix, method, rotation, position):
+def tagplot_matplotlib(figs, prefix, method, rotation, position):
     """
     Add IDs to figures with matplotlib.
 

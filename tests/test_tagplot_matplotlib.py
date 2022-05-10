@@ -5,7 +5,7 @@ Unittests for TagPlot_matplotlib
 """
 
 import unittest
-from TagPlot_matplotlib import TagPlot_matplotlib
+from tagplot_matplotlib import tagplot_matplotlib
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
@@ -38,15 +38,15 @@ rotation = 90
 position = (0.975, 0.35)
 
 
-class TestTagPlot_matplotlib(unittest.TestCase):
+class Test_tagplot_matplotlib(unittest.TestCase):
 
     def test_mplfigures(self):
-        [figs, ID] = TagPlot_matplotlib(
+        [figs, ID] = tagplot_matplotlib(
                         fig, ProjectID, method, rotation, position)
         self.assertIsInstance(figs[0], Figure)
         self.assertIsInstance(figs[1], Figure)
         with self.assertRaises(TypeError):
-            TagPlot_matplotlib(3, ProjectID, method, rotation, position)
+            tagplot_matplotlib(3, ProjectID, method, rotation, position)
 
 
 if __name__ == '__main__':
