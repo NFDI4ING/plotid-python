@@ -5,9 +5,10 @@ import os
 import shutil
 import sys
 import warnings
+from save_plot import save_plot
 
 
-def publish(src_datapath, dst_path, src_plot_path, data_storage):
+def publish(src_datapath, dst_path, figure, plot_name, data_storage):
     """
     Save plot, data and measuring script.
 
@@ -17,8 +18,8 @@ def publish(src_datapath, dst_path, src_plot_path, data_storage):
         Path to data that should be published.
     dst_dirname : string
         Path to the destination directory.
-    src_plot_path : string
-        Current path to the plot (.jpg/.png/...) that was tagged.
+    figure : figure object
+        Figure that was tagged and now should be saved as picture.
     data_storage: string
         Method how the data should be stored. Available options:
             centralized: The raw data will copied only once. All other plots
@@ -42,14 +43,9 @@ def publish(src_datapath, dst_path, src_plot_path, data_storage):
         raise FileNotFoundError('The specified destination directory '
                                 'does not exist.')
 
-    # Check if src_plot_path is a string.
-    if not isinstance(src_plot_path, str):
-        raise TypeError('Path to plot must be given as string. Publishing '
-                        'multiple plots at once is currently not supported.')
-
-    # Check if plot file exists
-    if not os.path.isfile(src_plot_path):
-        raise TypeError('The specified plot is not a file.')
+    # Check if handed over figure is not empty.
+    if not figure:
+        raise TypeError('No figure was given. ')
 
     # If dst dir already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
@@ -64,6 +60,9 @@ def publish(src_datapath, dst_path, src_plot_path, data_storage):
             raise RuntimeError('PlotID has finished without an export.\n'
                                'Rerun TagPlot if you need a new ID or '
                                'consider overwriting.')
+
+    # Export plot figure to picture.
+    plot_path = save_plot(figure, plot_name)
 
     # Create invisible folder
     dst_path_invisible = os.path.join(dst_path_head, '.' + dst_dirname)
@@ -84,7 +83,7 @@ def publish(src_datapath, dst_path, src_plot_path, data_storage):
             # Copy script that calls this function to folder
             shutil.copy2(sys.argv[0], dst_path_invisible)
             # Copy plot file to folder
-            shutil.copy2(src_plot_path, dst_path_invisible)
+            shutil.move(plot_path, dst_path_invisible)
         case _:
             raise ValueError('The data storage method {data_storage} '
                              'is not available.')
@@ -93,7 +92,7 @@ def publish(src_datapath, dst_path, src_plot_path, data_storage):
 
     # If export was successful, make the directory visible
     os.rename(dst_path_invisible, dst_path)
-    print(f'Publish was successful.\nYour plot "{src_plot_path}",\n'
+    print(f'Publish was successful.\nYour plot "{plot_path}",\n'
           f'your data "{src_datapath}"\nand your script "{sys.argv[0]}"\n'
           f'were copied to {dst_path}\nin {data_storage} mode.')
     return

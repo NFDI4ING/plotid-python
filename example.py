@@ -55,7 +55,7 @@ plt.clf  # Close figure
 
 fig = [fig1, fig2]
 
-
+TagPlot
 # %% TagPlot
 [figs, ID] = TagPlot(fig, plot_engine, prefix=ProjectID,
                      method='2', location='west')
@@ -66,5 +66,5 @@ for i, figure in enumerate(figs):
     figure.savefig(name)
 
 # %% Publish
-#publish('fcn_help', '/home/chief/Dokumente/fst/plotid_python/data',
- #       '/home/chief/Dokumente/fst/plotid_python/Test1.tiff', 'individual')
+publish('fcn_help', '/home/chief/Dokumente/fst/plotid_python/data',
+        fig1, 'Bild', 'individual')
