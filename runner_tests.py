@@ -13,7 +13,7 @@ testRunner = unittest.runner.TextTestRunner(verbosity=2)
 result = testRunner.run(tests)
 cov.stop()
 cov.save()
-cov.report()
+cov.report(show_missing=True)
 
 if result.wasSuccessful():
     exit(0)
