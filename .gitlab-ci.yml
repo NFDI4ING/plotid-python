@@ -39,11 +39,12 @@ before_script:
 
 linting:
   stage: linting
+  allow_failure: true
   script:
     - pip install flake8
     - pip install pylint
-    - flake8 --count --exit-zero . # Exit always with 0, so the pipeline does not fail only because of linting errors.
-    - find . -type f -name '*.py' | xargs pylint -rn --exit-zero # Find all python files and check the code with pylint.
+    - flake8 --count . # PEP8 linting
+    - find . -type f -name '*.py' | xargs pylint -rn # Find all python files and check the code with pylint.
 
 
 
