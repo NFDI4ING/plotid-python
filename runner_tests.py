@@ -10,7 +10,12 @@ loader = unittest.TestLoader()
 tests = loader.discover('tests')
 testRunner = unittest.runner.TextTestRunner(verbosity=2)
 
-testRunner.run(tests)
+result = testRunner.run(tests)
 cov.stop()
 cov.save()
 cov.report()
+
+if result.wasSuccessful():
+    exit(0)
+else:
+    exit(1)
