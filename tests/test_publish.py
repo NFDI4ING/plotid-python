@@ -91,7 +91,7 @@ class TestPublish(unittest.TestCase):
 
     def test_picture(self):
         with self.assertRaises(TypeError):
-            publish(SRC_DIR, DST_PATH, 'fig', PIC_NAME, 'individual')
+            publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
 
     def test_data_storage(self):
         with self.assertRaises(ValueError):
