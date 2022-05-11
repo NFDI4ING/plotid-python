@@ -16,10 +16,12 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
     ----------
     src_datapath : string
         Path to data that should be published.
-    dst_dirname : string
+    dst_path : string
         Path to the destination directory.
     figure : figure object
         Figure that was tagged and now should be saved as picture.
+    plot_name: string
+        Name for the exported plot.
     data_storage: string
         Method how the data should be stored. Available options:
             centralized: The raw data will copied only once. All other plots
