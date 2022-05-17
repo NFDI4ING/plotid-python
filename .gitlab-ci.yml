@@ -8,6 +8,10 @@
 # https://hub.docker.com/r/library/python/tags/
 image: python:latest
 
+stages:
+  - linting
+  - testing
+
 # Change pip's cache directory to be inside the project directory since we can
 # only cache local items.
 variables:
@@ -29,11 +33,25 @@ cache:
 before_script:
   - python --version  # For debugging
   - pip install -r requirements.txt  # install dependencies from file
+  - pip install flake8
+  - pip install pylint
 #  - pip install virtualenv
 #  - virtualenv venv
 #  - source venv/bin/activate
 
+PEP8:
+  stage: linting
+  allow_failure: true
+  script: flake8 --count . # PEP8 linting
+
+
+Pylint:
+  stage: linting
+  allow_failure: true
+  script: find . -type f -name '*.py' | xargs pylint -rn # Find all python files and check the code with pylint.
+
 test:
+  stage: testing
   tags: 
     - docker
   script:
