@@ -9,6 +9,7 @@ from tagplot_matplotlib import tagplot_matplotlib
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
+from tagplot import PlotOptions
 
 # %% Create data
 x = np.linspace(0, 10, 100)
@@ -41,12 +42,15 @@ position = (0.975, 0.35)
 class Test_tagplot_matplotlib(unittest.TestCase):
 
     def test_mplfigures(self):
-        [figs, ID] = tagplot_matplotlib(
-                        fig, ProjectID, method, rotation, position)
+        options = PlotOptions(fig, ProjectID, method, rotation, position)
+        [figs, ID] = tagplot_matplotlib(options)
         self.assertIsInstance(figs[0], Figure)
         self.assertIsInstance(figs[1], Figure)
+
+    def test_mplerror(self):
+        options = PlotOptions(3, ProjectID, method, rotation, position)
         with self.assertRaises(TypeError):
-            tagplot_matplotlib(3, ProjectID, method, rotation, position)
+            tagplot_matplotlib(options)
 
 
 if __name__ == '__main__':

@@ -28,6 +28,7 @@ y = random.rand(100) + 2
 y_2 = np.sin(x) + 2
 
 # %% Create figure
+
 # Create plot
 color1 = 'black'
 color2 = 'yellow'
