@@ -13,7 +13,7 @@ from numpy import random
 # import h5py as h5
 # import matplotlib
 import matplotlib.pyplot as plt
-from tagplot import PlotOptions
+from tagplot import PlotOptions, tagplot
 from publish import publish
 
 # %% Project ID
@@ -44,11 +44,11 @@ plt.plot(x, y_2, color=color1)
 fig = [fig1, fig2]
 
 # %% TagPlot
-p1 = PlotOptions(fig, plot_engine, prefix=ProjectID,
-                 method='2', location='east')
-[figs, ID] = p1.tagplot()
-# [figs, ID] = PlotOptions(fig, plot_engine, prefix=ProjectID,
-#                      method='2', location='west')
+# p1 = PlotOptions(fig, plot_engine, prefix=ProjectID,
+#                   method='2', location='east')
+# [figs, ID] = p1.tagplot()
+[figs, ID] = tagplot(fig, plot_engine, prefix=ProjectID,
+                     id_method='2', location='west')
 
 # %% Figure als tiff-Datei abspeichern
 for i, figure in enumerate(figs):

@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import create_id
 
 
-def tagplot_matplotlib(figs, prefix, method, rotation, position):
+def tagplot_matplotlib(plotid_object):
     """
     Add IDs to figures with matplotlib.
 
@@ -20,10 +20,10 @@ def tagplot_matplotlib(figs, prefix, method, rotation, position):
     TagPlot can tag multiple figures at once
     """
     # Check if figs is a valid figure or a list of valid figures
-    if isinstance(figs, matplotlib.figure.Figure):
+    if isinstance(plotid_object.figs, matplotlib.figure.Figure):
         pass
-    elif isinstance(figs, list):
-        for figure in figs:
+    elif isinstance(plotid_object.figs, list):
+        for figure in plotid_object.figs:
             if isinstance(figure, matplotlib.figure.Figure):
                 pass
     else:
@@ -34,14 +34,15 @@ def tagplot_matplotlib(figs, prefix, method, rotation, position):
     IDs = []
 
     # Loop to create and position the IDs
-    for fig in figs:
-
-        ID = create_id.create_id(method)
-        ID = prefix + str(ID)
+    for fig in plotid_object.figs:
+        ID = create_id.create_id(plotid_object.id_method)
+        ID = plotid_object.prefix + str(ID)
         IDs.append(ID)
 
         plt.figure(fig.number)
-        plt.figtext(x=position[0], y=position[1], s=ID, ha='left', wrap=True,
-                    rotation=rotation, fontsize=fontsize, color=color)
+        plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
+                    s=ID, ha='left', wrap=True,
+                    rotation=plotid_object.rotation,
+                    fontsize=fontsize, color=color)
         fig.tight_layout()
-    return [figs, IDs]
+    return [plotid_object.figs, IDs]
