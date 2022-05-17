@@ -8,6 +8,7 @@ Includes starting all tests and measuring the code coverage.
 import sys
 import unittest
 import coverage
+from sys import exit
 
 cov = coverage.Coverage()
 cov.start()
