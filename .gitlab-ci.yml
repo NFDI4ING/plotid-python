@@ -56,7 +56,7 @@ test:
     - docker
   script:
 #     - python -m unittest discover -s ./tests/ -p "test*" # deprecated unittest command
-      - python runner_tests.py
+      - python tests/runner_tests.py
 #    - pip install tox flake8  # you can also use tox
 #    - tox -e py36,flake8
 

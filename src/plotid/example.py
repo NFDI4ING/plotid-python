@@ -57,5 +57,5 @@ for i, figure in enumerate(figs):
     figure.savefig(name)
 
 # %% Publish
-publish('tests', '/home/chief/Dokumente/fst/plotid_python/data',
+publish('../../tests', '/home/chief/Dokumente/fst/plotid_python/data',
         fig1, 'Bild', 'individual')

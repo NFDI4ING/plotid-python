@@ -5,7 +5,7 @@ Unittests for CreateID
 """
 
 import unittest
-from create_id import create_id
+import src.plotid.create_id as cid
 
 
 class TestCreateID(unittest.TestCase):
@@ -15,20 +15,20 @@ class TestCreateID(unittest.TestCase):
 
     def test_existence(self):
         """Test if create_id returns a string."""
-        self.assertIsInstance(create_id(1), str)
-        self.assertIsInstance(create_id(2), str)
+        self.assertIsInstance(cid.create_id(1), str)
+        self.assertIsInstance(cid.create_id(2), str)
 
     def test_errors(self):
         """ Test if Errors are raised when id_method is wrong. """
         with self.assertRaises(ValueError):
-            create_id(3)
+            cid.create_id(3)
         with self.assertRaises(ValueError):
-            create_id('h')
+            cid.create_id('h')
 
     def test_length(self):
         """ Test if figure_id has the correct length. """
-        self.assertEqual(len(create_id(1)), 10)
-        self.assertEqual(len(create_id(2)), 8)
+        self.assertEqual(len(cid.create_id(1)), 10)
+        self.assertEqual(len(cid.create_id(2)), 8)
 
 
 if __name__ == '__main__':
