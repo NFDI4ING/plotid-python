@@ -52,6 +52,10 @@ class Test_tagplot_matplotlib(unittest.TestCase):
         with self.assertRaises(TypeError):
             tagplot_matplotlib(options)
 
+    def test_mpl_plotoptions(self):
+        with self.assertRaises(TypeError):
+            tagplot_matplotlib('wrong_object')
+
 
 if __name__ == '__main__':
     unittest.main()

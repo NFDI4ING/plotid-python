@@ -9,6 +9,7 @@ Functions:
 import matplotlib
 import matplotlib.pyplot as plt
 import create_id
+from plotoptions import PlotOptions
 
 
 def tagplot_matplotlib(plotid_object):
@@ -19,6 +20,10 @@ def tagplot_matplotlib(plotid_object):
     as Tag (Property of figure).
     TagPlot can tag multiple figures at once
     """
+    # Check if plotid_object is a valid instance of PlotOptions
+    if not isinstance(plotid_object, PlotOptions):
+        raise TypeError('The given options container is not an instance'
+                        'of PlotOptions.')
     # Check if figs is a valid figure or a list of valid figures
     if isinstance(plotid_object.figs, matplotlib.figure.Figure):
         pass
