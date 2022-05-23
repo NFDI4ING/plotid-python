@@ -12,6 +12,7 @@ from save_plot import save_plot
 figure = plt.figure()
 plot_name = 'PLOT_NAME'
 
+
 class TestSave_Plot(unittest.TestCase):
 
     def test_save_plot(self):
