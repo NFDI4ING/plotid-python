@@ -57,5 +57,7 @@ for i, figure in enumerate(figs):
     figure.savefig(name)
 
 # %% Publish
+# Arguments: Source directory, destination directory, figure, plot (which is
+# already saved as picture, publish-mode).
 publish('../../tests', '/home/chief/Dokumente/fst/plotid_python/data',
         fig1, 'Bild', 'individual')
