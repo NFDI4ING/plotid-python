@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""
+Publish a tagged plot along the corresponding research data.
+
+Export the tagged figure to a directory that also contains the raw data where
+the plot is based on. Additionally, the script that produced the plot will be
+copied to the destination directory.
+
+Functions:
+    publish(path-like, path-like, figure, string, string) -> None
+"""
 
 import os
 import shutil

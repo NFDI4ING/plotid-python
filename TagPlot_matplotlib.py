@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
+"""
+Tag your matplotlib plot with an ID.
 
-# from fcn_help.FST_colors import Colors
+Functions:
+    TagPlot_matplotlib(figure object, string) -> list
+"""
+
 import matplotlib
 import matplotlib.pyplot as plt
 import create_id
-# plt.style.use('./fcn_help/FST.mplstyle')
 
 
 def TagPlot_matplotlib(figs, prefix, method, rotation, position):

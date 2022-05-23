@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Example workflow for integrating plotIDs.
+Example workflow for integrating plotID.
+
+With tagplot an ID can be generated an printed on the plot. To export the plot
+along with the corresponding research data and the plot generating script use
+the function publish.
 """
 
 # %% Import modules

@@ -1,3 +1,5 @@
+"""Handling of hdf5 data files."""
+
 import h5py
 
 # Shows how to create an externalLink (symbolic) to a hdf5 File

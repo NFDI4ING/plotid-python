@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""
+Export a plot figure to a picture file.
+
+Functions:
+    save_plot(figure, string) -> path-like
+"""
 
 import matplotlib
 import matplotlib.pyplot as plt

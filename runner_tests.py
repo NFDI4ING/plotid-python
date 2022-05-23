@@ -1,4 +1,9 @@
 # -*- coding: utf-8 -*-
+"""
+Runner for all tests regarding the plotid project.
+
+Includes starting all tests and measuring the code coverage.
+"""
 
 import unittest
 import coverage
