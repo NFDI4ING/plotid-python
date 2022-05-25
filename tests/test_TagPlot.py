@@ -4,9 +4,9 @@
 Unittests for TagPlot
 '''
 import unittest
-from TagPlot import TagPlot
 import numpy as np
 import matplotlib.pyplot as plt
+from TagPlot import TagPlot
 
 
 # %% Create data
@@ -22,13 +22,11 @@ color2 = 'yellow'
 fig1 = plt.figure()
 plt.plot(x, y, color=color1)
 plt.plot(x, y_2, color=color2)
-plt.clf  # Close figure
 
 # 2.Figure
 fig2 = plt.figure()
 plt.plot(x, y, color=color2)
 plt.plot(x, y_2, color=color1)
-plt.clf  # Close figure
 
 fig = [fig1, fig2]
 
@@ -44,31 +42,31 @@ class TestTagPlot(unittest.TestCase):
         with self.assertRaises(TypeError):
             TagPlot('fig', ProjectID, plot_engine, method)
         with self.assertRaises(TypeError):
-            TagPlot(figs=fig1, prefix=ProjectID, engine=plot_engine)
+            TagPlot(fig1, plot_engine, prefix=ProjectID)
 
     def test_prefix(self):
         with self.assertRaises(TypeError):
-            TagPlot(fig, 3, plot_engine, method)
+            TagPlot(fig, plot_engine, 3, method)
 
     def test_plotengine(self):
         with self.assertRaises(ValueError):
-            TagPlot(fig, ProjectID, 1, method)
+            TagPlot(fig, 1, ProjectID, method)
         with self.assertRaises(ValueError):
-            TagPlot(fig, ProjectID, 'xyz', method)
+            TagPlot(fig, 'xyz', ProjectID, method)
 
     def test_idmethod(self):
         with self.assertRaises(TypeError):
-            TagPlot(fig, ProjectID, plot_engine, method='(0,1)')
+            TagPlot(fig, plot_engine, ProjectID, method='(0,1)')
         with self.assertRaises(TypeError):
-            TagPlot(fig, ProjectID, plot_engine, method='h')
+            TagPlot(fig, plot_engine, ProjectID, method='h')
         with self.assertRaises(TypeError):
-            TagPlot(fig, ProjectID, plot_engine, method='[0,1]')
+            TagPlot(fig, plot_engine, ProjectID, method='[0,1]')
 
     def test_location(self):
         with self.assertRaises(TypeError):
-            TagPlot(fig, ProjectID, plot_engine, method, location=1)
+            TagPlot(fig, plot_engine, ProjectID, method, location=1)
         with self.assertWarns(Warning):
-            TagPlot(fig, ProjectID, plot_engine, method, location='up')
+            TagPlot(fig, plot_engine, ProjectID, method, location='up')
 
 
 if __name__ == '__main__':

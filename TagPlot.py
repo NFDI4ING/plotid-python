@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""
+Tag your plot with an ID.
 
-from TagPlot_matplotlib import TagPlot_matplotlib
+For publishing the tagged plot along your research data have a look at the
+module publish.
+
+Functions:
+    TagPlot(figure object, string) -> list
+"""
+
 import warnings
+from TagPlot_matplotlib import TagPlot_matplotlib
 
 
 def TagPlot(figs, engine, prefix='', method=1, location='east'):
     """
-    Determine which plot engine should be used to tag the plots.
+    Tag your figure/plot with an ID.
 
-    After determining the engine, TagPlot calls the corresponding
+    After determining the plot engine, TagPlot calls the corresponding
     function which tags the plot.
 
     Parameters
     ----------
     figs : list
         Figures that should be tagged.
-    prefix : string
-        Will be added as prefix to the ID.
     engine : string
         Plot engine which should be used to tag the plot.
+    prefix : string
+            Will be added as prefix to the ID.
     method : int, optional
         Method for creating the ID. Create an ID by Unix time is referenced
         as 1, create a random ID with method=2. The default is 1.
@@ -61,7 +70,6 @@ def TagPlot(figs, engine, prefix='', method=1, location='east'):
     else:
         raise TypeError("Location is not a string.")
 
-    # TODO: Implement backwards combatibility with if-clauses
     match location:
         case 'north':
             rotation = 0
@@ -88,7 +96,7 @@ def TagPlot(figs, engine, prefix='', method=1, location='east'):
             rotation = 90
             position = (0.975, 0.35)
 
-    if engine == 'matplotlib' or engine == 'pyplot':
+    if engine in ('matplotlib', 'pyplot'):
         return TagPlot_matplotlib(figs, prefix, method, rotation, position)
     else:
         raise ValueError(f'The plot engine "{engine}" is not supported.')

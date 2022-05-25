@@ -1,10 +1,15 @@
 # -*- coding: utf-8 -*-
+"""
+Create an identifier to print it on a plot.
 
+Functions:
+    create_id(int) -> string
+"""
 import time
 import uuid
 
 
-def CreateID(method):
+def create_id(method):
     """
     Create an Identifier (str).
 
