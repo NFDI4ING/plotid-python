@@ -13,7 +13,7 @@ from numpy import random
 # import h5py as h5
 # import matplotlib
 import matplotlib.pyplot as plt
-from tagplot import PlotOptions, tagplot
+from tagplot import tagplot
 from publish import publish
 
 # %% Project ID
