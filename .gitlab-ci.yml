@@ -41,14 +41,14 @@ before_script:
 
 PEP8:
   stage: linting
-  allow_failure: true
+  # allow_failure: true
   script: flake8 --count . # PEP8 linting
 
 
 Pylint:
   stage: linting
   allow_failure: true
-  script: find . -type f -name '*.py' | xargs pylint -rn # Find all python files and check the code with pylint.
+  script: find . -type f -name '*.py' | xargs pylint -rn --fail-under=8.5 # Find all python files and check the code with pylint.
 
 test:
   stage: testing
