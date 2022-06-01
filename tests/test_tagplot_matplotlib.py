@@ -5,9 +5,9 @@ Unittests for TagPlot_matplotlib
 """
 
 import unittest
-from tagplot_matplotlib import tagplot_matplotlib
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
+from tagplot_matplotlib import tagplot_matplotlib
 from plotoptions import PlotOptions
 
 
