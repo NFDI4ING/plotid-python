@@ -6,53 +6,45 @@ Unittests for TagPlot_matplotlib
 
 import unittest
 from tagplot_matplotlib import tagplot_matplotlib
-import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
-from tagplot import PlotOptions
+from plotoptions import PlotOptions
 
-# %% Create data
-x = np.linspace(0, 10, 100)
-y = np.random.rand(100) + 2
-y_2 = np.sin(x) + 2
 
-# %% Create figure
-color1 = 'black'
-color2 = 'yellow'
-
-# 1.Figure
-fig1 = plt.figure()
-plt.plot(x, y, color=color1)
-plt.plot(x, y_2, color=color2)
-
-# 2.Figure
-fig2 = plt.figure()
-plt.plot(x, y, color=color2)
-plt.plot(x, y_2, color=color1)
-
-fig = [fig1, fig2]
+FIG1 = plt.figure()
+FIG2 = plt.figure()
+FIGS_AS_LIST = [FIG1, FIG2]
 
 # Constants for tests
-ProjectID = "MR01"
-method = 1
-rotation = 90
-position = (0.975, 0.35)
+PROJECT_ID = "MR01"
+METHOD = 1
+ROTATION = 90
+POSITION = (0.975, 0.35)
 
 
-class Test_tagplot_matplotlib(unittest.TestCase):
+class TestTagplotMatplotlib(unittest.TestCase):
+    """
+    Class for all unittests of the tagplot_matplotlib module.
+    """
 
     def test_mplfigures(self):
-        options = PlotOptions(fig, ProjectID, method, rotation, position)
-        [figs, ID] = tagplot_matplotlib(options)
+        """ Test of returned objects. Check if they are matplotlib figures. """
+        options = PlotOptions(FIGS_AS_LIST, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        [figs, _] = tagplot_matplotlib(options)
         self.assertIsInstance(figs[0], Figure)
         self.assertIsInstance(figs[1], Figure)
 
     def test_mplerror(self):
-        options = PlotOptions(3, ProjectID, method, rotation, position)
+        """ Test if Error is raised if wrong type of figures is given. """
+        options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION, POSITION)
         with self.assertRaises(TypeError):
             tagplot_matplotlib(options)
 
     def test_mpl_plotoptions(self):
+        """
+        Test if Error is raised if not an instance of PlotOptions is passed.
+        """
         with self.assertRaises(TypeError):
             tagplot_matplotlib('wrong_object')
 
