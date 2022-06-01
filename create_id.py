@@ -9,7 +9,7 @@ import time
 import uuid
 
 
-def create_id(method):
+def create_id(id_method):
     """
     Create an Identifier (str).
 
@@ -20,16 +20,16 @@ def create_id(method):
     -------
     ID
     """
-    if method == 1:
+    if id_method == 1:
         ID = time.time()  # UNIX Time
         ID = hex(int(ID))  # convert time to hexadecimal
         time.sleep(0.5)   # break for avoiding duplicate IDs
-    elif method == 2:
+    elif id_method == 2:
         ID = str(uuid.uuid4())  # creates a random UUID
         ID = ID[0:8]            # only use first 8 numbers
     else:
         raise ValueError(
-            f'Your chosen ID method "{method}" is not supported.\n'
+            f'Your chosen ID method "{id_method}" is not supported.\n'
             'At the moment these methods are available:\n'
             '"1": Unix time converted to hexadecimal\n'
             '"2": Random UUID')

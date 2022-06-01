@@ -11,10 +11,11 @@ Functions:
 """
 
 import warnings
-from TagPlot_matplotlib import TagPlot_matplotlib
+from plotoptions import PlotOptions
+from tagplot_matplotlib import tagplot_matplotlib
 
 
-def TagPlot(figs, engine, prefix='', method=1, location='east'):
+def tagplot(figs, engine, prefix='', id_method=1, location='east'):
     """
     Tag your figure/plot with an ID.
 
@@ -28,10 +29,10 @@ def TagPlot(figs, engine, prefix='', method=1, location='east'):
     engine : string
         Plot engine which should be used to tag the plot.
     prefix : string
-            Will be added as prefix to the ID.
-    method : int, optional
-        Method for creating the ID. Create an ID by Unix time is referenced
-        as 1, create a random ID with method=2. The default is 1.
+        Will be added as prefix to the ID.
+    id_method : int, optional
+        id_method for creating the ID. Create an ID by Unix time is referenced
+        as 1, create a random ID with id_method=2. The default is 1.
     location : string, optional
         Location for ID to be displayed on the plot. Default is 'east'.
 
@@ -58,12 +59,11 @@ def TagPlot(figs, engine, prefix='', method=1, location='east'):
     else:
         raise TypeError("Figures are not a list.")
 
-    # TODO: Rename method to more specific name (maybe id_method?).
-    # TODO: Change method key from integer to (more meaningful) string.
+    # TODO: Change id_method key from integer to (more meaningful) string.
     try:
-        method = int(method)
+        id_method = int(id_method)
     except ValueError:
-        raise TypeError('The chosen ID method is not an integer.')
+        raise TypeError('The chosen ID id_method is not an integer.')
 
     if isinstance(location, str):
         pass
@@ -91,21 +91,18 @@ def TagPlot(figs, engine, prefix='', method=1, location='east'):
             rotation = 0
             position = (0.5, 0.5)
         case _:
-            warnings.warn(f'Location "{location}" is not a defined location,'
-                          ' TagPlot uses location "east" instead.')
+            warnings.warn(f'Location "{location}" is not a defined '
+                          'location, TagPlot uses location "east" '
+                          'instead.')
             rotation = 90
             position = (0.975, 0.35)
 
-    if engine in ('matplotlib', 'pyplot'):
-        return TagPlot_matplotlib(figs, prefix, method, rotation, position)
-    else:
-        raise ValueError(f'The plot engine "{engine}" is not supported.')
+    option_container = PlotOptions(figs, prefix, id_method,
+                                   rotation, position)
 
-
-# Following code only works for python >= 3.10
-        # match engine:
-        #     case 'matplotlib' | 'pyplot':
-        #         return TagPlot_matplotlib(figs, prefix, method)
-        #     case _:
-        #         raise ValueError(
-        #             f'The plot engine "{engine}" is not supported.')
+    match engine:
+        case 'matplotlib' | 'pyplot':
+            return tagplot_matplotlib(option_container)
+        case _:
+            raise ValueError(
+                f'The plot engine "{engine}" is not supported.')
