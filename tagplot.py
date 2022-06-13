@@ -48,23 +48,6 @@ def tagplot(figs, engine, prefix='', id_method=1, location='east'):
         figures were given. The first list contains the tagged figures.
         The second list contains the corresponding IDs as strings.
     """
-    # %% Validate inputs
-    if isinstance(prefix, str):
-        pass
-    else:
-        raise TypeError("Prefix is not a string.")
-
-    if isinstance(figs, list):
-        pass
-    else:
-        raise TypeError("Figures are not a list.")
-
-    # TODO: Change id_method key from integer to (more meaningful) string.
-    try:
-        id_method = int(id_method)
-    except ValueError:
-        raise TypeError('The chosen ID id_method is not an integer.')
-
     if isinstance(location, str):
         pass
     else:
@@ -99,6 +82,7 @@ def tagplot(figs, engine, prefix='', id_method=1, location='east'):
 
     option_container = PlotOptions(figs, prefix, id_method,
                                    rotation, position)
+    option_container.validate_input()
 
     match engine:
         case 'matplotlib' | 'pyplot':
