@@ -15,7 +15,7 @@ import os
 import shutil
 import sys
 import warnings
-from save_plot import save_plot
+import plotid.save_plot as save_plot
 
 
 def publish(src_datapath, dst_path, figure, plot_name, data_storage):
