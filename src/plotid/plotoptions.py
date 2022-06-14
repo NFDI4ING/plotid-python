@@ -46,24 +46,19 @@ class PlotOptions:
 
         Returns
         -------
-        0, if all checks succeeded.
+        0, if all checks succeed.
 
         """
         # %% Validate inputs
+        # Input validation for figs is done in submodules tagplot_$engine.py
         if isinstance(self.prefix, str):
             pass
         else:
             raise TypeError("Prefix is not a string.")
 
-        if isinstance(self.figs, list):
+        if isinstance(self.id_method, str):
             pass
         else:
-            raise TypeError("Figures are not a list.")
-
-        # TODO: Change id_method key from integer to (more meaningful) string.
-        try:
-            self.id_method = int(self.id_method)
-        except ValueError:
-            raise TypeError('The chosen ID id_method is not an integer.')
+            raise TypeError('The chosen id_method is not a string.')
 
         return 0

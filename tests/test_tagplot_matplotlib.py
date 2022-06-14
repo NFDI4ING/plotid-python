@@ -17,7 +17,7 @@ FIGS_AS_LIST = [FIG1, FIG2]
 
 # Constants for tests
 PROJECT_ID = "MR01"
-METHOD = 1
+METHOD = 'time'
 ROTATION = 90
 POSITION = (0.975, 0.35)
 
@@ -34,6 +34,15 @@ class TestTagplotMatplotlib(unittest.TestCase):
         [figs, _] = tagplot_matplotlib(options)
         self.assertIsInstance(figs[0], Figure)
         self.assertIsInstance(figs[1], Figure)
+
+    def test_single_mplfigure(self):
+        """
+        Test of returned objects. Check if matplotlib figures are returned,
+        if a single matplot figure is given (not as a list).
+        """
+        options = PlotOptions(FIG1, PROJECT_ID, METHOD, ROTATION, POSITION)
+        [figs, _] = tagplot_matplotlib(options)
+        self.assertIsInstance(figs[0], Figure)
 
     def test_mplerror(self):
         """ Test if Error is raised if wrong type of figures is given. """

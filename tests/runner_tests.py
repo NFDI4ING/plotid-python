@@ -6,9 +6,9 @@ Includes starting all tests and measuring the code coverage.
 """
 
 import sys
+import os
 import unittest
 import coverage
-import os
 
 path = os.path.abspath('src/plotid')
 sys.path.append(path)

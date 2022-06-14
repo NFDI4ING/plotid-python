@@ -15,8 +15,8 @@ class TestCreateID(unittest.TestCase):
 
     def test_existence(self):
         """Test if create_id returns a string."""
-        self.assertIsInstance(cid.create_id(1), str)
-        self.assertIsInstance(cid.create_id(2), str)
+        self.assertIsInstance(cid.create_id('time'), str)
+        self.assertIsInstance(cid.create_id('random'), str)
 
     def test_errors(self):
         """ Test if Errors are raised when id_method is wrong. """
@@ -27,8 +27,8 @@ class TestCreateID(unittest.TestCase):
 
     def test_length(self):
         """ Test if figure_id has the correct length. """
-        self.assertEqual(len(cid.create_id(1)), 10)
-        self.assertEqual(len(cid.create_id(2)), 8)
+        self.assertEqual(len(cid.create_id('time')), 10)
+        self.assertEqual(len(cid.create_id('random')), 8)
 
 
 if __name__ == '__main__':

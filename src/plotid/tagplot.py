@@ -15,7 +15,7 @@ from plotoptions import PlotOptions
 from tagplot_matplotlib import tagplot_matplotlib
 
 
-def tagplot(figs, engine, prefix='', id_method=1, location='east'):
+def tagplot(figs, engine, prefix='', id_method='time', location='east'):
     """
     Tag your figure/plot with an ID.
 

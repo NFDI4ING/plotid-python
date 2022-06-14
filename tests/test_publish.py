@@ -109,11 +109,6 @@ class TestPublish(unittest.TestCase):
         os.mkdir(INVISIBLE_PATH)
         publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
 
-    def test_picture(self):
-        """ Test if Error is raised if fig is not a valid figure object. """
-        with self.assertRaises(TypeError):
-            publish(SRC_DIR, DST_PATH, 'fig', PIC_NAME, 'individual')
-
     def test_data_storage(self):
         """
         Test if Error is raised when unsupported storage method was chosen.

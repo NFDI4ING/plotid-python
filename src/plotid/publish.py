@@ -55,10 +55,6 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
         raise FileNotFoundError('The specified destination directory '
                                 'does not exist.')
 
-    # Check if handed over figure is not empty.
-    if not figure:
-        raise TypeError('No figure was given. ')
-
     # If dst dir already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
         warnings.warn(f'Folder "{dst_dirname}" already exists – '
@@ -87,9 +83,10 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
             # Does nothing, not implemented yet
             pass
         case 'individual':
-            # Copy data to invisible folder
+            # Copy all files to destination directory
             print('Copying data has been started. Depending on the size of '
                   'your data this may take a while...')
+            # Copy data to invisible folder
             shutil.copytree(src_datapath, dst_path_invisible)
 
             # Copy script that calls this function to folder
@@ -107,4 +104,3 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
     print(f'Publish was successful.\nYour plot "{plot_path}",\n'
           f'your data "{src_datapath}"\nand your script "{sys.argv[0]}"\n'
           f'were copied to {dst_path}\nin {data_storage} mode.')
-    return

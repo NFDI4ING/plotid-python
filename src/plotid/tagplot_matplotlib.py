@@ -26,7 +26,7 @@ def tagplot_matplotlib(plotid_object):
                         'of PlotOptions.')
     # Check if figs is a valid figure or a list of valid figures
     if isinstance(plotid_object.figs, matplotlib.figure.Figure):
-        pass
+        plotid_object.figs = [plotid_object.figs]
     elif isinstance(plotid_object.figs, list):
         for figure in plotid_object.figs:
             if isinstance(figure, matplotlib.figure.Figure):
