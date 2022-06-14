@@ -48,7 +48,7 @@ PEP8:
 Pylint:
   stage: linting
   # allow_failure: true
-  script: find . -type f -name '*.py' | xargs pylint -rn --fail-under=9 # Find all python files and check the code with pylint.
+  script: find src/plotid/ tests/ -type f -name '*.py' | xargs pylint -rn --fail-under=9 # Find all python files and check the code with pylint.
 
 test:
   stage: testing
@@ -56,7 +56,7 @@ test:
     - docker
   script:
 #     - python -m unittest discover -s ./tests/ -p "test*" # deprecated unittest command
-      - python runner_tests.py
+      - python tests/runner_tests.py
 #    - pip install tox flake8  # you can also use tox
 #    - tox -e py36,flake8
 
