@@ -8,8 +8,8 @@ Functions:
 
 import matplotlib
 import matplotlib.pyplot as plt
-import src.plotid.create_id as create_id
-from src.plotid.plotoptions import PlotOptions
+import plotid.create_id as create_id
+from plotid.plotoptions import PlotOptions
 
 
 def tagplot_matplotlib(plotid_object):

@@ -11,8 +11,8 @@ Functions:
 """
 
 import warnings
-from src.plotid.plotoptions import PlotOptions
-from src.plotid.tagplot_matplotlib import tagplot_matplotlib
+from plotid.plotoptions import PlotOptions
+from plotid.tagplot_matplotlib import tagplot_matplotlib
 
 
 def tagplot(figs, engine, prefix='', id_method='time', location='east'):

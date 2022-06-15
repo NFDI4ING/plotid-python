@@ -5,7 +5,7 @@ Unittests for CreateID
 """
 
 import unittest
-import src.plotid.create_id as cid
+import plotid.create_id as cid
 
 
 class TestCreateID(unittest.TestCase):

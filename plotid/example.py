@@ -11,8 +11,8 @@ the function publish.
 import numpy as np
 # import h5py as h5
 import matplotlib.pyplot as plt
-from src.plotid.tagplot import tagplot
-from src.plotid.publish import publish
+from plotid.tagplot import tagplot
+from plotid.publish import publish
 
 # %% Set Project ID
 PROJECT_ID = "MR04_"

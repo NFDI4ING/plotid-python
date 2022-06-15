@@ -7,7 +7,7 @@ Unittests for save_plot
 import os
 import unittest
 import matplotlib.pyplot as plt
-from src.plotid.save_plot import save_plot
+from plotid.save_plot import save_plot
 
 FIGURE = plt.figure()
 PLOT_NAME = 'PLOT_NAME'

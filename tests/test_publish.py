@@ -10,7 +10,7 @@ import sys
 import shutil
 from unittest.mock import patch
 import matplotlib.pyplot as plt
-from src.plotid.publish import publish
+from plotid.publish import publish
 
 
 SRC_DIR = 'test_src_folder'

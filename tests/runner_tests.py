@@ -10,7 +10,7 @@ import os
 import unittest
 import coverage
 
-path = os.path.abspath('src/plotid')
+path = os.path.abspath('plotid')
 sys.path.append(path)
 
 cov = coverage.Coverage()
