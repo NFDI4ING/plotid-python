@@ -7,8 +7,8 @@ Unittests for TagPlot_matplotlib
 import unittest
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
-from tagplot_matplotlib import tagplot_matplotlib
-from plotoptions import PlotOptions
+from src.plotid.tagplot_matplotlib import tagplot_matplotlib
+from src.plotid.plotoptions import PlotOptions
 
 
 FIG1 = plt.figure()

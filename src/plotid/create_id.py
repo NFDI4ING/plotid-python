@@ -3,7 +3,7 @@
 Create an identifier to print it on a plot.
 
 Functions:
-    create_id(int) -> string
+    create_id(str) -> string
 """
 import time
 import uuid
