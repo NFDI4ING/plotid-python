@@ -30,9 +30,10 @@ def tagplot(figs, engine, prefix='', id_method='time', location='east'):
         Plot engine which should be used to tag the plot.
     prefix : string
         Will be added as prefix to the ID.
-    id_method : int, optional
+    id_method : string, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
-        as 1, create a random ID with id_method=2. The default is 1.
+        as 'time', create a random ID with id_method='random'.
+        The default is 'time'.
     location : string, optional
         Location for ID to be displayed on the plot. Default is 'east'.
 

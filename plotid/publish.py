@@ -18,7 +18,8 @@ import warnings
 from plotid.save_plot import save_plot
 
 
-def publish(src_datapath, dst_path, figure, plot_name, data_storage):
+def publish(src_datapath, dst_path, figure, plot_name,
+            data_storage='individual'):
     """
     Save plot, data and measuring script.
 
@@ -37,7 +38,7 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
             centralized: The raw data will copied only once. All other plots
                 will reference this data via sym link.
             individual: The complete raw data will be copied to a folder for
-                every plot, respectively.
+                every plot, respectively. This is the default value.
 
     Returns
     -------
