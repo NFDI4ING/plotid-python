@@ -77,7 +77,7 @@ Optional parameters can be used to customize the publish process.
             - centralized: The raw data will copied only once. All other plots will reference this data via sym link.
             - individual: The complete raw data will be copied to a folder for every plot, respectively.
 Example:
-`publish('/home/user/Documents/research_data', '/home/user/Documents/exported_data', FIG1, 'Energy_over_time')
+`publish('/home/user/Documents/research_data', '/home/user/Documents/exported_data', FIG1, 'EnergyOverTime-Plot')
 
 ## Build
 If you want to build PlotID yourself, follow these steps:  

@@ -3,7 +3,7 @@
 Tag your matplotlib plot with an ID.
 
 Functions:
-    TagPlot_matplotlib(figure object, string) -> list
+    tagplot_matplotlib(figure object, string) -> list
 """
 
 import matplotlib
