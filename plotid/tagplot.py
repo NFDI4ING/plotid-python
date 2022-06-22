@@ -11,11 +11,11 @@ Functions:
 """
 
 import warnings
-from plotoptions import PlotOptions
-from tagplot_matplotlib import tagplot_matplotlib
+from plotid.plotoptions import PlotOptions
+from plotid.tagplot_matplotlib import tagplot_matplotlib
 
 
-def tagplot(figs, engine, prefix='', id_method=1, location='east'):
+def tagplot(figs, engine, prefix='', id_method='time', location='east'):
     """
     Tag your figure/plot with an ID.
 
@@ -30,9 +30,10 @@ def tagplot(figs, engine, prefix='', id_method=1, location='east'):
         Plot engine which should be used to tag the plot.
     prefix : string
         Will be added as prefix to the ID.
-    id_method : int, optional
+    id_method : string, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
-        as 1, create a random ID with id_method=2. The default is 1.
+        as 'time', create a random ID with id_method='random'.
+        The default is 'time'.
     location : string, optional
         Location for ID to be displayed on the plot. Default is 'east'.
 
@@ -48,23 +49,6 @@ def tagplot(figs, engine, prefix='', id_method=1, location='east'):
         figures were given. The first list contains the tagged figures.
         The second list contains the corresponding IDs as strings.
     """
-    # %% Validate inputs
-    if isinstance(prefix, str):
-        pass
-    else:
-        raise TypeError("Prefix is not a string.")
-
-    if isinstance(figs, list):
-        pass
-    else:
-        raise TypeError("Figures are not a list.")
-
-    # TODO: Change id_method key from integer to (more meaningful) string.
-    try:
-        id_method = int(id_method)
-    except ValueError:
-        raise TypeError('The chosen ID id_method is not an integer.')
-
     if isinstance(location, str):
         pass
     else:
@@ -99,6 +83,7 @@ def tagplot(figs, engine, prefix='', id_method=1, location='east'):
 
     option_container = PlotOptions(figs, prefix, id_method,
                                    rotation, position)
+    option_container.validate_input()
 
     match engine:
         case 'matplotlib' | 'pyplot':

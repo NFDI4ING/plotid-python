@@ -3,13 +3,13 @@
 Tag your matplotlib plot with an ID.
 
 Functions:
-    TagPlot_matplotlib(figure object, string) -> list
+    tagplot_matplotlib(figure object, string) -> list
 """
 
 import matplotlib
 import matplotlib.pyplot as plt
-import create_id
-from plotoptions import PlotOptions
+import plotid.create_id as create_id
+from plotid.plotoptions import PlotOptions
 
 
 def tagplot_matplotlib(plotid_object):
@@ -26,7 +26,7 @@ def tagplot_matplotlib(plotid_object):
                         'of PlotOptions.')
     # Check if figs is a valid figure or a list of valid figures
     if isinstance(plotid_object.figs, matplotlib.figure.Figure):
-        pass
+        plotid_object.figs = [plotid_object.figs]
     elif isinstance(plotid_object.figs, list):
         for figure in plotid_object.figs:
             if isinstance(figure, matplotlib.figure.Figure):
@@ -36,18 +36,18 @@ def tagplot_matplotlib(plotid_object):
 
     fontsize = 'small'
     color = 'grey'
-    IDs = []
+    all_ids_as_list = []
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
-        ID = create_id.create_id(plotid_object.id_method)
-        ID = plotid_object.prefix + str(ID)
-        IDs.append(ID)
+        figure_id = create_id.create_id(plotid_object.id_method)
+        figure_id = plotid_object.prefix + str(figure_id)
+        all_ids_as_list.append(figure_id)
 
         plt.figure(fig.number)
         plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
-                    s=ID, ha='left', wrap=True,
+                    s=figure_id, ha='left', wrap=True,
                     rotation=plotid_object.rotation,
                     fontsize=fontsize, color=color)
         fig.tight_layout()
-    return [plotid_object.figs, IDs]
+    return [plotid_object.figs, all_ids_as_list]

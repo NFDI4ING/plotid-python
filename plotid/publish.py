@@ -15,10 +15,11 @@ import os
 import shutil
 import sys
 import warnings
-from save_plot import save_plot
+from plotid.save_plot import save_plot
 
 
-def publish(src_datapath, dst_path, figure, plot_name, data_storage):
+def publish(src_datapath, dst_path, figure, plot_name,
+            data_storage='individual'):
     """
     Save plot, data and measuring script.
 
@@ -37,7 +38,7 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
             centralized: The raw data will copied only once. All other plots
                 will reference this data via sym link.
             individual: The complete raw data will be copied to a folder for
-                every plot, respectively.
+                every plot, respectively. This is the default value.
 
     Returns
     -------
@@ -54,10 +55,6 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
     if not os.path.exists(dst_path_head):
         raise FileNotFoundError('The specified destination directory '
                                 'does not exist.')
-
-    # Check if handed over figure is not empty.
-    if not figure:
-        raise TypeError('No figure was given. ')
 
     # If dst dir already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
@@ -87,15 +84,18 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
             # Does nothing, not implemented yet
             pass
         case 'individual':
-            # Copy data to invisible folder
+            # Copy all files to destination directory
             print('Copying data has been started. Depending on the size of '
                   'your data this may take a while...')
+            # Copy data to invisible folder
             shutil.copytree(src_datapath, dst_path_invisible)
 
             # Copy script that calls this function to folder
             shutil.copy2(sys.argv[0], dst_path_invisible)
             # Copy plot file to folder
-            shutil.move(plot_path, dst_path_invisible)
+            if os.path.isfile(plot_path):
+                shutil.copy2(plot_path, dst_path_invisible)
+                os.remove(plot_path)
         case _:
             raise ValueError('The data storage method {data_storage} '
                              'is not available.')
@@ -107,4 +107,3 @@ def publish(src_datapath, dst_path, figure, plot_name, data_storage):
     print(f'Publish was successful.\nYour plot "{plot_path}",\n'
           f'your data "{src_datapath}"\nand your script "{sys.argv[0]}"\n'
           f'were copied to {dst_path}\nin {data_storage} mode.')
-    return

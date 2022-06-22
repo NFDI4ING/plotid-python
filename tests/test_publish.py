@@ -1,20 +1,19 @@
 # -*- coding: utf-8 -*-
 
-'''
-Unittests for Publish
-'''
+"""
+Unittests for publish
+"""
 
 import unittest
 import os
 import sys
 import shutil
-import base64
-import matplotlib.pyplot as plt
 from unittest.mock import patch
-from publish import publish
+import matplotlib.pyplot as plt
+from plotid.publish import publish
+
 
 SRC_DIR = 'test_src_folder'
-IMG_DATA = b'iVBORw0KGgoAAAANSUhEUgAAAUAAAAFAAgMAAACw/k05AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAAxQTFRFAAAAHBwcVFRU////6irJIAAAAIVJREFUeNrt3TERACAQBLHTgQlMU6GQDkz8MF9kBcTCJmrY2IWtJPMWdoBAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAv+A5RMHtesBZRvjTSF8ofkAAAAASUVORK5CYII='  # noqa: E501
 PIC_NAME = 'test_picture'
 DST_DIR = 'test_dst_folder'
 DST_PARENT_DIR = 'test_parent'
@@ -24,27 +23,32 @@ fig = plt.figure()
 
 
 class TestPublish(unittest.TestCase):
+    """
+    Class for all unittests of the publish module.
+    """
 
     def setUp(self):
+        """ Generate source and destination directory and test image. """
         os.makedirs(SRC_DIR, exist_ok=True)
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
-        with open(PIC_NAME, "wb") as test_pic:
-            test_pic.write(base64.decodebytes(IMG_DATA))
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
     def test_publish(self):
+        """ Test publish and check if an exported picture file exists. """
         publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
         assert os.path.isfile(os.path.join(DST_PATH, PIC_NAME + '.png'))
 
     def test_src_directory(self):
+        """ Test if Error is raised when source directory does not exist."""
         with self.assertRaises(FileNotFoundError):
             publish('not_existing_folder', DST_PATH, fig,
                     PIC_NAME, 'individual')
 
     def test_dst_directory(self):
+        """ Test if Error is raised when destination dir does not exist."""
         with self.assertRaises(FileNotFoundError):
             publish(SRC_DIR, 'not_existing_folder',
                     fig, PIC_NAME, 'individual')
@@ -54,6 +58,10 @@ class TestPublish(unittest.TestCase):
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
     def test_dst_already_exists_yes(self):
+        """
+        Test if publish succeeds if the user wants to overwrite an existing
+        destination directory.
+        """
         os.mkdir(DST_PATH)
         # Mock user input as 'yes'
         with patch('builtins.input', return_value='yes'):
@@ -64,6 +72,10 @@ class TestPublish(unittest.TestCase):
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
     def test_dst_already_exists_no(self):
+        """
+        Test if publish exits with error if the user does not want to overwrite
+        an existing destination directory by user input 'no'.
+        """
         os.mkdir(DST_PATH)
         # Mock user input as 'no'
         with patch('builtins.input', return_value='no'):
@@ -75,6 +87,10 @@ class TestPublish(unittest.TestCase):
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
     def test_dst_already_exists_empty(self):
+        """
+        Test if publish exits with error if the user does not want to overwrite
+        an existing destination directory by missing user input.
+        """
         os.mkdir(DST_PATH)
         # Mock user input as empty (no should be default).
         with patch('builtins.input', return_value=''):
@@ -86,21 +102,24 @@ class TestPublish(unittest.TestCase):
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
     def test_dst__invisible_already_exists(self):
+        """
+        Test if publish succeeds when there is already an invisible
+        directory from a previous run (delete the folder and proceed).
+        """
         os.mkdir(INVISIBLE_PATH)
         publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
 
-    def test_picture(self):
-        with self.assertRaises(TypeError):
-            publish(SRC_DIR, DST_PATH, 'fig', PIC_NAME, 'individual')
-
     def test_data_storage(self):
+        """
+        Test if Error is raised when unsupported storage method was chosen.
+        """
         with self.assertRaises(ValueError):
             publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'none_existing_method')
 
     def tearDown(self):
+        """ Delete all files created in setUp. """
         shutil.rmtree(SRC_DIR)
         shutil.rmtree(DST_PARENT_DIR)
-        os.remove(PIC_NAME)
 
 
 if __name__ == '__main__':

@@ -1,72 +1,63 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-'''
+"""
 Unittests for tagplot
-'''
+"""
+
 import unittest
-import numpy as np
 import matplotlib.pyplot as plt
 from tagplot import tagplot
 
-
-# %% Create data
-x = np.linspace(0, 10, 100)
-y = np.random.rand(100) + 2
-y_2 = np.sin(x) + 2
-
-# %% Create figure
-color1 = 'black'
-color2 = 'yellow'
-
-# 1.Figure
-fig1 = plt.figure()
-plt.plot(x, y, color=color1)
-plt.plot(x, y_2, color=color2)
-
-# 2.Figure
-fig2 = plt.figure()
-plt.plot(x, y, color=color2)
-plt.plot(x, y_2, color=color1)
-
-fig = [fig1, fig2]
-
 # Constants for tests
-ProjectID = "MR01"
-plot_engine = "matplotlib"
-method = 1
+FIG1 = plt.figure()
+FIG2 = plt.figure()
+FIGS_AS_LIST = [FIG1, FIG2]
+
+PROJECT_ID = "MR01"
+PLOT_ENGINE = "matplotlib"
+METHOD = 'time'
 
 
-class Test_tagplot(unittest.TestCase):
-
-    def test_figures(self):
-        with self.assertRaises(TypeError):
-            tagplot('fig', ProjectID, plot_engine, method)
-        with self.assertRaises(TypeError):
-            tagplot(fig1, plot_engine, prefix=ProjectID)
+class TestTagplot(unittest.TestCase):
+    """
+    Class for all unittests of the tagplot module.
+    """
 
     def test_prefix(self):
+        """ Test if Error is raised if prefix is not a string. """
         with self.assertRaises(TypeError):
-            tagplot(fig, plot_engine, 3, method)
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, 3, METHOD, location='southeast')
 
     def test_plotengine(self):
+        """
+        Test if Errors are raised if the provided plot engine is not supported.
+        """
         with self.assertRaises(ValueError):
-            tagplot(fig, 1, ProjectID, method)
+            tagplot(FIGS_AS_LIST, 1, PROJECT_ID, METHOD, location='north')
         with self.assertRaises(ValueError):
-            tagplot(fig, 'xyz', ProjectID, method)
+            tagplot(FIGS_AS_LIST, 'xyz', PROJECT_ID, METHOD, location='south')
 
     def test_idmethod(self):
+        """
+        Test if Errors are raised if the id_method is not an string.
+        """
         with self.assertRaises(TypeError):
-            tagplot(fig, plot_engine, ProjectID, method='(0,1)')
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, id_method=(0, 1),
+                    location='west')
         with self.assertRaises(TypeError):
-            tagplot(fig, plot_engine, ProjectID, method='h')
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, id_method=1)
         with self.assertRaises(TypeError):
-            tagplot(fig, plot_engine, ProjectID, method='[0,1]')
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, id_method=[0, 1])
 
     def test_location(self):
+        """
+        Test if Errors are raised if the provided location is not supported.
+        """
         with self.assertRaises(TypeError):
-            tagplot(fig, plot_engine, ProjectID, method, location=1)
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, METHOD, location=1)
         with self.assertWarns(Warning):
-            tagplot(fig, plot_engine, ProjectID, method, location='up')
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, METHOD,
+                    location='up')
 
 
 if __name__ == '__main__':

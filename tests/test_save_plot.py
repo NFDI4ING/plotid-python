@@ -1,25 +1,30 @@
 # -*- coding: utf-8 -*-
 
-'''
+"""
 Unittests for save_plot
-'''
+"""
 
 import os
 import unittest
 import matplotlib.pyplot as plt
-from save_plot import save_plot
+from plotid.save_plot import save_plot
 
-figure = plt.figure()
-plot_name = 'PLOT_NAME'
+FIGURE = plt.figure()
+PLOT_NAME = 'PLOT_NAME'
 
 
-class TestSave_Plot(unittest.TestCase):
+class TestSavePlot(unittest.TestCase):
+    """
+    Class for all unittests of the save_plot module.
+    """
 
     def test_save_plot(self):
-        save_plot(figure, plot_name, extension='jpg')
-        os.remove(plot_name + '.jpg')
+        """  Test if save_plot succeeds with valid arguments. """
+        save_plot(FIGURE, PLOT_NAME, extension='jpg')
+        os.remove(PLOT_NAME + '.jpg')
 
     def test_wrong_fig_type(self):
+        """ Test if Error is raised when not a figure object is given. """
         with self.assertRaises(TypeError):
             save_plot('figure', 'PLOT_NAME', extension='jpg')
 

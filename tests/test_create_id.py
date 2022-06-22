@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-'''
+"""
 Unittests for CreateID
-'''
+"""
+
 import unittest
-from create_id import create_id
+import plotid.create_id as cid
 
 
 class TestCreateID(unittest.TestCase):
+    """
+    Class for all unittests of the create_id module.
+    """
 
     def test_existence(self):
-        self.assertIsInstance(create_id(1), str)
-        self.assertIsInstance(create_id(2), str)
+        """Test if create_id returns a string."""
+        self.assertIsInstance(cid.create_id('time'), str)
+        self.assertIsInstance(cid.create_id('random'), str)
 
     def test_errors(self):
+        """ Test if Errors are raised when id_method is wrong. """
         with self.assertRaises(ValueError):
-            create_id(3)
+            cid.create_id(3)
         with self.assertRaises(ValueError):
-            create_id('h')
+            cid.create_id('h')
 
     def test_length(self):
-        self.assertEqual(len(create_id(1)), 10)
-        self.assertEqual(len(create_id(2)), 8)
+        """ Test if figure_id has the correct length. """
+        self.assertEqual(len(cid.create_id('time')), 10)
+        self.assertEqual(len(cid.create_id('random')), 8)
 
 
 if __name__ == '__main__':
