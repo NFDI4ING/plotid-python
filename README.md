@@ -11,7 +11,7 @@ PlotID is a program connected to Research Data Management (RDM). It has two main
 Currently there are two options to run PlotID. Either install it via pip from the Python Package Index (PyPi) or install PlotID from the source code.
 
 ### From PyPi with pip
-1. *Optional* Create a virtual environment and activate it:  
+1. [Optional] Create a virtual environment and activate it:  
 ```bash
 pip install venv
 mkdir venv  
