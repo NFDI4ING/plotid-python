@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Unittests for TagPlot_matplotlib
+"""
+
+import unittest
+import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
+from plotid.tagplot_matplotlib import tagplot_matplotlib
+from plotid.plotoptions import PlotOptions
+
+
+FIG1 = plt.figure()
+FIG2 = plt.figure()
+FIGS_AS_LIST = [FIG1, FIG2]
+
+# Constants for tests
+PROJECT_ID = "MR01"
+METHOD = 'time'
+ROTATION = 90
+POSITION = (0.975, 0.35)
+
+
+class TestTagplotMatplotlib(unittest.TestCase):
+    """
+    Class for all unittests of the tagplot_matplotlib module.
+    """
+
+    def test_mplfigures(self):
+        """ Test of returned objects. Check if they are matplotlib figures. """
+        options = PlotOptions(FIGS_AS_LIST, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        [figs, _] = tagplot_matplotlib(options)
+        self.assertIsInstance(figs[0], Figure)
+        self.assertIsInstance(figs[1], Figure)
+
+    def test_single_mplfigure(self):
+        """
+        Test of returned objects. Check if matplotlib figures are returned,
+        if a single matplot figure is given (not as a list).
+        """
+        options = PlotOptions(FIG1, PROJECT_ID, METHOD, ROTATION, POSITION)
+        [figs, _] = tagplot_matplotlib(options)
+        self.assertIsInstance(figs[0], Figure)
+
+    def test_mplerror(self):
+        """ Test if Error is raised if wrong type of figures is given. """
+        options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION, POSITION)
+        with self.assertRaises(TypeError):
+            tagplot_matplotlib(options)
+
+    def test_mpl_plotoptions(self):
+        """
+        Test if Error is raised if not an instance of PlotOptions is passed.
+        """
+        with self.assertRaises(TypeError):
+            tagplot_matplotlib('wrong_object')
+
+
+if __name__ == '__main__':
+    unittest.main()
