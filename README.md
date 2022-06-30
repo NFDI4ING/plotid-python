@@ -43,7 +43,7 @@ plotID has two main functionalities:
 2. Export the resulting file to a specified directory along the corresponding research data, the plot is based on. Additionally, the script that created the plot will also be copied to the directory.
 
 ### tagplot()
-Tag your figure/plot with an ID.  
+Tag your figure/plot with an ID. It is possible to tag multiple figures at once.  
 `tagplot(figures, plot_engine)`  
 The variable "figures" can be a single figure or a list of multiple figures.  
 The argument "plot_engine" defines which plot engine was used to create the figures. It also determines which plot engine plotID uses to place the ID on the plot. Currently supported plot engines are:
@@ -69,13 +69,13 @@ FIGS_AS_LIST = [FIG1, FIG2]
 
 
 ### publish()
-Save plot, data and measuring script.
+Save plot, data and measuring script. It is possible to export multiple figures at once.
 `publish(src_datapath, dst_path, figure, plot_name)`
 
 - "src_datapath" specifies the path to (raw) data that should be published.  
 - "dst_path" is the path to the destination directory, where all the data should be copied/exported to.  
-- "figure" expects the figure that was tagged and now should be saved as picture.  
-- "plot_name" will be the file name for the exported plot.  
+- "figure" expects the figure or a list of figures that were tagged and now should be saved as pictures.  
+- "plot_names" will be the file names for the exported plots. If you give only one plot name but several figures, plotID will name the exported plots with an appended number, e.g. example_fig1.png, example_fig2.png, ...  
 
 Optional parameters can be used to customize the publish process.
 - data_storage: str, optional  
@@ -95,6 +95,7 @@ If you want to build plotID yourself, follow these steps:
 `python3 tests/runner_tests.py`
 4. Build the package
 `python3 -m build`
+
 
 ## Documentation
 If you have more questions about plotID, please have a look at the [documentation](link-to-docs).  

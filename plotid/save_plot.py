@@ -7,33 +7,59 @@ Functions:
     save_plot(figure, string) -> path-like
 """
 
+import warnings
 import matplotlib
 import matplotlib.pyplot as plt
 
 
-def save_plot(figure, plot_name, extension='png'):
+def save_plot(figures, plot_names, extension='png'):
     """
-    Export plot.
+    Export plot(s).
 
     Parameters
     ----------
-    figure : figure object
+    figure : list of/single figure object
         Figure that was tagged and now should be saved as picture.
-    plot_name: Name of the file where the plot will be saved to.
-    extension: string
+    plot_name : list of strings
+        Names of the files where the plots will be saved to.
+    extension : str
         File extension for the plot export.
 
     Returns
     -------
-    plot_path: Name of the created picture.
+    plot_path : list
+        Names of the created pictures.
 
     """
-    match type(figure):
-        case matplotlib.figure.Figure:
-            plt.figure(figure)
-            plot_path = plot_name + '.' + extension
-            plt.savefig(plot_path)
-        case _:
-            raise TypeError('The given figure is not a valid figure object.')
+    # Check if figs is a valid figure or a list of valid figures
+    if isinstance(figures, matplotlib.figure.Figure):
+        figures = [figures]
+    if isinstance(figures, list):
+        for fig in figures:
+            if isinstance(fig, matplotlib.figure.Figure):
+                pass
+    else:
+        raise TypeError('Figures is neither a valid matplotlib-figure nor'
+                        ' a list of matplotlib-figures.')
+
+    if len(plot_names) < len(figures):
+        warnings.warn('There are more figures than plot names. The first name'
+                      ' will be taken for all plots with an appended number.')
+        first_name = plot_names[0]
+        plot_names = [None] * len(figures)
+        for i, _ in enumerate(plot_names):
+            plot_names[i] = first_name + f'{i+1}'
+    elif len(plot_names) > len(figures):
+        raise IndexError('There are more plot names than figures.')
+
+    plot_path = []
+    # match type(figures):
+    #     case matplotlib.figure.Figure:
+    for i, fig in enumerate(figures):
+        plt.figure(fig)
+        plot_path.append(plot_names[i] + '.' + extension)
+        plt.savefig(plot_path[i])
+        # case _:
+        #     raise TypeError('The given figure is not a valid figure object.')
 
     return plot_path

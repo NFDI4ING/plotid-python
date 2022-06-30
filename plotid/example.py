@@ -54,5 +54,5 @@ for i, figure in enumerate(TAGGED_FIGS):
 # %% Publish
 # Arguments: Source directory, destination directory, figure, plot name,
 # publish-mode).
-publish('../../tests', '/home/chief/Dokumente/fst/plotid_python/data',
-        FIG1, 'Bild', 'individual')
+publish('../tests', '/home/chief/Dokumente/fst/plotid_python/data',
+        FIGS_AS_LIST, 'Bild', 'individual')

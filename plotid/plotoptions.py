@@ -10,7 +10,7 @@ class PlotOptions:
     Methods
     -------
     __init__
-    validate_input: Check if input is correct type.
+    validate_input : Check if input is correct type.
 
     Attributes
     ----------
@@ -49,7 +49,6 @@ class PlotOptions:
         0, if all checks succeed.
 
         """
-        # %% Validate inputs
         # Input validation for figs is done in submodules tagplot_$engine.py
         if isinstance(self.prefix, str):
             pass

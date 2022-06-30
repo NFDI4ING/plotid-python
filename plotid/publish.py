@@ -35,23 +35,23 @@ class PublishOptions:
         Path to the destination directory.
     figure : figure object
         Figure that was tagged and now should be saved as picture.
-    plot_name: str
+    plot_name : str
         Name for the exported plot.
-    data_storage: str
+    data_storage : str
         Method how the data should be stored. Available options:
-            centralized: The raw data will copied only once. All other plots
+            centralized : The raw data will copied only once. All other plots
                 will reference this data via sym link.
-            individual: The complete raw data will be copied to a folder for
-                every plot, respectively. This is the default value.
+            individual [default]: The complete raw data will be copied to a
+                folder for every plot, respectively.
     """
 
-    def __init__(self, src_datapath, dst_path, figure, plot_name,
+    def __init__(self, src_datapath, dst_path, figure, plot_names,
                  data_storage):
 
         self.src_datapath = src_datapath
         self.dst_path = dst_path
         self.figure = figure
-        self.plot_name = plot_name
+        self.plot_names = plot_names
         self.data_storage = data_storage
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
 
@@ -82,9 +82,17 @@ class PublishOptions:
             raise FileNotFoundError('The specified destination directory '
                                     'does not exist.')
 
-        # Check if plot_name is a string
-        if not isinstance(self.plot_name, str):
-            raise TypeError('The specified plot_name is not a string.')
+        # Check if plot_name is a string or a list of strings
+        if isinstance(self.plot_names, str):
+            self.plot_names = [self.plot_names]
+        if isinstance(self.plot_names, list):
+            for name in self.plot_names:
+                if not isinstance(name, str):
+                    raise TypeError('The list of plot_names contains an object'
+                                    ' which is not a string.')
+        else:
+            raise TypeError('The specified plot_names is neither a string nor'
+                            ' a list of strings.')
 
         # Check if data_storage is a string
         if not isinstance(self.data_storage, str):
@@ -108,7 +116,7 @@ class PublishOptions:
 
         """
         # Export plot figure to picture.
-        plot_path = save_plot(self.figure, self.plot_name)
+        plot_paths = save_plot(self.figure, self.plot_names)
 
         # If dst dir already exists ask user if it should be overwritten.
         if os.path.isdir(self.dst_path):
@@ -135,21 +143,32 @@ class PublishOptions:
 
         match self.data_storage:
             case 'centralized':
-                # Does nothing, not implemented yet
-                pass
+                self.centralized_data_storage()
             case 'individual':
-                self.individual_data_storage(dst_path_invisible, plot_path)
+                self.individual_data_storage(dst_path_invisible, plot_paths)
             case _:
                 raise ValueError('The data storage method {data_storage} '
                                  'is not available.')
 
         # If export was successful, make the directory visible
         os.rename(dst_path_invisible, self.dst_path)
-        print(f'Publish was successful.\nYour plot "{plot_path}",\nyour'
-              f' data "{self.src_datapath}"\nand your script "{sys.argv[0]}"\n'
+        print(f'Publish was successful.\nYour plot(s) {plot_paths},\nyour'
+              f' data {self.src_datapath}\nand your script {sys.argv[0]}\n'
               f'were copied to {self.dst_path}\nin {self.data_storage} mode.')
 
-    def individual_data_storage(self, destination, pic_path):
+    def centralized_data_storage(self):
+        """
+        Store the data only in one directory and link all others to it.
+
+        Returns
+        -------
+        None.
+
+        """
+        # Does nothing, not implemented yet
+        pass
+
+    def individual_data_storage(self, destination, pic_paths):
         """
         Store all the data in an individual directory.
 
@@ -174,9 +193,10 @@ class PublishOptions:
         # Copy script that calls this function to folder
         shutil.copy2(sys.argv[0], destination)
         # Copy plot file to folder
-        if os.path.isfile(pic_path):
-            shutil.copy2(pic_path, destination)
-            os.remove(pic_path)
+        for path in pic_paths:
+            if os.path.isfile(path):
+                shutil.copy2(path, destination)
+                os.remove(path)
 
 
 def publish(src_datapath, dst_path, figure, plot_name,
@@ -192,14 +212,14 @@ def publish(src_datapath, dst_path, figure, plot_name,
         Path to the destination directory.
     figure : figure object
         Figure that was tagged and now should be saved as picture.
-    plot_name: str
+    plot_name : str
         Name for the exported plot.
-    data_storage: str
+    data_storage : str
         Method how the data should be stored. Available options:
-            centralized: The raw data will copied only once. All other plots
+            centralized : The raw data will copied only once. All other plots
                 will reference this data via sym link.
-            individual: The complete raw data will be copied to a folder for
-                every plot, respectively. This is the default value.
+            individual [default]: The complete raw data will be copied to a
+                folder for every plot, respectively.
 
     Returns
     -------
