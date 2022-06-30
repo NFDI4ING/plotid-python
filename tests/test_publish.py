@@ -55,7 +55,7 @@ class TestPublish(unittest.TestCase):
         """
         publish(SRC_DIR, DST_PATH, FIGS_AS_LIST, PIC_NAME_LIST, 'individual')
         for name in PIC_NAME_LIST:
-            assert os.path.isfile(os.path.join(DST_PATH, PIC_NAME + '.png'))
+            assert os.path.isfile(os.path.join(DST_PATH, name + '.png'))
 
     def test_src_directory(self):
         """ Test if Error is raised when source directory does not exist."""
