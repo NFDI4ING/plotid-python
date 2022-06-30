@@ -109,6 +109,13 @@ class TestPublish(unittest.TestCase):
         os.mkdir(INVISIBLE_PATH)
         publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
 
+    def test_plot_name(self):
+        """ Test if Error is raised if plot_name is not a string. """
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, fig, 7.6, 'individual')
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, fig, (), 'individual')
+
     def test_data_storage(self):
         """
         Test if Error is raised when unsupported storage method was chosen.
