@@ -8,7 +8,7 @@ Functions:
 
 import matplotlib
 import matplotlib.pyplot as plt
-from plotid import create_id
+from plotid.create_id import create_id
 from plotid.plotoptions import PlotOptions
 
 
@@ -40,7 +40,7 @@ def tagplot_matplotlib(plotid_object):
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
-        figure_id = create_id.create_id(plotid_object.id_method)
+        figure_id = create_id(plotid_object.id_method)
         figure_id = plotid_object.prefix + str(figure_id)
         ids_as_list.append(figure_id)
 
