@@ -16,6 +16,7 @@ import shutil
 import sys
 import warnings
 from plotid.save_plot import save_plot
+from plotoptions import PublishOptions
 
 
 def publish(src_datapath, dst_path, figure, plot_name,
@@ -45,16 +46,14 @@ def publish(src_datapath, dst_path, figure, plot_name,
     None.
 
     """
-    # Check if source directory exists
-    if not os.path.exists(src_datapath):
-        raise FileNotFoundError('The specified source directory '
-                                'does not exist.')
+    publish_container = PublishOptions(src_datapath, dst_path, figure,
+                                       plot_name, data_storage)
+    publish_container.validate_input()
 
-    # Check if destination directory is allowed path
     dst_path_head, dst_dirname = os.path.split(dst_path)
-    if not os.path.exists(dst_path_head):
-        raise FileNotFoundError('The specified destination directory '
-                                'does not exist.')
+
+    # Export plot figure to picture.
+    plot_path = save_plot(figure, plot_name)
 
     # If dst dir already exists ask user if it should be overwritten or not.
     if os.path.isdir(dst_path):
@@ -69,9 +68,6 @@ def publish(src_datapath, dst_path, figure, plot_name,
             raise RuntimeError('PlotID has finished without an export.\n'
                                'Rerun TagPlot if you need a new ID or '
                                'consider overwriting.')
-
-    # Export plot figure to picture.
-    plot_path = save_plot(figure, plot_name)
 
     # Create invisible folder
     dst_path_invisible = os.path.join(dst_path_head, '.' + dst_dirname)

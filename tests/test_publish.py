@@ -115,6 +115,10 @@ class TestPublish(unittest.TestCase):
         """
         with self.assertRaises(ValueError):
             publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'none_existing_method')
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 3)
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, fig, PIC_NAME, [])
 
     def tearDown(self):
         """ Delete all files created in setUp. """
