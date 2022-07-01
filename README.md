@@ -10,28 +10,26 @@ plotID is a program connected to Research Data Management (RDM). It has two main
 ## Installation
 Currently there are two options to run plotID. Either install it via pip from the Python Package Index (PyPi) or install plotID from the source code.
 
-### From PyPi with pip
 1. [Optional] Create a virtual environment and activate it:  
 ```bash
 pip install venv
 mkdir venv  
-python3 -m venv
-source venv/bin/activate
+python3 -m venv venv
+
+source venv/bin/activate  # Unix
+venv\Scripts\activate.bat # Windows Command Prompt
+venv\Scripts\Activate.ps1 # Windows PowerShell
 ```
+
+### From PyPi with pip
 2. Install plotID  
-`pip install --upgrade --index-url https://test.pypi.org/simple/ plotid`
+`pip install plotid --extra-index-url=https://test.pypi.org/simple/`
+If you also want to run the unittests use `plotid[test]` instead of `plotid`.
 
 ### From source
-1. Download the source code from [Gitlab](https://git.rwth-aachen.de/plotid/plotid_python):  
+2. Download the source code from [Gitlab](https://git.rwth-aachen.de/plotid/plotid_python):  
 `git clone https://git.rwth-aachen.de/plotid/plotid_python.git`  
 `cd plotid_python`  
-2. [Optional] Create a virtual environment:  
-```bash
-pip install venv
-mkdir venv  
-python3 -m venv
-source venv/bin/activate
-```
 3. Install dependencies  
 `pip install -r requirements.txt`  
 4. Install plotID  
@@ -90,13 +88,7 @@ If you want to build plotID yourself, follow these steps:
 1. Download the source code from [Gitlab](https://git.rwth-aachen.de/plotid/plotid_python):  
 `git clone https://git.rwth-aachen.de/plotid/plotid_python.git`  
 `cd plotid_python`  
-2. [Optional] Create a virtual environment:  
-```bash
-pip install venv
-mkdir venv  
-python3 -m venv
-source venv/bin/activate
-```
+2. [Optional] Create a virtual environment (see Installation).  
 3. [Optional] Run unittests and coverage:  
 `python3 tests/runner_tests.py`
 4. Build the package
