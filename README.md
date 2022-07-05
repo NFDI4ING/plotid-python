@@ -72,7 +72,7 @@ FIGS_AS_LIST = [FIG1, FIG2]
 Save plot, data and measuring script. It is possible to export multiple figures at once.
 `publish(src_datapath, dst_path, figure, plot_name)`
 
-- "src_datapath" specifies the path to (raw) data that should be published.  
+- "src_datapath" specifies the path to (raw) data that should be published. It can be a string or a list of strings that specifies all files and directories which will be published.  
 - "dst_path" is the path to the destination directory, where all the data should be copied/exported to.  
 - "figure" expects the figure or a list of figures that were tagged and now should be saved as pictures.  
 - "plot_names" will be the file names for the exported plots. If you give only one plot name but several figures, plotID will name the exported plots with an appended number, e.g. example_fig1.png, example_fig2.png, ...  

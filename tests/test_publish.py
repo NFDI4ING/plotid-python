@@ -14,6 +14,7 @@ from plotid.publish import publish
 
 
 SRC_DIR = 'test_src_folder'
+SRC_FILES = ['test_file1.txt', 'test_file2.jpg', 'test_file3.exe']
 PIC_NAME = 'test_picture'
 DST_DIR = 'test_dst_folder'
 DST_PARENT_DIR = 'test_parent'
@@ -31,9 +32,11 @@ class TestPublish(unittest.TestCase):
     """
 
     def setUp(self):
-        """ Generate source and destination directory and test image. """
+        """ Generate source and destination directory and source files. """
         os.makedirs(SRC_DIR, exist_ok=True)
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
+        for file in SRC_FILES:
+            open(file, 'w').close()
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -57,11 +60,31 @@ class TestPublish(unittest.TestCase):
         for name in PIC_NAME_LIST:
             assert os.path.isfile(os.path.join(DST_PATH, name + '.png'))
 
+    def test_publish_multiple_src_files(self):
+        """
+        Test publish with multiple source files and check
+        if the exported data files exist.
+        """
+        FILES_AND_DIR = list(SRC_FILES)
+        FILES_AND_DIR.append(SRC_DIR)
+        publish(FILES_AND_DIR, DST_PATH, FIGS_AS_LIST, PIC_NAME_LIST,
+                'individual')
+        assert os.path.isdir(DST_PATH)
+        for file in SRC_FILES:
+            assert os.path.isfile(os.path.join(DST_PATH, file))
+
     def test_src_directory(self):
         """ Test if Error is raised when source directory does not exist."""
         with self.assertRaises(FileNotFoundError):
             publish('not_existing_folder', DST_PATH, FIG,
                     PIC_NAME, 'individual')
+
+    def test_src_directory_type(self):
+        """ Test if Error is raised when source directory is not a string."""
+        with self.assertRaises(TypeError):
+            publish([SRC_DIR, 4], DST_PATH, FIG, PIC_NAME, 'individual')
+        with self.assertRaises(TypeError):
+            publish(4, DST_PATH, FIG, PIC_NAME, 'individual')
 
     def test_dst_directory(self):
         """ Test if Error is raised when destination dir does not exist."""
@@ -149,6 +172,8 @@ class TestPublish(unittest.TestCase):
         """ Delete all files created in setUp. """
         shutil.rmtree(SRC_DIR)
         shutil.rmtree(DST_PARENT_DIR)
+        for file in SRC_FILES:
+            os.remove(file)
 
 
 if __name__ == '__main__':

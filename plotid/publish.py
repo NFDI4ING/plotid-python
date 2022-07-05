@@ -8,7 +8,7 @@ the plot is based on. Additionally, the script that produced the plot will be
 copied to the destination directory.
 
 Functions:
-    publish(path-like, path-like, figure, string, string) -> None
+    publish(str, str, figure, str, str) -> None
 """
 
 import os
@@ -29,8 +29,8 @@ class PublishOptions:
 
     Attributes
     ----------
-    src_datapath : str
-        Path to data that should be published.
+    src_datapaths : str or list of str
+        Path(s) to data that should be published.
     dst_path : str
         Path to the destination directory.
     figure : figure object
@@ -45,10 +45,10 @@ class PublishOptions:
                 folder for every plot, respectively.
     """
 
-    def __init__(self, src_datapath, dst_path, figure, plot_names,
+    def __init__(self, src_datapaths, dst_path, figure, plot_names,
                  data_storage):
 
-        self.src_datapath = src_datapath
+        self.src_datapaths = src_datapaths
         self.dst_path = dst_path
         self.figure = figure
         self.plot_names = plot_names
@@ -65,17 +65,26 @@ class PublishOptions:
             If the path to the source or the destination directory does not
             exist.
         TypeError
-            If input data if of wrong type.
+            If input data is of wrong type.
 
         Returns
         -------
         None.
 
         """
-        # Check if source directory exists
-        if not os.path.exists(self.src_datapath):
-            raise FileNotFoundError('The specified source directory '
-                                    'does not exist.')
+        if isinstance(self.src_datapaths, str):
+            self.src_datapaths = [self.src_datapaths]
+        if isinstance(self.src_datapaths, list):
+            for path in self.src_datapaths:
+                if not isinstance(path, str):
+                    raise TypeError(f'{path} is not a string.')
+                # Check if source directory and files exist
+                if not os.path.exists(path):
+                    raise FileNotFoundError('The specified source directory'
+                                            f'/file {path} does not exist.')
+        else:
+            raise TypeError('The source directory/files are neither '
+                            'a string nor a list.')
 
         # Check if destination directory is allowed path
         if not os.path.exists(self.dst_path_head):
@@ -153,7 +162,7 @@ class PublishOptions:
         # If export was successful, make the directory visible
         os.rename(dst_path_invisible, self.dst_path)
         print(f'Publish was successful.\nYour plot(s) {plot_paths},\nyour'
-              f' data {self.src_datapath}\nand your script {sys.argv[0]}\n'
+              f' data {self.src_datapaths}\nand your script {sys.argv[0]}\n'
               f'were copied to {self.dst_path}\nin {self.data_storage} mode.')
 
     def centralized_data_storage(self):
@@ -187,12 +196,17 @@ class PublishOptions:
         # Copy all files to destination directory
         print('Copying data has been started. Depending on the size of'
               ' your data this may take a while...')
-        # Copy data to invisible folder
-        shutil.copytree(self.src_datapath, destination)
+        os.makedirs(destination)
+        # Copy data to destination folder
+        for path in self.src_datapaths:
+            try:
+                shutil.copytree(path, destination, dirs_exist_ok=True)
+            except NotADirectoryError:
+                shutil.copy2(path, destination)
 
         # Copy script that calls this function to folder
         shutil.copy2(sys.argv[0], destination)
-        # Copy plot file to folder
+        # Copy plot files to folder
         for path in pic_paths:
             if os.path.isfile(path):
                 shutil.copy2(path, destination)
