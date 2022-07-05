@@ -36,7 +36,7 @@ class TestPublish(unittest.TestCase):
         os.makedirs(SRC_DIR, exist_ok=True)
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
         for file in SRC_FILES:
-            open(file, 'w').close()
+            open(file, 'w', encoding='utf-8').close()
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -65,9 +65,9 @@ class TestPublish(unittest.TestCase):
         Test publish with multiple source files and check
         if the exported data files exist.
         """
-        FILES_AND_DIR = list(SRC_FILES)
-        FILES_AND_DIR.append(SRC_DIR)
-        publish(FILES_AND_DIR, DST_PATH, FIGS_AS_LIST, PIC_NAME_LIST,
+        files_and_dir = list(SRC_FILES)
+        files_and_dir.append(SRC_DIR)
+        publish(files_and_dir, DST_PATH, FIGS_AS_LIST, PIC_NAME_LIST,
                 'individual')
         assert os.path.isdir(DST_PATH)
         for file in SRC_FILES:
