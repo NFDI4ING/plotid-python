@@ -6,7 +6,7 @@ Unittests for tagplot
 
 import unittest
 import matplotlib.pyplot as plt
-from tagplot import tagplot
+from plotid.tagplot import tagplot
 
 # Constants for tests
 FIG1 = plt.figure()
