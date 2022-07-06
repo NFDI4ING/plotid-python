@@ -8,7 +8,7 @@ Functions:
 
 import matplotlib
 import matplotlib.pyplot as plt
-import plotid.create_id as create_id
+from plotid.create_id import create_id
 from plotid.plotoptions import PlotOptions
 
 
@@ -16,9 +16,9 @@ def tagplot_matplotlib(plotid_object):
     """
     Add IDs to figures with matplotlib.
 
-    The ID is placed visual on the figure window and
-    as Tag (Property of figure).
-    TagPlot can tag multiple figures at once
+    The ID is placed visual on the figure window and returned as string in a
+    list together with the figures.
+    TagPlot can tag multiple figures at once.
     """
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
@@ -36,13 +36,13 @@ def tagplot_matplotlib(plotid_object):
 
     fontsize = 'small'
     color = 'grey'
-    all_ids_as_list = []
+    ids_as_list = []
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
-        figure_id = create_id.create_id(plotid_object.id_method)
+        figure_id = create_id(plotid_object.id_method)
         figure_id = plotid_object.prefix + str(figure_id)
-        all_ids_as_list.append(figure_id)
+        ids_as_list.append(figure_id)
 
         plt.figure(fig.number)
         plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
@@ -50,4 +50,4 @@ def tagplot_matplotlib(plotid_object):
                     rotation=plotid_object.rotation,
                     fontsize=fontsize, color=color)
         fig.tight_layout()
-    return [plotid_object.figs, all_ids_as_list]
+    return [plotid_object.figs, ids_as_list]
