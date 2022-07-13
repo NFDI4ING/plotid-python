@@ -57,6 +57,7 @@ test:
   script:
 #     - python -m unittest discover -s ./tests/ -p "test*" # deprecated unittest command
       - python tests/runner_tests.py
+  coverage: '*TOTAL.*\s+(\d+%)$*'
 #    - pip install tox flake8  # you can also use tox
 #    - tox -e py36,flake8
 
