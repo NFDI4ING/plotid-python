@@ -23,10 +23,10 @@ result = testRunner.run(tests)
 
 cov.stop()
 cov.save()
-cov.report(show_missing=True, precision=2)
+# cov.report(show_missing=True, precision=2)
 
 if result.wasSuccessful():
-    covered = cov.report()
+    covered = cov.report(show_missing=True, precision=2)
     assert covered > 90, "Not enough coverage."
     sys.exit(0)
 else:
