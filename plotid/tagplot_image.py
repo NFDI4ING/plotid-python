@@ -27,8 +27,10 @@ def tagplot_image(plotid_object):
 
     # Check if figs is a list of files
     for img in plotid_object.figs:
-        if not os.path.isfile(img):
-            raise TypeError('Figure is not a file.')
+        if not isinstance(img, str):
+            raise TypeError('Name of the image is not a string.')
+        elif not os.path.isfile(img):
+            raise TypeError('File does not exist.')
             # Check if figs is a valid file is done by pillow internally
 
     ids_as_list = []

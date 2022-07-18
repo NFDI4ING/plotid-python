@@ -56,9 +56,17 @@ class TestTagplotImage(unittest.TestCase):
         [figs, _] = tagplot_image(options)
         self.assertIsInstance(figs[0], PngImagePlugin.PngImageFile)
 
-    def test_image_error(self):
+    def test_image_not_str(self):
         """ Test if Error is raised if wrong type of image is given. """
         options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        options.validate_input()
+        with self.assertRaises(TypeError):
+            tagplot_image(options)
+
+    def test_image_not_file(self):
+        """ Test if Error is raised if the image file does not exist. """
+        options = PlotOptions('xyz', PROJECT_ID, METHOD, ROTATION,
                               POSITION)
         options.validate_input()
         with self.assertRaises(TypeError):
