@@ -23,7 +23,6 @@ result = testRunner.run(tests)
 
 cov.stop()
 cov.save()
-# cov.report(show_missing=True, precision=2)
 
 if result.wasSuccessful():
     covered = cov.report(show_missing=True, precision=2)
