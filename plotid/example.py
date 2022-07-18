@@ -59,5 +59,5 @@ print(type(TAGGED_FIGS[0]))
 # %% Publish
 # Arguments: Source directory, destination directory, figure, plot name,
 # publish-mode).
-#publish('../../tests', '/home/chief/Dokumente/fst/plotid_python/data',
-#        FIG1, 'Bild', 'individual')
+publish('../../tests', '/home/chief/Dokumente/fst/plotid_python/data',
+        FIG1, 'Bild', 'individual')
