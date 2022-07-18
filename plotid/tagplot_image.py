@@ -6,6 +6,7 @@ Tag your picture with an ID.
 Functions:
     tagplot_image(PlotOptions instance) -> list
 """
+import os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from plotid.create_id import create_id
 from plotid.plotoptions import PlotOptions
@@ -23,7 +24,12 @@ def tagplot_image(plotid_object):
     if not isinstance(plotid_object, PlotOptions):
         raise TypeError('The given options container is not an instance'
                         'of PlotOptions.')
-    # Check if figs is a valid file is done by pillow internally
+
+    # Check if figs is a list of files
+    for img in plotid_object.figs:
+        if not os.path.isfile(img):
+            raise TypeError('Figure is not a file.')
+            # Check if figs is a valid file is done by pillow internally
 
     ids_as_list = []
     color = (128, 128, 128)  # grey
@@ -43,5 +49,5 @@ def tagplot_image(plotid_object):
                    int(img.height*(1-plotid_object.position[1]))), txt)
 
         plotid_object.figs[i] = img
-        img.save(f'hello_{i}.png')
+        # img.save(f'hello_{i}.png')
     return [plotid_object.figs, ids_as_list]

@@ -4,6 +4,7 @@
 Unittests for tagplot
 """
 
+import os
 import unittest
 import matplotlib.pyplot as plt
 from plotid.tagplot import tagplot
@@ -12,6 +13,9 @@ from plotid.tagplot import tagplot
 FIG1 = plt.figure()
 FIG2 = plt.figure()
 FIGS_AS_LIST = [FIG1, FIG2]
+IMG1 = 'image1.png'
+IMG2 = 'image2.jpg'
+IMGS_AS_LIST = [IMG1, IMG2]
 
 PROJECT_ID = "MR01"
 PLOT_ENGINE = "matplotlib"
@@ -22,6 +26,17 @@ class TestTagplot(unittest.TestCase):
     """
     Class for all unittests of the tagplot module.
     """
+
+    def setUp(self):
+        plt.savefig(IMG1)
+        plt.savefig(IMG2)
+
+    def test_tagplot(self):
+        """
+        Test if tagplot runs successful.
+        """
+        tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, METHOD)
+        tagplot(IMGS_AS_LIST, 'image', PROJECT_ID, METHOD, location='north')
 
     def test_prefix(self):
         """ Test if Error is raised if prefix is not a string. """
@@ -58,6 +73,10 @@ class TestTagplot(unittest.TestCase):
         with self.assertWarns(Warning):
             tagplot(FIGS_AS_LIST, PLOT_ENGINE, PROJECT_ID, METHOD,
                     location='up')
+
+    def tearDown(self):
+        os.remove(IMG1)
+        os.remove(IMG2)
 
 
 if __name__ == '__main__':
