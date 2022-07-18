@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+
+"""
+Tag your picture with an ID.
+
+Functions:
+    tagplot_image(PlotOptions instance) -> list
+"""
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+from plotid.create_id import create_id
+from plotid.plotoptions import PlotOptions
+
+
+def tagplot_image(plotid_object):
+    """
+    Add IDs to images/pictures with pillow.
+
+    The ID is placed visual on the figure window and returned as string in a
+    list together with the figures.
+    TagPlot can tag multiple figures at once.
+    """
+    # Check if plotid_object is a valid instance of PlotOptions
+    if not isinstance(plotid_object, PlotOptions):
+        raise TypeError('The given options container is not an instance'
+                        'of PlotOptions.')
+    # Check if figs is a valid file is done by pillow internally
+
+    ids_as_list = []
+    color = (128, 128, 128)  # grey
+    font = ImageFont.load_default()
+
+    for i, img in enumerate(plotid_object.figs):
+        img_id = plotid_object.prefix + create_id(plotid_object.id_method)
+        ids_as_list.append(img_id)
+        img = Image.open(img)
+
+        img_txt = Image.new('L', font.getsize(img_id))
+        draw_txt = ImageDraw.Draw(img_txt)
+        draw_txt.text((0, 0), img_id, font=font, fill=255)
+        txt = img_txt.rotate(plotid_object.rotation, expand=1)
+        img.paste(ImageOps.colorize(txt, (0, 0, 0), color),
+                  (int(img.width*plotid_object.position[0]),
+                   int(img.height*(1-plotid_object.position[1]))), txt)
+
+        plotid_object.figs[i] = img
+        img.save(f'hello_{i}.png')
+    return [plotid_object.figs, ids_as_list]
