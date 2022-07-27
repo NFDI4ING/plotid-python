@@ -53,13 +53,17 @@ def save_plot(figures, plot_names, extension='png'):
         raise IndexError('There are more plot names than figures.')
 
     plot_path = []
-    # match type(figures):
-    #     case matplotlib.figure.Figure:
-    for i, fig in enumerate(figures):
-        plt.figure(fig)
-        plot_path.append(plot_names[i] + '.' + extension)
-        plt.savefig(plot_path[i])
-        # case _:
-        #     raise TypeError('The given figure is not a valid figure object.')
+
+    # PIL has different classes for different file formats. Therefore, the
+    # type is checked to contain 'PIL' and 'ImageFile'.
+    if all(x in str(type(figure)) for x in ['PIL',  'ImageFile']):
+        figure.save(plot_path)
+    elif 'matplotlib.figure.Figure' in str(type(figure)):
+        for i, fig in enumerate(figures):
+            plt.figure(fig)
+            plot_path.append(plot_names[i] + '.' + extension)
+            plt.savefig(plot_path[i])
+    else:
+        raise TypeError('The given figure is not a valid figure object.')
 
     return plot_path

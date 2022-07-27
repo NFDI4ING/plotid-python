@@ -48,13 +48,9 @@ FIGS_AS_LIST = [FIG1, FIG2]
 IMGS_AS_LIST = [img1, img2]
 
 [TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, PLOT_ENGINE, prefix=PROJECT_ID,
-                            id_method='random', location='north')
+                            id_method='random', location='west')
 print(type(TAGGED_FIGS[0]))
-# %% Save figure as tiff-file, but publish also exports the plot to a picture
-# file in the destination folder.
-# for i, figure in enumerate(TAGGED_FIGS):
-#     NAME = "Test"+str(i)+".tiff"
-#     figure.savefig(NAME)
+
 
 # %% Publish
 # Arguments: Source directory, destination directory, figure, plot name,
@@ -62,4 +58,4 @@ print(type(TAGGED_FIGS[0]))
 
 publish(['../README.md', '../tests', '../LICENSE'],
         '/home/chief/Dokumente/fst/plotid_python/data',
-        FIGS_AS_LIST, 'Bild', 'individual')
+        TAGGED_FIGS, 'Bild', 'individual')

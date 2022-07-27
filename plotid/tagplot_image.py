@@ -51,5 +51,4 @@ def tagplot_image(plotid_object):
                    int(img.height*(1-plotid_object.position[1]))), txt)
 
         plotid_object.figs[i] = img
-        # img.save(f'hello_{i}.png')
     return [plotid_object.figs, ids_as_list]
