@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Contains the PlotOption class."""
+"""Contains the PlotOptions and PublishOptions class."""
 
 
 class PlotOptions:
@@ -10,7 +10,7 @@ class PlotOptions:
     Methods
     -------
     __init__
-    validate_input: Check if input is correct type.
+    validate_input : Check if input is correct type.
 
     Attributes
     ----------
@@ -18,7 +18,7 @@ class PlotOptions:
         Figure that will be tagged.
     prefix : str
         Prefix that is placed before the ID.
-    id_method : int
+    id_method : str
         Method that decides which method is used to generate the ID.
     rotation : int
         Rotation angle for the ID.
@@ -49,7 +49,6 @@ class PlotOptions:
         0, if all checks succeed.
 
         """
-        # %% Validate inputs
         # Input validation for figs is done in submodules tagplot_$engine.py
         if isinstance(self.prefix, str):
             pass
