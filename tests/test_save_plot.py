@@ -50,8 +50,8 @@ class TestSavePlot(unittest.TestCase):
         and a list of jpg files.
         """
         img2 = Image.open(IMG2)
-        IMGS_AS_LIST = [img2, img2]
-        plot_paths = save_plot(IMGS_AS_LIST, [PLOT_NAME], extension='jpg')
+        imgs_as_list = [img2, img2]
+        plot_paths = save_plot(imgs_as_list, [PLOT_NAME], extension='jpg')
         self.assertIsInstance(plot_paths, list)
         os.remove(PLOT_NAME + '1.jpg')
         os.remove(PLOT_NAME + '2.jpg')
