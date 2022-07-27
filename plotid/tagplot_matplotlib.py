@@ -26,10 +26,9 @@ def tagplot_matplotlib(plotid_object):
                         'of PlotOptions.')
 
     # Check if figs is a list of valid figures
-    if isinstance(plotid_object.figs, list):
-        for figure in plotid_object.figs:
-            if not isinstance(figure, matplotlib.figure.Figure):
-                raise TypeError('Figures are not valid matplotlib figures.')
+    for figure in plotid_object.figs:
+        if not isinstance(figure, matplotlib.figure.Figure):
+            raise TypeError('Figure is not a valid matplotlib-figure.')
 
     fontsize = 'small'
     color = 'grey'
