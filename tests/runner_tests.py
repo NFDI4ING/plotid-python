@@ -26,7 +26,7 @@ cov.save()
 
 if result.wasSuccessful():
     covered = cov.report(show_missing=True, precision=2)
-    assert covered > 90, "Not enough coverage."
+    assert covered > 95, "Not enough coverage."
     sys.exit(0)
 else:
     sys.exit(1)

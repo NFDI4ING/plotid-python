@@ -14,12 +14,16 @@ from plotid.publish import publish
 
 
 SRC_DIR = 'test_src_folder'
+SRC_FILES = ['test_file1.txt', 'test_file2.jpg', 'test_file3.exe']
 PIC_NAME = 'test_picture'
 DST_DIR = 'test_dst_folder'
 DST_PARENT_DIR = 'test_parent'
 DST_PATH = os.path.join(DST_PARENT_DIR, DST_DIR)
 INVISIBLE_PATH = os.path.join(DST_PARENT_DIR, '.' + DST_DIR)
-fig = plt.figure()
+FIG = plt.figure()
+FIG2 = plt.figure()
+FIGS_AS_LIST = [FIG, FIG2]
+PIC_NAME_LIST = [PIC_NAME, 'second_picture']
 
 
 class TestPublish(unittest.TestCase):
@@ -28,9 +32,11 @@ class TestPublish(unittest.TestCase):
     """
 
     def setUp(self):
-        """ Generate source and destination directory and test image. """
+        """ Generate source and destination directory and source files. """
         os.makedirs(SRC_DIR, exist_ok=True)
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
+        for file in SRC_FILES:
+            open(file, 'w', encoding='utf-8').close()
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -38,20 +44,53 @@ class TestPublish(unittest.TestCase):
                      'copied.')
     def test_publish(self):
         """ Test publish and check if an exported picture file exists. """
-        publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
+        publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
         assert os.path.isfile(os.path.join(DST_PATH, PIC_NAME + '.png'))
+
+    # Skip test if tests are run from command line.
+    @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
+                     'from a Python script. Therefore, the script cannot be '
+                     'copied.')
+    def test_publish_multiple_figs(self):
+        """
+        Test publish with multiple figures and check if all exported picture
+        files exist.
+        """
+        publish(SRC_DIR, DST_PATH, FIGS_AS_LIST, PIC_NAME_LIST, 'individual')
+        for name in PIC_NAME_LIST:
+            assert os.path.isfile(os.path.join(DST_PATH, name + '.png'))
+
+    def test_publish_multiple_src_files(self):
+        """
+        Test publish with multiple source files and check
+        if the exported data files exist.
+        """
+        files_and_dir = list(SRC_FILES)
+        files_and_dir.append(SRC_DIR)
+        publish(files_and_dir, DST_PATH, FIGS_AS_LIST, PIC_NAME_LIST,
+                'individual')
+        assert os.path.isdir(DST_PATH)
+        for file in SRC_FILES:
+            assert os.path.isfile(os.path.join(DST_PATH, file))
 
     def test_src_directory(self):
         """ Test if Error is raised when source directory does not exist."""
         with self.assertRaises(FileNotFoundError):
-            publish('not_existing_folder', DST_PATH, fig,
+            publish('not_existing_folder', DST_PATH, FIG,
                     PIC_NAME, 'individual')
+
+    def test_src_directory_type(self):
+        """ Test if Error is raised when source directory is not a string."""
+        with self.assertRaises(TypeError):
+            publish([SRC_DIR, 4], DST_PATH, FIG, PIC_NAME, 'individual')
+        with self.assertRaises(TypeError):
+            publish(4, DST_PATH, FIG, PIC_NAME, 'individual')
 
     def test_dst_directory(self):
         """ Test if Error is raised when destination dir does not exist."""
         with self.assertRaises(FileNotFoundError):
             publish(SRC_DIR, 'not_existing_folder',
-                    fig, PIC_NAME, 'individual')
+                    FIG, PIC_NAME, 'individual')
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -65,7 +104,7 @@ class TestPublish(unittest.TestCase):
         os.mkdir(DST_PATH)
         # Mock user input as 'yes'
         with patch('builtins.input', return_value='yes'):
-            publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
+            publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -80,7 +119,7 @@ class TestPublish(unittest.TestCase):
         # Mock user input as 'no'
         with patch('builtins.input', return_value='no'):
             with self.assertRaises(RuntimeError):
-                publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
+                publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -95,7 +134,7 @@ class TestPublish(unittest.TestCase):
         # Mock user input as empty (no should be default).
         with patch('builtins.input', return_value=''):
             with self.assertRaises(RuntimeError):
-                publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
+                publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -107,19 +146,34 @@ class TestPublish(unittest.TestCase):
         directory from a previous run (delete the folder and proceed).
         """
         os.mkdir(INVISIBLE_PATH)
-        publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'individual')
+        publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
+
+    def test_plot_names(self):
+        """ Test if Error is raised if plot_name is not a string. """
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, FIG, 7.6, 'individual')
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, FIG, (), 'individual')
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, FIG, ['test', 3], 'individual')
 
     def test_data_storage(self):
         """
         Test if Error is raised when unsupported storage method was chosen.
         """
         with self.assertRaises(ValueError):
-            publish(SRC_DIR, DST_PATH, fig, PIC_NAME, 'none_existing_method')
+            publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'none_existing_method')
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 3)
+        with self.assertRaises(TypeError):
+            publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, [])
 
     def tearDown(self):
         """ Delete all files created in setUp. """
         shutil.rmtree(SRC_DIR)
         shutil.rmtree(DST_PARENT_DIR)
+        for file in SRC_FILES:
+            os.remove(file)
 
 
 if __name__ == '__main__':
