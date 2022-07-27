@@ -25,16 +25,11 @@ def tagplot_matplotlib(plotid_object):
         raise TypeError('The given options container is not an instance'
                         'of PlotOptions.')
 
-    # Check if figs is a valid figure or a list of valid figures
-    if isinstance(plotid_object.figs, matplotlib.figure.Figure):
-        plotid_object.figs = [plotid_object.figs]
+    # Check if figs is a list of valid figures
     if isinstance(plotid_object.figs, list):
         for figure in plotid_object.figs:
-            if isinstance(figure, matplotlib.figure.Figure):
-                pass
-    else:
-        raise TypeError('Figures is neither a valid matplotlib-figure nor'
-                        ' a list of matplotlib-figures.')
+            if not isinstance(figure, matplotlib.figure.Figure):
+                raise TypeError('Figures are not valid matplotlib figures.')
 
     fontsize = 'small'
     color = 'grey'
@@ -46,7 +41,7 @@ def tagplot_matplotlib(plotid_object):
         figure_id = plotid_object.prefix + str(figure_id)
         ids_as_list.append(figure_id)
 
-        plt.figure(fig.number)
+        plt.figure(fig)
         plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
                     s=figure_id, ha='left', wrap=True,
                     rotation=plotid_object.rotation,

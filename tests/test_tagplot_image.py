@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unittests for TagPlot_matplotlib
+Unittests for tagplot_image
 """
 
 import os
@@ -27,8 +27,9 @@ POSITION = (0.975, 0.35)
 
 class TestTagplotImage(unittest.TestCase):
     """
-    Class for all unittests of the tagplot_matplotlib module.
+    Class for all unittests of the tagplot_image module.
     """
+
     def setUp(self):
         plt.savefig(IMG1)
         plt.savefig(IMG2)

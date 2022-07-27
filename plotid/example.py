@@ -28,34 +28,35 @@ y_2 = np.sin(x) + 2
 # %% Create figures
 
 # 1. figure
-img1 = 'image1.png'
+IMG1 = 'image1.png'
 FIG1 = plt.figure()
 plt.plot(x, y, color='black')
 plt.plot(x, y_2, color='yellow')
-plt.savefig(img1)
+plt.savefig(IMG1)
 
 # 2. figure
-img2 = 'image2.png'
+IMG2 = 'image2.png'
 FIG2 = plt.figure()
 plt.plot(x, y, color='blue')
 plt.plot(x, y_2, color='red')
-plt.savefig(img2)
+plt.savefig(IMG2)
 
 # %% TagPlot
 
 # If multiple figures should be tagged, figures must be provided as list.
 FIGS_AS_LIST = [FIG1, FIG2]
-IMGS_AS_LIST = [img1, img2]
+IMGS_AS_LIST = [IMG1, IMG2]
 
-[TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, PLOT_ENGINE, prefix=PROJECT_ID,
+# [TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, PLOT_ENGINE, prefix=PROJECT_ID,
+#                            id_method='random', location='west')
+[TAGGED_FIGS, ID] = tagplot('FIGS_AS_LIST', 'matplotlib', prefix=PROJECT_ID,
                             id_method='random', location='west')
 print(type(TAGGED_FIGS[0]))
-
 
 # %% Publish
 # Arguments: Source directory, destination directory, figure, plot name,
 # publish-mode).
 
-publish(['../README.md', '../tests', '../LICENSE'],
+publish(['../README.md', '../dist', '../LICENSE'],
         '/home/chief/Dokumente/fst/plotid_python/data',
         TAGGED_FIGS, 'Bild', 'individual')

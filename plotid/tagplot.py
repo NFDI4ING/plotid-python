@@ -7,7 +7,7 @@ For publishing the tagged plot along your research data have a look at the
 module publish.
 
 Functions:
-    TagPlot(figure object, string) -> list
+    tagplot(figure object, string) -> list
 """
 
 import warnings

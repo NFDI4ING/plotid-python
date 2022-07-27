@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unittests for CreateID
+Unittests for create_id
 """
 
 import unittest

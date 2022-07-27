@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 """
 Tag your picture with an ID.
 

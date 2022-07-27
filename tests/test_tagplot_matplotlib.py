@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unittests for TagPlot_matplotlib
+Unittests for tagplot_matplotlib
 """
 
 import unittest
@@ -49,7 +49,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
 
     def test_mplerror(self):
         """ Test if Error is raised if wrong type of figures is given. """
-        options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION,
+        options = PlotOptions('3', PROJECT_ID, METHOD, ROTATION,
                               POSITION)
         options.validate_input()
         with self.assertRaises(TypeError):
