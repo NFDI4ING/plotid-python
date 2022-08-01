@@ -46,7 +46,7 @@ class PublishOptions:
     """
 
     def __init__(self, src_datapaths, dst_path, figure, plot_names,
-                 data_storage):
+                 data_storage='individual'):
 
         self.src_datapaths = src_datapaths
         self.dst_path = dst_path
