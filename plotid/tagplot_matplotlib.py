@@ -3,7 +3,7 @@
 Tag your matplotlib plot with an ID.
 
 Functions:
-    tagplot_matplotlib(figure object, string) -> list
+    tagplot_matplotlib(PlotOptions instance) -> list
 """
 
 import matplotlib
@@ -24,16 +24,11 @@ def tagplot_matplotlib(plotid_object):
     if not isinstance(plotid_object, PlotOptions):
         raise TypeError('The given options container is not an instance'
                         'of PlotOptions.')
-    # Check if figs is a valid figure or a list of valid figures
-    if isinstance(plotid_object.figs, matplotlib.figure.Figure):
-        plotid_object.figs = [plotid_object.figs]
-    if isinstance(plotid_object.figs, list):
-        for figure in plotid_object.figs:
-            if isinstance(figure, matplotlib.figure.Figure):
-                pass
-    else:
-        raise TypeError('Figures is neither a valid matplotlib-figure nor'
-                        ' a list of matplotlib-figures.')
+
+    # Check if figs is a list of valid figures
+    for figure in plotid_object.figs:
+        if not isinstance(figure, matplotlib.figure.Figure):
+            raise TypeError('Figure is not a valid matplotlib-figure.')
 
     fontsize = 'small'
     color = 'grey'
@@ -45,7 +40,7 @@ def tagplot_matplotlib(plotid_object):
         figure_id = plotid_object.prefix + str(figure_id)
         ids_as_list.append(figure_id)
 
-        plt.figure(fig.number)
+        plt.figure(fig)
         plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
                     s=figure_id, ha='left', wrap=True,
                     rotation=plotid_object.rotation,

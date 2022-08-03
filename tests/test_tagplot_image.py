@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Unittests for tagplot_image
+"""
+
+import os
+import unittest
+import matplotlib.pyplot as plt
+from PIL import PngImagePlugin, JpegImagePlugin
+from plotid.tagplot_image import tagplot_image
+from plotid.plotoptions import PlotOptions
+
+
+FIG1 = plt.figure()
+IMG1 = 'image1.png'
+FIG2 = plt.figure()
+IMG2 = 'image2.jpg'
+IMGS_AS_LIST = [IMG1, IMG2]
+
+# Constants for tests
+PROJECT_ID = "MR01"
+METHOD = 'time'
+ROTATION = 90
+POSITION = (0.975, 0.35)
+
+
+class TestTagplotImage(unittest.TestCase):
+    """
+    Class for all unittests of the tagplot_image module.
+    """
+
+    def setUp(self):
+        plt.savefig(IMG1)
+        plt.savefig(IMG2)
+
+    def test_images(self):
+        """
+        Test of returned objects. Check if they are png and jpg files,
+        respectively.
+        """
+        options = PlotOptions(IMGS_AS_LIST, PROJECT_ID, METHOD,
+                              ROTATION, POSITION)
+        options.validate_input()
+        [figs, _] = tagplot_image(options)
+        self.assertIsInstance(figs[0], PngImagePlugin.PngImageFile)
+        self.assertIsInstance(figs[1], JpegImagePlugin.JpegImageFile)
+
+    def test_single_image(self):
+        """
+        Test of returned objects. Check if png files are returned,
+        if a single matplot figure is given (not as a list).
+        """
+        options = PlotOptions(IMG1, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        options.validate_input()
+        [figs, _] = tagplot_image(options)
+        self.assertIsInstance(figs[0], PngImagePlugin.PngImageFile)
+
+    def test_image_not_str(self):
+        """ Test if Error is raised if wrong type of image is given. """
+        options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        options.validate_input()
+        with self.assertRaises(TypeError):
+            tagplot_image(options)
+
+    def test_image_not_file(self):
+        """ Test if Error is raised if the image file does not exist. """
+        options = PlotOptions('xyz', PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        options.validate_input()
+        with self.assertRaises(TypeError):
+            tagplot_image(options)
+
+    def test_image_plotoptions(self):
+        """
+        Test if Error is raised if not an instance of PlotOptions is passed.
+        """
+        with self.assertRaises(TypeError):
+            tagplot_image('wrong_object')
+
+    def tearDown(self):
+        os.remove(IMG1)
+        os.remove(IMG2)
+
+
+if __name__ == '__main__':
+    unittest.main()

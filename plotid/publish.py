@@ -46,7 +46,7 @@ class PublishOptions:
     """
 
     def __init__(self, src_datapaths, dst_path, figure, plot_names,
-                 data_storage):
+                 data_storage='individual'):
 
         self.src_datapaths = src_datapaths
         self.dst_path = dst_path
@@ -167,6 +167,8 @@ class PublishOptions:
 
     def centralized_data_storage(self):
         """
+        [not implemented yet].
+
         Store the data only in one directory and link all others to it.
 
         Returns
@@ -175,7 +177,6 @@ class PublishOptions:
 
         """
         # Does nothing, not implemented yet
-        pass
 
     def individual_data_storage(self, destination, pic_paths):
         """

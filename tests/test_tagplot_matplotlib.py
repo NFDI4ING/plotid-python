@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unittests for TagPlot_matplotlib
+Unittests for tagplot_matplotlib
 """
 
 import unittest
@@ -29,8 +29,9 @@ class TestTagplotMatplotlib(unittest.TestCase):
 
     def test_mplfigures(self):
         """ Test of returned objects. Check if they are matplotlib figures. """
-        options = PlotOptions(FIGS_AS_LIST, PROJECT_ID, METHOD, ROTATION,
-                              POSITION)
+        options = PlotOptions(FIGS_AS_LIST, PROJECT_ID, METHOD,
+                              ROTATION, POSITION)
+        options.validate_input()
         [figs, _] = tagplot_matplotlib(options)
         self.assertIsInstance(figs[0], Figure)
         self.assertIsInstance(figs[1], Figure)
@@ -40,13 +41,17 @@ class TestTagplotMatplotlib(unittest.TestCase):
         Test of returned objects. Check if matplotlib figures are returned,
         if a single matplot figure is given (not as a list).
         """
-        options = PlotOptions(FIG1, PROJECT_ID, METHOD, ROTATION, POSITION)
+        options = PlotOptions(FIG1, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        options.validate_input()
         [figs, _] = tagplot_matplotlib(options)
         self.assertIsInstance(figs[0], Figure)
 
     def test_mplerror(self):
         """ Test if Error is raised if wrong type of figures is given. """
-        options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION, POSITION)
+        options = PlotOptions(3, PROJECT_ID, METHOD, ROTATION,
+                              POSITION)
+        options.validate_input()
         with self.assertRaises(TypeError):
             tagplot_matplotlib(options)
 

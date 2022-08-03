@@ -34,13 +34,14 @@ def save_plot(figures, plot_names, extension='png'):
     # Check if figs is a valid figure or a list of valid figures
     if isinstance(figures, matplotlib.figure.Figure):
         figures = [figures]
-    if isinstance(figures, list):
-        for fig in figures:
-            if isinstance(fig, matplotlib.figure.Figure):
-                pass
-    else:
-        raise TypeError('Figures is neither a valid matplotlib-figure nor'
-                        ' a list of matplotlib-figures.')
+    # PIL has different classes for different file formats. Therefore, the
+    # type is checked to contain 'PIL' and 'ImageFile'.
+    if all(x in str(type(figures)) for x in ['PIL', 'ImageFile']):
+        figures = [figures]
+    if not isinstance(figures, list):
+        raise TypeError('Figures are not given as list.')
+    if isinstance(plot_names, str):
+        plot_names = [plot_names]
 
     if len(plot_names) < len(figures):
         warnings.warn('There are more figures than plot names. The first name'
@@ -53,13 +54,16 @@ def save_plot(figures, plot_names, extension='png'):
         raise IndexError('There are more plot names than figures.')
 
     plot_path = []
-    # match type(figures):
-    #     case matplotlib.figure.Figure:
+
     for i, fig in enumerate(figures):
-        plt.figure(fig)
-        plot_path.append(plot_names[i] + '.' + extension)
-        plt.savefig(plot_path[i])
-        # case _:
-        #     raise TypeError('The given figure is not a valid figure object.')
+        if isinstance(fig, matplotlib.figure.Figure):
+            plt.figure(fig)
+            plot_path.append(plot_names[i] + '.' + extension)
+            plt.savefig(plot_path[i])
+        elif all(x in str(type(fig)) for x in ['PIL', 'ImageFile']):
+            plot_path.append(plot_names[i] + '.' + extension)
+            fig.save(plot_path[i])
+        else:
+            raise TypeError(f'Figure number {i} is not a valid figure object.')
 
     return plot_path
