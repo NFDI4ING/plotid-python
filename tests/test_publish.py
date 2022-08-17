@@ -175,13 +175,18 @@ class TestPublish(unittest.TestCase):
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
-    def test_dst__invisible_already_exists(self):
+    def test_dst_invisible_already_exists(self):
         """
-        Test if publish succeeds when there is already an invisible
-        directory from a previous run (delete the folder and proceed).
+        Test if after a crash of publish the partially copied data is
+        removed.
+        To mock this, the invisible directory already exists.
         """
         os.mkdir(INVISIBLE_PATH)
-        publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
+        # Mock user input as 'yes'
+        with patch('builtins.input', return_value='yes'):
+            with self.assertRaises(RuntimeError):
+                publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
+        assert not os.path.isdir(INVISIBLE_PATH)
 
     def test_plot_names(self):
         """ Test if Error is raised if plot_name is not a string. """

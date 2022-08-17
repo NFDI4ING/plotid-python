@@ -164,7 +164,8 @@ class PublishOptions:
                                        ' removed? (yes/no[default])\n')
                     if delete_dir in ('yes', 'y'):
                         shutil.rmtree(dst_path_invisible)
-                    raise RuntimeError('Publishing was unsuccessful.') from exc
+                    raise RuntimeError('Publishing was unsuccessful. '
+                                       'Try re-running publish.') from exc
             case _:
                 raise ValueError(f'The data storage method {self.data_storage}'
                                  ' is not available.')

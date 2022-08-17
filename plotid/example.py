@@ -57,4 +57,4 @@ IMGS_AS_LIST = [IMG1, IMG2]
 
 publish(['../README.md', '../docs', '../LICENSE'],
         '/home/chief/Dokumente/fst/plotid_python/data',
-        TAGGED_FIGS, 'Bild4')
+        TAGGED_FIGS, 'Bild')
