@@ -72,6 +72,11 @@ class PublishOptions:
         None.
 
         """
+        if not os.path.isfile(sys.argv[0]):
+            raise FileNotFoundError('Cannot copy original python script. '
+                                    'Running publish from a shell is not '
+                                    'possible.')
+
         if isinstance(self.src_datapaths, str):
             self.src_datapaths = [self.src_datapaths]
         if isinstance(self.src_datapaths, list):
@@ -156,8 +161,8 @@ class PublishOptions:
             case 'individual':
                 self.individual_data_storage(dst_path_invisible, plot_paths)
             case _:
-                raise ValueError('The data storage method {data_storage} '
-                                 'is not available.')
+                raise ValueError(f'The data storage method {self.data_storage}'
+                                 ' is not available.')
 
         # If export was successful, make the directory visible
         os.rename(dst_path_invisible, self.dst_path)

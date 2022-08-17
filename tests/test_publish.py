@@ -7,7 +7,9 @@ Unittests for publish
 import unittest
 import os
 import sys
+import platform
 import shutil
+from subprocess import run, CalledProcessError
 from unittest.mock import patch
 import matplotlib.pyplot as plt
 from plotid.publish import publish
@@ -91,6 +93,39 @@ class TestPublish(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             publish(SRC_DIR, 'not_existing_folder',
                     FIG, PIC_NAME, 'individual')
+
+    def test_script_exists(self):
+        """
+        Test if Error is raised when publish is called from a shell.
+
+        First publish is called from a python shell with correct parameters.
+        It is checked if the subprocess returns an Error. Since the type of
+        exception is not passed but a CalledProcessError is raised, publish
+        is called again and it is checked if the output contains the correct
+        exception type.
+        """
+        if platform.system() == "Linux":
+            python = "python3"
+        else:
+            python = "python"
+
+        with self.assertRaises(CalledProcessError):
+            run([python, "-c",
+                 "import matplotlib.pyplot as plt\n"
+                 "from plotid.publish import publish\n"
+                 "publish('test_src_folder', 'test_parent/test_dst_folder',"
+                 " plt.figure(), 'test_picture')"],
+                capture_output=True, check=True)
+        process = run([python, "-c",
+                       "import matplotlib.pyplot as plt\n"
+                       "from plotid.publish import publish\n"
+                       "publish('test_src_folder', "
+                       "'test_parent/test_dst_folder', plt.figure(), "
+                       "'test_picture')"],
+                      capture_output=True)
+        assert ("FileNotFoundError: Cannot copy original python script. "
+                "Running publish from a shell"
+                " is not possible.") in process.stderr.decode()
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '

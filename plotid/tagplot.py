@@ -40,8 +40,10 @@ def tagplot(figs, engine, prefix='', id_method='time', location='east'):
 
     Raises
     ------
-    RuntimeWarning
-        DESCRIPTION.
+    TypeError
+        If specified location is not given as string.
+    ValueError
+        If an unsupported plot engine is given.
 
     Returns
     -------
