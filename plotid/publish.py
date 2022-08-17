@@ -142,7 +142,7 @@ class PublishOptions:
             if overwrite_dir in ('yes', 'y'):
                 shutil.rmtree(self.dst_path)
             else:
-                raise RuntimeError('PlotID has finished without an export.\n'
+                raise RuntimeError('publish has finished without an export.\n'
                                    'Rerun TagPlot if you need a new ID or '
                                    'consider overwriting.')
 
@@ -150,16 +150,21 @@ class PublishOptions:
         dst_path_invisible = os.path.join(self.dst_path_head,
                                           '.' + self.dst_dirname)
 
-        # If invisible Folder exists, delete it
-        # (publish was not successful before)
-        if os.path.isdir(dst_path_invisible):
-            shutil.rmtree(dst_path_invisible)
-
         match self.data_storage:
             case 'centralized':
                 self.centralized_data_storage()
             case 'individual':
-                self.individual_data_storage(dst_path_invisible, plot_paths)
+                try:
+                    self.individual_data_storage(dst_path_invisible,
+                                                 plot_paths)
+                except Exception as exc:
+                    delete_dir = input('There was an error while publishing'
+                                       ' the data. Should the partially copied'
+                                       f' data at {dst_path_invisible} be'
+                                       ' removed? (yes/no[default])\n')
+                    if delete_dir in ('yes', 'y'):
+                        shutil.rmtree(dst_path_invisible)
+                    raise RuntimeError('Publishing was unsuccessful.') from exc
             case _:
                 raise ValueError(f'The data storage method {self.data_storage}'
                                  ' is not available.')
@@ -189,10 +194,10 @@ class PublishOptions:
 
         Parameters
         ----------
-        destination : path-like
+        destination : string
             Directory where the data should be stored.
-        pic_path : path-like
-            Path to the picture file that will be stored in destination.
+        pic_paths : list
+            Paths to the picture file that will be stored in destination.
 
         Returns
         -------
