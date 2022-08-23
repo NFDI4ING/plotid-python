@@ -55,6 +55,13 @@ class PublishOptions:
         self.data_storage = data_storage
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
 
+        # If the second string after os.path.split is empty,
+        # a trailing slash was given.
+        # To get the dir name correctly, split the first string again.
+        if not self.dst_dirname:
+            self.dst_path_head, self.dst_dirname = os.path.split(
+                self.dst_path_head)
+
     def validate_input(self):
         """
         Validate if input for PublishOptions is correct type.
