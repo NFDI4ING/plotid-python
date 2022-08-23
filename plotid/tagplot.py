@@ -7,12 +7,13 @@ For publishing the tagged plot along your research data have a look at the
 module publish.
 
 Functions:
-    TagPlot(figure object, string) -> list
+    tagplot(figure object, string) -> list
 """
 
 import warnings
 from plotid.plotoptions import PlotOptions
 from plotid.tagplot_matplotlib import tagplot_matplotlib
+from plotid.tagplot_image import tagplot_image
 
 
 def tagplot(figs, engine, prefix='', id_method='time', location='east'):
@@ -39,8 +40,10 @@ def tagplot(figs, engine, prefix='', id_method='time', location='east'):
 
     Raises
     ------
-    RuntimeWarning
-        DESCRIPTION.
+    TypeError
+        If specified location is not given as string.
+    ValueError
+        If an unsupported plot engine is given.
 
     Returns
     -------
@@ -88,6 +91,8 @@ def tagplot(figs, engine, prefix='', id_method='time', location='east'):
     match engine:
         case 'matplotlib' | 'pyplot':
             return tagplot_matplotlib(option_container)
+        case 'image' | 'fallback':
+            return tagplot_image(option_container)
         case _:
             raise ValueError(
                 f'The plot engine "{engine}" is not supported.')

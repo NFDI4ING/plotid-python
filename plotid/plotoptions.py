@@ -41,7 +41,7 @@ class PlotOptions:
         Raises
         ------
         TypeError
-            TypeError is thrown if one of the attributes is not the correct
+            TypeError is thrown if one of the attributes is not of correct
             type.
 
         Returns
@@ -50,14 +50,14 @@ class PlotOptions:
 
         """
         # Input validation for figs is done in submodules tagplot_$engine.py
-        if isinstance(self.prefix, str):
-            pass
-        else:
+        if not isinstance(self.prefix, str):
             raise TypeError("Prefix is not a string.")
 
-        if isinstance(self.id_method, str):
-            pass
-        else:
+        if not isinstance(self.id_method, str):
             raise TypeError('The chosen id_method is not a string.')
+
+        # Store figs in a list, even if it is only one.
+        if not isinstance(self.figs, list):
+            self.figs = [self.figs]
 
         return 0

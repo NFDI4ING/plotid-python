@@ -11,6 +11,7 @@ image: python:latest
 stages:
   - linting
   - testing
+  - docs
 
 # Change pip's cache directory to be inside the project directory since we can
 # only cache local items.
@@ -27,28 +28,27 @@ cache:
 #    - .cache/pip  # 
 #    - venv/   #
 
-
-
   
 before_script:
   - python --version  # For debugging
   - pip install -r requirements.txt  # install dependencies from file
-  - pip install flake8
-  - pip install pylint
 #  - pip install virtualenv
 #  - virtualenv venv
 #  - source venv/bin/activate
 
 PEP8:
   stage: linting
-  # allow_failure: true
-  script: flake8 --count . # PEP8 linting
+  script: 
+    - pip install flake8
+    - flake8 --count . # PEP8 linting
 
 
 Pylint:
   stage: linting
   # allow_failure: true
-  script: find . -type f -name '*.py' | xargs pylint -rn --rcfile='plotid/.pylintrc' # Find all python files and check the code with pylint.
+  script: 
+    - pip install pylint
+    - find . -type f -name '*.py' | xargs pylint -rn --rcfile='plotid/.pylintrc' # Find all python files and check the code with pylint.
 
 test:
   stage: testing
@@ -61,6 +61,19 @@ test:
 #    - pip install tox flake8  # you can also use tox
 #    - tox -e py36,flake8
 
+pages:
+  stage: docs
+  when: manual
+  script:
+  - pip install -U sphinx sphinx-autoapi sphinx_rtd_theme # sphinx_panels
+  - cd docs
+  - make html
+  - mv build/html/ ../public
+  artifacts:
+    paths:
+    - public
+
+
 # Commenting out all other stages and jobs
 #run:
 #  script:
@@ -72,14 +85,3 @@ test:
 #    paths:
 #      - dist/*.whl
 
-#pages:
-#  script:
-#    - pip install sphinx sphinx-rtd-theme
-#    - cd doc
-#    - make html
-#    - mv build/html/ ../public/
-#  artifacts:
-#    paths:
-#      - public
-#  rules:
-#    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

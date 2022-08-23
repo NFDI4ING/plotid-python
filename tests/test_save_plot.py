@@ -7,10 +7,13 @@ Unittests for save_plot
 import os
 import unittest
 import matplotlib.pyplot as plt
+from PIL import Image
 from plotid.save_plot import save_plot
 
 FIGURE = plt.figure()
 PLOT_NAME = 'PLOT_NAME'
+IMG1 = 'image1.png'
+IMG2 = 'image2.jpg'
 
 
 class TestSavePlot(unittest.TestCase):
@@ -18,11 +21,40 @@ class TestSavePlot(unittest.TestCase):
     Class for all unittests of the save_plot module.
     """
 
-    def test_save_plot(self):
-        """  Test if save_plot succeeds with valid arguments. """
+    def setUp(self):
+        plt.savefig(IMG1)
+        plt.savefig(IMG2)
+
+    def test_save_plot_matplotlib(self):
+        """
+        Test if save_plot succeeds with valid arguments
+        using the matplotlib engine.
+        """
         plot_paths = save_plot(FIGURE, [PLOT_NAME], extension='jpg')
         self.assertIsInstance(plot_paths, list)
         os.remove(PLOT_NAME + '.jpg')
+
+    def test_save_plot_image_png(self):
+        """
+        Test if save_plot succeeds with valid arguments using the image engine
+        and a png file.
+        """
+        img1 = Image.open(IMG1)
+        plot_paths = save_plot(img1, [PLOT_NAME])
+        self.assertIsInstance(plot_paths, list)
+        os.remove(PLOT_NAME + '.png')
+
+    def test_save_plot_image_jpg(self):
+        """
+        Test if save_plot succeeds with valid arguments using the image engine
+        and a list of jpg files.
+        """
+        img2 = Image.open(IMG2)
+        imgs_as_list = [img2, img2]
+        plot_paths = save_plot(imgs_as_list, [PLOT_NAME], extension='jpg')
+        self.assertIsInstance(plot_paths, list)
+        os.remove(PLOT_NAME + '1.jpg')
+        os.remove(PLOT_NAME + '2.jpg')
 
     def test_more_figs_than_names(self):
         """
@@ -44,6 +76,18 @@ class TestSavePlot(unittest.TestCase):
         """ Test if Error is raised when not a figure object is given. """
         with self.assertRaises(TypeError):
             save_plot('figure', 'PLOT_NAME', extension='jpg')
+
+    def test_wrong_fig_in_list(self):
+        """
+        Test if Error is raised when one figure is invalid in a list of
+        valid figures.
+        """
+        with self.assertRaises(TypeError):
+            save_plot([FIGURE, 'figure', FIGURE], 'PLOT_NAME', extension='jpg')
+
+    def tearDown(self):
+        os.remove(IMG1)
+        os.remove(IMG2)
 
 
 if __name__ == '__main__':

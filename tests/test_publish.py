@@ -7,7 +7,9 @@ Unittests for publish
 import unittest
 import os
 import sys
+import platform
 import shutil
+from subprocess import run, CalledProcessError
 from unittest.mock import patch
 import matplotlib.pyplot as plt
 from plotid.publish import publish
@@ -92,6 +94,39 @@ class TestPublish(unittest.TestCase):
             publish(SRC_DIR, 'not_existing_folder',
                     FIG, PIC_NAME, 'individual')
 
+    def test_script_exists(self):
+        """
+        Test if Error is raised when publish is called from a shell.
+
+        First publish is called from a python shell with correct parameters.
+        It is checked if the subprocess returns an Error. Since the type of
+        exception is not passed but a CalledProcessError is raised, publish
+        is called again and it is checked if the output contains the correct
+        exception type.
+        """
+        if platform.system() == "Linux":
+            python = "python3"
+        else:
+            python = "python"
+
+        with self.assertRaises(CalledProcessError):
+            run([python, "-c",
+                 "import matplotlib.pyplot as plt\n"
+                 "from plotid.publish import publish\n"
+                 "publish('test_src_folder', 'test_parent/test_dst_folder',"
+                 " plt.figure(), 'test_picture')"],
+                capture_output=True, check=True)
+        process = run([python, "-c",
+                       "import matplotlib.pyplot as plt\n"
+                       "from plotid.publish import publish\n"
+                       "publish('test_src_folder', "
+                       "'test_parent/test_dst_folder', plt.figure(), "
+                       "'test_picture')"],
+                      capture_output=True)
+        assert ("FileNotFoundError: Cannot copy original python script. "
+                "Running publish from a shell"
+                " is not possible.") in process.stderr.decode()
+
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
                      'from a Python script. Therefore, the script cannot be '
@@ -140,13 +175,18 @@ class TestPublish(unittest.TestCase):
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
-    def test_dst__invisible_already_exists(self):
+    def test_dst_invisible_already_exists(self):
         """
-        Test if publish succeeds when there is already an invisible
-        directory from a previous run (delete the folder and proceed).
+        Test if after a crash of publish the partially copied data is
+        removed.
+        To mock this, the invisible directory already exists.
         """
         os.mkdir(INVISIBLE_PATH)
-        publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
+        # Mock user input as 'yes'
+        with patch('builtins.input', return_value='yes'):
+            with self.assertRaises(RuntimeError):
+                publish(SRC_DIR, DST_PATH, FIG, PIC_NAME, 'individual')
+        assert not os.path.isdir(INVISIBLE_PATH)
 
     def test_plot_names(self):
         """ Test if Error is raised if plot_name is not a string. """
