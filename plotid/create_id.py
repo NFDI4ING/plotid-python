@@ -3,7 +3,7 @@
 Create an identifier to print it on a plot.
 
 Functions:
-    create_id(str) -> string
+    create_id(str) -> str
 """
 import time
 import uuid
@@ -13,12 +13,17 @@ def create_id(id_method):
     """
     Create an Identifier (str).
 
-    Creates an (sometimes unique) identifier based on the selected method
-    if no method is selected method 1 will be the default method
+    Creates an (sometimes unique) identifier based on the selected method.
+
+    Parameters
+    ----------
+    id_method : str
+        id_method for creating the ID. Create an ID by Unix time is referenced
+        as 'time', create a random ID with id_method='random'.
 
     Returns
     -------
-    figure_id
+    figure_id : str
     """
     match id_method:
         case 'time':

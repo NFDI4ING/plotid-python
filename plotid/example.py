@@ -14,7 +14,7 @@ from plotid.tagplot import tagplot
 from plotid.publish import publish
 
 # %% Set Project ID
-PROJECT_ID = "MR04_"
+PROJECT_ID = "MR05_"
 
 # %% Create sample data
 x = np.linspace(0, 10, 100)
@@ -44,8 +44,8 @@ FIGS_AS_LIST = [FIG1, FIG2]
 IMGS_AS_LIST = [IMG1, IMG2]
 
 # Example for how to use tagplot with matplotlib figures
-[TAGGED_FIGS, ID] = tagplot(FIGS_AS_LIST, 'matplotlib', prefix=PROJECT_ID,
-                            id_method='time', location='west')
+[TAGGED_FIGS, ID] = tagplot(FIGS_AS_LIST, 'matplotlib', location='west',
+                            id_method='random', prefix=PROJECT_ID)
 
 # Example for how to use tagplot with image files
 # [TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,

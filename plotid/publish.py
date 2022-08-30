@@ -8,7 +8,7 @@ the plot is based on. Additionally, the script that produced the plot will be
 copied to the destination directory.
 
 Functions:
-    publish(str, str, figure, str, str) -> None
+    publish(str, str, figure, str) -> None
 """
 
 import os
@@ -25,34 +25,19 @@ class PublishOptions:
     Methods
     -------
     __init__
-    validate_input: Check if input is correct type.
-
-    Attributes
-    ----------
-    src_datapaths : str or list of str
-        Path(s) to data that should be published.
-    dst_path : str
-        Path to the destination directory.
-    figure : figure object
-        Figure that was tagged and now should be saved as picture.
-    plot_name : str
-        Name for the exported plot.
-    data_storage : str
-        Method how the data should be stored. Available options:
-            centralized : The data files will copied only once. All other plots
-                will reference this data via sym link.
-            individual [default]: The complete data files will be copied to a
-                separate folder for every plot.
+    validate_input
+        Check if input is correct type.
+    export
+        Export the plot and copy specified files to the destiantion folder.
     """
 
-    def __init__(self, src_datapaths, dst_path, figure, plot_names,
-                 data_storage='individual'):
+    def __init__(self, src_datapaths, dst_path, figure, plot_names, **kwargs):
 
         self.src_datapaths = src_datapaths
         self.dst_path = dst_path
         self.figure = figure
         self.plot_names = plot_names
-        self.data_storage = data_storage
+        self.data_storage = kwargs.get('data_storage', 'individual')
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
 
         # If the second string after os.path.split is empty,
@@ -202,7 +187,7 @@ class PublishOptions:
 
         Parameters
         ----------
-        destination : string
+        destination : str
             Directory where the data should be stored.
         pic_paths : list
             Paths to the picture file that will be stored in destination.
@@ -232,22 +217,26 @@ class PublishOptions:
                 os.remove(path)
 
 
-def publish(src_datapath, dst_path, figure, plot_name,
-            data_storage='individual'):
+def publish(src_datapath, dst_path, figure, plot_name, **kwargs):
     """
     Save plot, data and measuring script.
 
     Parameters
     ----------
-    src_datapath : str
+    src_datapath : str or list of str
         Path to data that should be published.
     dst_path : str
         Path to the destination directory.
     figure : figure object
         Figure that was tagged and now should be saved as picture.
-    plot_name : str
+    plot_name : str or list of str
         Name for the exported plot.
-    data_storage : str
+    **kwargs : dict, optional
+        Extra arguments for additional publish options.
+
+    Other Parameters
+    ----------------
+    data_storage : str, optional
         Method how the data should be stored. Available options:
             centralized : The raw data will copied only once. All other plots
                 will reference this data via sym link.
@@ -260,6 +249,6 @@ def publish(src_datapath, dst_path, figure, plot_name,
 
     """
     publish_container = PublishOptions(src_datapath, dst_path, figure,
-                                       plot_name, data_storage)
+                                       plot_name, **kwargs)
     publish_container.validate_input()
     publish_container.export()

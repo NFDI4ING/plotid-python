@@ -16,23 +16,30 @@ class PlotOptions:
     ----------
     figs : figure object
         Figure that will be tagged.
-    prefix : str
-        Prefix that is placed before the ID.
-    id_method : str
-        Method that decides which method is used to generate the ID.
     rotation : int
         Rotation angle for the ID.
     position : tuple
         Relative position of the ID on the plot (x,y).
+    **kwargs : dict, optional
+        Extra arguments for additional plot options.
+
+    Other Parameters
+    ----------------
+    prefix : str, optional
+        Will be added as prefix to the ID.
+    id_method : str, optional
+        id_method for creating the ID. Create an ID by Unix time is referenced
+        as 'time', create a random ID with id_method='random'.
+        The default is 'time'.
     """
 
-    def __init__(self, figs, prefix, id_method, rotation, position):
+    def __init__(self, figs, rotation, position, **kwargs):
 
         self.figs = figs
-        self.prefix = prefix
-        self.id_method = id_method
         self.rotation = rotation
         self.position = position
+        self.prefix = kwargs.get('prefix', '')
+        self.id_method = kwargs.get('id_method', 'time')
 
     def validate_input(self):
         """

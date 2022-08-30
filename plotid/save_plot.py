@@ -4,7 +4,7 @@
 Export a plot figure to a picture file.
 
 Functions:
-    save_plot(figure, string) -> path-like
+    save_plot(figure, str) -> path-like
 """
 
 import warnings
@@ -20,16 +20,15 @@ def save_plot(figures, plot_names, extension='png'):
     ----------
     figure : list of/single figure object
         Figure that was tagged and now should be saved as picture.
-    plot_name : list of strings
+    plot_name : str or list of str
         Names of the files where the plots will be saved to.
     extension : str
         File extension for the plot export.
 
     Returns
     -------
-    plot_path : list
+    plot_path : str or list of str
         Names of the created pictures.
-
     """
     # Check if figs is a valid figure or a list of valid figures
     if isinstance(figures, matplotlib.figure.Figure):
