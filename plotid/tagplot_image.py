@@ -39,13 +39,12 @@ def tagplot_image(plotid_object):
             raise TypeError('File does not exist.')
             # Check if figs is a valid file is done by pillow internally
 
-    ids_as_list = []
     color = (128, 128, 128)  # grey
     font = ImageFont.load_default()
 
     for i, img in enumerate(plotid_object.figs):
         img_id = plotid_object.prefix + create_id(plotid_object.id_method)
-        ids_as_list.append(img_id)
+        plotid_object.figure_ids.append(img_id)
         img = Image.open(img)
 
         img_txt = Image.new('L', font.getsize(img_id))
@@ -57,4 +56,4 @@ def tagplot_image(plotid_object):
                    int(img.height*(1-plotid_object.position[1]))), txt)
 
         plotid_object.figs[i] = img
-    return [plotid_object.figs, ids_as_list]
+    return [plotid_object.figs, plotid_object.figure_ids]

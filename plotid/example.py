@@ -44,12 +44,12 @@ FIGS_AS_LIST = [FIG1, FIG2]
 IMGS_AS_LIST = [IMG1, IMG2]
 
 # Example for how to use tagplot with matplotlib figures
-[TAGGED_FIGS, ID] = tagplot(FIGS_AS_LIST, 'matplotlib', location='west',
-                            id_method='random', prefix=PROJECT_ID)
+# [TAGGED_FIGS, ID] = tagplot(FIGS_AS_LIST, 'matplotlib', location='west',
+#                             id_method='random', prefix=PROJECT_ID)
 
 # Example for how to use tagplot with image files
-# [TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
-#                            id_method='random', location='west')
+[TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
+                            id_method='time', location='west')
 
 # %% Publish
 # Arguments: Source directory or files as list, destination directory, figures,

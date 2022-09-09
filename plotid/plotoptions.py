@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Contains the PlotOptions and PublishOptions class."""
+"""Contains the PlotOptions class."""
 
 
 class PlotOptions:
@@ -14,8 +14,10 @@ class PlotOptions:
 
     Attributes
     ----------
-    figs : figure object
-        Figure that will be tagged.
+    figs : figure object or list of figures
+        Figures that will be tagged.
+    figure_ids: str or list of str
+        IDs that the figures are tagged with.
     rotation : int
         Rotation angle for the ID.
     position : tuple
@@ -36,10 +38,15 @@ class PlotOptions:
     def __init__(self, figs, rotation, position, **kwargs):
 
         self.figs = figs
+        self.figure_ids = kwargs.get('figure_ids', [])
         self.rotation = rotation
         self.position = position
         self.prefix = kwargs.get('prefix', '')
         self.id_method = kwargs.get('id_method', 'time')
+
+    def __str__(self):
+        """Representation if an object of this class is printed."""
+        return str(self.__class__) + ": " + str(self.__dict__)
 
     def validate_input(self):
         """
