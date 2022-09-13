@@ -51,8 +51,6 @@ IMGS_AS_LIST = [IMG1, IMG2]
 FIGS_AND_IDS = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
                        id_method='time', location='west')
 
-print(FIGS_AND_IDS.figure_ids)
-
 # %% Publish
 # Arguments: Source directory or files as list, destination directory, figures,
 # plots or images.

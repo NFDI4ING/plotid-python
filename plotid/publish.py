@@ -142,46 +142,53 @@ class PublishOptions:
         # Export plot figure to picture.
         plot_paths = save_plot(self.figure, self.plot_names)
 
-        # If dst dir already exists ask user if it should be overwritten.
-        if os.path.isdir(self.dst_path):
-            warnings.warn(f'Folder "{self.dst_dirname}" already exists – '
-                          'plot has already been published.')
-            overwrite_dir = input('Do you want to overwrite the existing'
-                                  ' folder? (yes/no[default])\n')
-
-            if overwrite_dir in ('yes', 'y'):
-                shutil.rmtree(self.dst_path)
-            else:
-                raise RuntimeError('publish has finished without an export.\n'
-                                   'Rerun TagPlot if you need a new ID or '
-                                   'consider overwriting.')
-
-        # Create invisible folder
-        dst_path_invisible = os.path.join(self.dst_path_head,
-                                          '.' + self.dst_dirname)
-
         match self.data_storage:
             case 'centralized':
                 self.centralized_data_storage()
             case 'individual':
-                try:
-                    self.individual_data_storage(dst_path_invisible,
-                                                 plot_paths)
-                except Exception as exc:
-                    delete_dir = input('There was an error while publishing'
-                                       ' the data. Should the partially copied'
-                                       f' data at {dst_path_invisible} be'
-                                       ' removed? (yes/no[default])\n')
-                    if delete_dir in ('yes', 'y'):
-                        shutil.rmtree(dst_path_invisible)
-                    raise RuntimeError('Publishing was unsuccessful. '
-                                       'Try re-running publish.') from exc
+                for i, plot in enumerate(plot_paths):
+                    try:
+                        # Create folder with ID as name
+                        dst_path = os.path.join(self.dst_path,
+                                                self.figure_ids[i])
+                        dst_path_invisible = os.path.join(self.dst_path, '.'
+                                                          + self.figure_ids[i])
+
+                        # If dir with the same ID already exists ask user
+                        # if it should be overwritten.
+                        if os.path.isdir(dst_path):
+                            warnings.warn(f'Folder "{dst_path}" already exists'
+                                          ' – plot has already been published.'
+                                          )
+                            overwrite_dir = input('Do you want to overwrite '
+                                                  'the existing folder? '
+                                                  '(yes/no[default])\n')
+                            if overwrite_dir in ('yes', 'y'):
+                                shutil.rmtree(dst_path)
+                            else:
+                                raise RuntimeError('publish has finished '
+                                                   'without an export.\nRerun '
+                                                   'tagplot if you need a new'
+                                                   ' ID or consider '
+                                                   'overwriting.')
+
+                        self.individual_data_storage(dst_path_invisible, plot)
+                        # If export was successful, make the directory visible
+                        os.rename(dst_path_invisible, dst_path)
+                    except FileExistsError as exc:
+                        delete_dir = input('There was an error while '
+                                           'publishing the data. Should the '
+                                           'partially copied data at '
+                                           f'{dst_path_invisible} be'
+                                           ' removed? (yes/no[default])\n')
+                        if delete_dir in ('yes', 'y'):
+                            shutil.rmtree(dst_path_invisible)
+                        raise RuntimeError('Publishing was unsuccessful. '
+                                           'Try re-running publish.') from exc
             case _:
                 raise ValueError(f'The data storage method {self.data_storage}'
                                  ' is not available.')
 
-        # If export was successful, make the directory visible
-        os.rename(dst_path_invisible, self.dst_path)
         print(f'Publish was successful.\nYour plot(s) {plot_paths},\nyour'
               f' data {self.src_datapaths}\nand your script {sys.argv[0]}\n'
               f'were copied to {self.dst_path}\nin {self.data_storage} mode.')
@@ -199,7 +206,7 @@ class PublishOptions:
         """
         # Does nothing, not implemented yet
 
-    def individual_data_storage(self, destination, pic_paths):
+    def individual_data_storage(self, destination, pic_path):
         """
         Store all the data in an individual directory.
 
@@ -229,10 +236,9 @@ class PublishOptions:
         # Copy script that calls this function to folder
         shutil.copy2(sys.argv[0], destination)
         # Copy plot files to folder
-        for path in pic_paths:
-            if os.path.isfile(path):
-                shutil.copy2(path, destination)
-                os.remove(path)
+        if os.path.isfile(pic_path):
+            shutil.copy2(pic_path, destination)
+            os.remove(pic_path)
 
 
 def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):

@@ -22,7 +22,6 @@ PIC_NAME = 'test_picture'
 DST_DIR = 'test_dst_folder'
 DST_PARENT_DIR = 'test_parent'
 DST_PATH = os.path.join(DST_PARENT_DIR, DST_DIR)
-INVISIBLE_PATH = os.path.join(DST_PARENT_DIR, '.' + DST_DIR)
 FIG = plt.figure(figsize=[6.4, 4.8], dpi=100)
 FIG2 = plt.figure(figsize=[6.4, 4.8], dpi=100)
 FIGS_AS_LIST = [FIG, FIG2]
@@ -51,7 +50,8 @@ class TestPublish(unittest.TestCase):
         """ Test publish and check if an exported picture file exists. """
         publish(PlotIDTransfer(FIG, 'testID'), SRC_DIR, DST_PATH + '/',
                 PIC_NAME, data_storage='individual')
-        assert os.path.isfile(os.path.join(DST_PATH, PIC_NAME + '.png'))
+        assert os.path.isfile(os.path.join(DST_PATH, 'testID',
+                                           PIC_NAME + '.png'))
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(not os.path.isfile(sys.argv[0]), 'Publish is not called '
@@ -63,8 +63,9 @@ class TestPublish(unittest.TestCase):
         files exist.
         """
         publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, PIC_NAME_LIST)
-        for name in PIC_NAME_LIST:
-            assert os.path.isfile(os.path.join(DST_PATH, name + '.png'))
+        for i, name in enumerate(PIC_NAME_LIST):
+            assert os.path.isfile(os.path.join(DST_PATH, IDS_AS_LIST[i],
+                                               name + '.png'))
 
     def test_wrong_ids(self):
         """ Test if Error is raised if IDs are of wrong type. """
@@ -82,9 +83,11 @@ class TestPublish(unittest.TestCase):
         files_and_dir.append(SRC_DIR)
         publish(FIGS_AND_IDS, files_and_dir, DST_PATH, PIC_NAME_LIST,
                 data_storage='individual')
-        assert os.path.isdir(DST_PATH)
-        for file in SRC_FILES:
-            assert os.path.isfile(os.path.join(DST_PATH, file))
+        for identifier in IDS_AS_LIST:
+            for file in SRC_FILES:
+                path = os.path.join(DST_PATH, identifier)
+                assert os.path.isdir(path)
+                assert os.path.isfile(os.path.join(path, file))
 
     def test_src_directory(self):
         """ Test if Error is raised when source directory does not exist."""
@@ -149,6 +152,7 @@ class TestPublish(unittest.TestCase):
         destination directory.
         """
         os.mkdir(DST_PATH)
+        os.mkdir(os.path.join(DST_PATH, IDS_AS_LIST[0]))
         # Mock user input as 'yes'
         with patch('builtins.input', return_value='yes'):
             publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, PIC_NAME,
@@ -164,6 +168,8 @@ class TestPublish(unittest.TestCase):
         an existing destination directory by user input 'no'.
         """
         os.mkdir(DST_PATH)
+        os.mkdir(os.path.join(DST_PATH, IDS_AS_LIST[0]))
+        os.mkdir(os.path.join(DST_PATH, IDS_AS_LIST[1]))
         # Mock user input as 'no'
         with patch('builtins.input', return_value='no'):
             with self.assertRaises(RuntimeError):
@@ -179,6 +185,8 @@ class TestPublish(unittest.TestCase):
         an existing destination directory by missing user input.
         """
         os.mkdir(DST_PATH)
+        os.mkdir(os.path.join(DST_PATH, IDS_AS_LIST[0]))
+        os.mkdir(os.path.join(DST_PATH, IDS_AS_LIST[1]))
         # Mock user input as empty (no should be default).
         with patch('builtins.input', return_value=''):
             with self.assertRaises(RuntimeError):
@@ -195,12 +203,14 @@ class TestPublish(unittest.TestCase):
         removed.
         To mock this, the invisible directory already exists.
         """
-        os.mkdir(INVISIBLE_PATH)
-        # Mock user input as 'yes'
-        with patch('builtins.input', return_value='yes'):
+        os.mkdir(DST_PATH)
+        INVISIBLE_PATH1 = os.path.join(DST_PATH, '.' + IDS_AS_LIST[0])
+        os.mkdir(INVISIBLE_PATH1)
+        # Mock user input as 'yes' for deleting the partial copied data
+        with patch('builtins.input', side_effect=['yes', 'yes']):
             with self.assertRaises(RuntimeError):
                 publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, PIC_NAME)
-        assert not os.path.isdir(INVISIBLE_PATH)
+        assert not os.path.isdir(INVISIBLE_PATH1)
         os.remove('test_picture1.png')
         os.remove('test_picture2.png')
 
