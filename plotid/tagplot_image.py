@@ -8,7 +8,7 @@ Functions:
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from plotid.create_id import create_id
-from plotid.plotoptions import PlotOptions
+from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
 def tagplot_image(plotid_object):
@@ -24,7 +24,7 @@ def tagplot_image(plotid_object):
 
     Returns
     -------
-    list with figures and IDs
+    PlotIDTransfer object
     """
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
@@ -56,4 +56,6 @@ def tagplot_image(plotid_object):
                    int(img.height*(1-plotid_object.position[1]))), txt)
 
         plotid_object.figs[i] = img
-    return [plotid_object.figs, plotid_object.figure_ids]
+
+    figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)
+    return figs_and_ids

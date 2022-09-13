@@ -9,7 +9,7 @@ Functions:
 import matplotlib
 import matplotlib.pyplot as plt
 from plotid.create_id import create_id
-from plotid.plotoptions import PlotOptions
+from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
 def tagplot_matplotlib(plotid_object):
@@ -52,4 +52,6 @@ def tagplot_matplotlib(plotid_object):
                     rotation=plotid_object.rotation,
                     fontsize=fontsize, color=color)
         fig.tight_layout()
-    return [plotid_object.figs, plotid_object.figure_ids]
+
+    figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)
+    return figs_and_ids

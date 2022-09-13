@@ -31,11 +31,13 @@ class PublishOptions:
         Export the plot and copy specified files to the destiantion folder.
     """
 
-    def __init__(self, src_datapaths, dst_path, figure, plot_names, **kwargs):
+    def __init__(self, figs_and_ids, src_datapaths, dst_path, plot_names,
+                 **kwargs):
 
+        self.figure = figs_and_ids.figs
+        self.figure_ids = figs_and_ids.figure_ids
         self.src_datapaths = src_datapaths
         self.dst_path = dst_path
-        self.figure = figure
         self.plot_names = plot_names
         self.data_storage = kwargs.get('data_storage', 'individual')
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
@@ -46,6 +48,10 @@ class PublishOptions:
         if not self.dst_dirname:
             self.dst_path_head, self.dst_dirname = os.path.split(
                 self.dst_path_head)
+
+    def __str__(self):
+        """Representation if an object of this class is printed."""
+        return str(self.__class__) + ": " + str(self.__dict__)
 
     def validate_input(self):
         """
@@ -64,6 +70,18 @@ class PublishOptions:
         None.
 
         """
+        # Check if IDs are str
+        if isinstance(self.figure_ids, str):
+            self.figure_ids = [self.figure_ids]
+        if isinstance(self.figure_ids, list):
+            for identifier in self.figure_ids:
+                if not isinstance(identifier, str):
+                    raise TypeError('The list of figure_ids contains an object'
+                                    ' which is not a string.')
+        else:
+            raise TypeError('The specified figure_ids are neither a string nor'
+                            ' a list of strings.')
+
         if not os.path.isfile(sys.argv[0]):
             raise FileNotFoundError('Cannot copy original python script. '
                                     'Running publish from a shell is not '
@@ -107,7 +125,7 @@ class PublishOptions:
 
     def export(self):
         """
-        Export the plot and copy specified files to the destiantion folder.
+        Export the plot and copy specified files to the destination folder.
 
         Raises
         ------
@@ -217,7 +235,7 @@ class PublishOptions:
                 os.remove(path)
 
 
-def publish(src_datapath, dst_path, figure, plot_name, **kwargs):
+def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
     """
     Save plot, data and measuring script.
 
@@ -248,7 +266,7 @@ def publish(src_datapath, dst_path, figure, plot_name, **kwargs):
     None.
 
     """
-    publish_container = PublishOptions(src_datapath, dst_path, figure,
+    publish_container = PublishOptions(figs_and_ids, src_datapath, dst_path,
                                        plot_name, **kwargs)
     publish_container.validate_input()
     publish_container.export()

@@ -42,9 +42,11 @@ class TestTagplotImage(unittest.TestCase):
         options = PlotOptions(IMGS_AS_LIST, ROTATION, POSITION,
                               prefix=PROJECT_ID, id_method=METHOD)
         options.validate_input()
-        [figs, _] = tagplot_image(options)
-        self.assertIsInstance(figs[0], PngImagePlugin.PngImageFile)
-        self.assertIsInstance(figs[1], JpegImagePlugin.JpegImageFile)
+        figs_and_ids = tagplot_image(options)
+        self.assertIsInstance(figs_and_ids.figs[0],
+                              PngImagePlugin.PngImageFile)
+        self.assertIsInstance(figs_and_ids.figs[1],
+                              JpegImagePlugin.JpegImageFile)
 
     def test_single_image(self):
         """
@@ -53,8 +55,9 @@ class TestTagplotImage(unittest.TestCase):
         """
         options = PlotOptions(IMG1, ROTATION, POSITION)
         options.validate_input()
-        [figs, _] = tagplot_image(options)
-        self.assertIsInstance(figs[0], PngImagePlugin.PngImageFile)
+        figs_and_ids = tagplot_image(options)
+        self.assertIsInstance(figs_and_ids.figs[0],
+                              PngImagePlugin.PngImageFile)
 
     def test_image_not_str(self):
         """ Test if Error is raised if wrong type of image is given. """

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Contains the PlotOptions class."""
+"""Contains the PlotOptions and PlotIDTransfer classes."""
 
 
 class PlotOptions:
@@ -75,3 +75,29 @@ class PlotOptions:
             self.figs = [self.figs]
 
         return 0
+
+
+class PlotIDTransfer:
+    """
+    Container to transfer objects from tagplot() to publish().
+
+    Methods
+    -------
+    __init__
+    validate_input : Check if input is correct type.
+
+    Attributes
+    ----------
+    figs : figure object or list of figures
+        Tagged figures.
+    figure_ids: str or list of str
+        IDs that the figures are tagged with.
+    """
+
+    def __init__(self, figs, figure_ids):
+        self.figs = figs
+        self.figure_ids = figure_ids
+
+    def __str__(self):
+        """Representation if an object of this class is printed."""
+        return str(self.__class__) + ": " + str(self.__dict__)

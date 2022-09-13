@@ -29,7 +29,7 @@ def create_id(id_method):
         case 'time':
             figure_id = time.time()  # UNIX Time
             figure_id = hex(int(figure_id))  # convert time to hexadecimal str
-            time.sleep(0.5)   # break for avoiding duplicate IDs
+            time.sleep(1)   # break for avoiding duplicate IDs
         case 'random':
             figure_id = str(uuid.uuid4())  # creates a random UUID
             figure_id = figure_id[0:8]            # only use first 8 numbers

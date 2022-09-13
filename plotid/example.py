@@ -48,13 +48,14 @@ IMGS_AS_LIST = [IMG1, IMG2]
 #                             id_method='random', prefix=PROJECT_ID)
 
 # Example for how to use tagplot with image files
-[TAGGED_FIGS, ID] = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
-                            id_method='time', location='west')
+FIGS_AND_IDS = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
+                       id_method='time', location='west')
+
+print(FIGS_AND_IDS.figure_ids)
 
 # %% Publish
 # Arguments: Source directory or files as list, destination directory, figures,
 # plots or images.
 
-publish(['../README.md', '../docs', '../LICENSE'],
-        '/home/chief/Dokumente/fst/plotid_python/data/',
-        TAGGED_FIGS, 'Bild')
+publish(FIGS_AND_IDS, ['../README.md', '../docs', '../LICENSE'],
+        '/home/chief/Dokumente/fst/plotid_python/data/', 'Bild')

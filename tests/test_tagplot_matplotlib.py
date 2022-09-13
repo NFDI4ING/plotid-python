@@ -32,9 +32,9 @@ class TestTagplotMatplotlib(unittest.TestCase):
         options = PlotOptions(FIGS_AS_LIST, ROTATION, POSITION,
                               prefix=PROJECT_ID, id_method=METHOD)
         options.validate_input()
-        [figs, _] = tagplot_matplotlib(options)
-        self.assertIsInstance(figs[0], Figure)
-        self.assertIsInstance(figs[1], Figure)
+        figs_and_ids = tagplot_matplotlib(options)
+        self.assertIsInstance(figs_and_ids.figs[0], Figure)
+        self.assertIsInstance(figs_and_ids.figs[1], Figure)
 
     def test_single_mplfigure(self):
         """
@@ -43,8 +43,8 @@ class TestTagplotMatplotlib(unittest.TestCase):
         """
         options = PlotOptions(FIG1, ROTATION, POSITION)
         options.validate_input()
-        [figs, _] = tagplot_matplotlib(options)
-        self.assertIsInstance(figs[0], Figure)
+        figs_and_ids = tagplot_matplotlib(options)
+        self.assertIsInstance(figs_and_ids.figs[0], Figure)
 
     def test_mplerror(self):
         """ Test if Error is raised if wrong type of figures is given. """
