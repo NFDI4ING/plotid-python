@@ -146,7 +146,7 @@ class PublishOptions:
         """
         # Export plot figure to picture.
         plot_paths = save_plot(self.figure, self.plot_names)
-
+        print(plot_paths)
         match self.data_storage:
             case 'centralized':
                 self.centralized_data_storage()
@@ -194,9 +194,9 @@ class PublishOptions:
                 raise ValueError(f'The data storage method {self.data_storage}'
                                  ' is not available.')
 
-        print(f'Publish was successful.\nYour plot(s) {plot_paths},\nyour'
-              f' data {self.src_datapaths}\nand your script {sys.argv[0]}\n'
-              f'were copied to {self.dst_path}\nin {self.data_storage} mode.')
+        print(f'Publish was successful.\nYour plot(s), your'
+              f' data and your\nscript {sys.argv[0]}'
+              f'\nwere copied to {self.dst_path}.')
 
     def centralized_data_storage(self):
         """
@@ -240,10 +240,18 @@ class PublishOptions:
 
         # Copy script that calls this function to folder
         shutil.copy2(sys.argv[0], destination)
-        # Copy plot files to folder
+
         if os.path.isfile(pic_path):
+            # Copy plot file to folder
             shutil.copy2(pic_path, destination)
+            # Remove by plotID exported .tmp plot
             os.remove(pic_path)
+            # Remove .tmp. from file name in destinaion
+            name_tmp, orig_ext = os.path.splitext(pic_path)
+            orig_name, _ = os.path.splitext(name_tmp)
+            final_file_path = orig_name + orig_ext
+            os.rename(os.path.join(destination, pic_path),
+                      os.path.join(destination, final_file_path))
 
 
 def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
