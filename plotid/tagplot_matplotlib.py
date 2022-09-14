@@ -25,7 +25,7 @@ def tagplot_matplotlib(plotid_object):
 
     Returns
     -------
-    list with figures and IDs
+    PlotIDTransfer object
     """
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):

@@ -67,6 +67,14 @@ class TestPublish(unittest.TestCase):
             assert os.path.isfile(os.path.join(DST_PATH, IDS_AS_LIST[i],
                                                name + '.png'))
 
+    def test_figs_and_ids(self):
+        """
+        Test if RuntimeError is raised when figs_and_ids is not an
+        PlotIDTransfer object.
+        """
+        with self.assertRaises(RuntimeError):
+            publish('FIGS_AND_IDS', SRC_DIR, DST_PATH, PIC_NAME_LIST)
+
     def test_wrong_ids(self):
         """ Test if Error is raised if IDs are of wrong type. """
         with self.assertRaises(TypeError):
@@ -204,13 +212,13 @@ class TestPublish(unittest.TestCase):
         To mock this, the invisible directory already exists.
         """
         os.mkdir(DST_PATH)
-        INVISIBLE_PATH1 = os.path.join(DST_PATH, '.' + IDS_AS_LIST[0])
-        os.mkdir(INVISIBLE_PATH1)
+        invisible_path1 = os.path.join(DST_PATH, '.' + IDS_AS_LIST[0])
+        os.mkdir(invisible_path1)
         # Mock user input as 'yes' for deleting the partial copied data
         with patch('builtins.input', side_effect=['yes', 'yes']):
             with self.assertRaises(RuntimeError):
                 publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, PIC_NAME)
-        assert not os.path.isdir(INVISIBLE_PATH1)
+        assert not os.path.isdir(invisible_path1)
         os.remove('test_picture1.png')
         os.remove('test_picture2.png')
 

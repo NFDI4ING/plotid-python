@@ -8,7 +8,8 @@ the plot is based on. Additionally, the script that produced the plot will be
 copied to the destination directory.
 
 Functions:
-    publish(str, str, figure, str) -> None
+    publish(PlotIDTransfer object, str or list of str, str or list of str)
+    -> None
 """
 
 import os
@@ -16,6 +17,7 @@ import shutil
 import sys
 import warnings
 from plotid.save_plot import save_plot
+from plotid.plotoptions import PlotIDTransfer
 
 
 class PublishOptions:
@@ -34,6 +36,9 @@ class PublishOptions:
     def __init__(self, figs_and_ids, src_datapaths, dst_path, plot_names,
                  **kwargs):
 
+        if not isinstance(figs_and_ids, PlotIDTransfer):
+            raise RuntimeError('figs_and_ids is not an instance of '
+                               'PlotIDTransfer.')
         self.figure = figs_and_ids.figs
         self.figure_ids = figs_and_ids.figure_ids
         self.src_datapaths = src_datapaths
@@ -247,13 +252,13 @@ def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
 
     Parameters
     ----------
+    figs_and_ids : PlotIDTransfer object
+        Contains figures tagged by tagplot() and their corresponding IDs.
     src_datapath : str or list of str
         Path to data that should be published.
     dst_path : str
         Path to the destination directory.
-    figure : figure object
-        Figure that was tagged and now should be saved as picture.
-    plot_name : str or list of str
+     plot_name : str or list of str
         Name for the exported plot.
     **kwargs : dict, optional
         Extra arguments for additional publish options.
