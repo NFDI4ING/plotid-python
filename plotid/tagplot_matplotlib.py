@@ -9,7 +9,7 @@ Functions:
 import matplotlib
 import matplotlib.pyplot as plt
 from plotid.create_id import create_id
-from plotid.plotoptions import PlotOptions
+from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
 def tagplot_matplotlib(plotid_object):
@@ -18,7 +18,14 @@ def tagplot_matplotlib(plotid_object):
 
     The ID is placed visual on the figure window and returned as string in a
     list together with the figures.
-    TagPlot can tag multiple figures at once.
+
+    Parameters
+    ----------
+    plotid_object : instance of PlotOptions
+
+    Returns
+    -------
+    PlotIDTransfer object
     """
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
@@ -32,18 +39,19 @@ def tagplot_matplotlib(plotid_object):
 
     fontsize = 'small'
     color = 'grey'
-    ids_as_list = []
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
-        figure_id = create_id(plotid_object.id_method)
-        figure_id = plotid_object.prefix + str(figure_id)
-        ids_as_list.append(figure_id)
+        fig_id = create_id(plotid_object.id_method)
+        fig_id = plotid_object.prefix + fig_id
+        plotid_object.figure_ids.append(fig_id)
 
         plt.figure(fig)
         plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
-                    s=figure_id, ha='left', wrap=True,
+                    s=fig_id, ha='left', wrap=True,
                     rotation=plotid_object.rotation,
                     fontsize=fontsize, color=color)
         fig.tight_layout()
-    return [plotid_object.figs, ids_as_list]
+
+    figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)
+    return figs_and_ids

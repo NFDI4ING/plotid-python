@@ -8,7 +8,7 @@ Functions:
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from plotid.create_id import create_id
-from plotid.plotoptions import PlotOptions
+from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
 def tagplot_image(plotid_object):
@@ -17,7 +17,14 @@ def tagplot_image(plotid_object):
 
     The ID is placed visual on the figure window and returned as string in a
     list together with the figures.
-    TagPlot can tag multiple figures at once.
+
+    Parameters
+    ----------
+    plotid_object : instance of PlotOptions
+
+    Returns
+    -------
+    PlotIDTransfer object
     """
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
@@ -32,13 +39,12 @@ def tagplot_image(plotid_object):
             raise TypeError('File does not exist.')
             # Check if figs is a valid file is done by pillow internally
 
-    ids_as_list = []
     color = (128, 128, 128)  # grey
     font = ImageFont.load_default()
 
     for i, img in enumerate(plotid_object.figs):
         img_id = plotid_object.prefix + create_id(plotid_object.id_method)
-        ids_as_list.append(img_id)
+        plotid_object.figure_ids.append(img_id)
         img = Image.open(img)
 
         img_txt = Image.new('L', font.getsize(img_id))
@@ -50,4 +56,6 @@ def tagplot_image(plotid_object):
                    int(img.height*(1-plotid_object.position[1]))), txt)
 
         plotid_object.figs[i] = img
-    return [plotid_object.figs, ids_as_list]
+
+    figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)
+    return figs_and_ids
