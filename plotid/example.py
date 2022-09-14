@@ -49,7 +49,7 @@ IMGS_AS_LIST = [IMG1, IMG2]
 
 # Example for how to use tagplot with image files
 FIGS_AND_IDS = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
-                        id_method='time', location='west')
+                       id_method='time', location='west')
 
 # %% Publish
 # Arguments: Source directory or files as list, destination directory, figures,
