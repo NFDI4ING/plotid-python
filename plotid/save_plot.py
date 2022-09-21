@@ -57,10 +57,10 @@ def save_plot(figures, plot_names, extension='png'):
     for i, fig in enumerate(figures):
         if isinstance(fig, matplotlib.figure.Figure):
             plt.figure(fig)
-            plot_path.append(plot_names[i] + '.' + extension)
+            plot_path.append(plot_names[i] + '.tmp.' + extension)
             plt.savefig(plot_path[i])
         elif all(x in str(type(fig)) for x in ['PIL', 'ImageFile']):
-            plot_path.append(plot_names[i] + '.' + extension)
+            plot_path.append(plot_names[i] + '.tmp.' + extension)
             fig.save(plot_path[i])
         else:
             raise TypeError(f'Figure number {i} is not a valid figure object.')

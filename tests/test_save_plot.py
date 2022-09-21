@@ -32,7 +32,7 @@ class TestSavePlot(unittest.TestCase):
         """
         plot_paths = save_plot(FIGURE, [PLOT_NAME], extension='jpg')
         self.assertIsInstance(plot_paths, list)
-        os.remove(PLOT_NAME + '.jpg')
+        os.remove(PLOT_NAME + '.tmp.jpg')
 
     def test_save_plot_image_png(self):
         """
@@ -42,7 +42,7 @@ class TestSavePlot(unittest.TestCase):
         img1 = Image.open(IMG1)
         plot_paths = save_plot(img1, [PLOT_NAME])
         self.assertIsInstance(plot_paths, list)
-        os.remove(PLOT_NAME + '.png')
+        os.remove(PLOT_NAME + '.tmp.png')
 
     def test_save_plot_image_jpg(self):
         """
@@ -53,8 +53,8 @@ class TestSavePlot(unittest.TestCase):
         imgs_as_list = [img2, img2]
         plot_paths = save_plot(imgs_as_list, [PLOT_NAME], extension='jpg')
         self.assertIsInstance(plot_paths, list)
-        os.remove(PLOT_NAME + '1.jpg')
-        os.remove(PLOT_NAME + '2.jpg')
+        os.remove(PLOT_NAME + '1.tmp.jpg')
+        os.remove(PLOT_NAME + '2.tmp.jpg')
 
     def test_more_figs_than_names(self):
         """
@@ -64,8 +64,8 @@ class TestSavePlot(unittest.TestCase):
         with self.assertWarns(Warning):
             save_plot([FIGURE, FIGURE, FIGURE], [PLOT_NAME])
         for i in (1, 2, 3):
-            assert os.path.isfile(PLOT_NAME + f'{i}.png')
-            os.remove(PLOT_NAME + f'{i}.png')
+            assert os.path.isfile(PLOT_NAME + f'{i}.tmp.png')
+            os.remove(PLOT_NAME + f'{i}.tmp.png')
 
     def test_more_names_than_figs(self):
         """ Test if  Error is raised if more names than figures are given. """
@@ -84,7 +84,7 @@ class TestSavePlot(unittest.TestCase):
         """
         with self.assertRaises(TypeError):
             save_plot([FIGURE, 'figure', FIGURE], 'PLOT_NAME', extension='jpg')
-        os.remove('PLOT_NAME1.jpg')
+        os.remove('PLOT_NAME1.tmp.jpg')
 
     def tearDown(self):
         os.remove(IMG1)

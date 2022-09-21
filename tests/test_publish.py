@@ -219,8 +219,8 @@ class TestPublish(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, PIC_NAME)
         assert not os.path.isdir(invisible_path1)
-        os.remove('test_picture1.png')
-        os.remove('test_picture2.png')
+        os.remove('test_picture1.tmp.png')
+        os.remove('test_picture2.tmp.png')
 
     def test_plot_names(self):
         """ Test if Error is raised if plot_name is not a string. """
