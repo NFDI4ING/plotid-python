@@ -7,7 +7,7 @@ Functions:
 """
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from plotid.create_id import create_id
+from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
@@ -55,6 +55,10 @@ def tagplot_image(plotid_object):
                   (int(img.width*plotid_object.position[0]),
                    int(img.height*(1-plotid_object.position[1]))), txt)
 
+        if plotid_object.qrcode:
+            qrcode = create_qrcode(img_id)
+            qrcode.thumbnail((100, 100), Image.ANTIALIAS)
+            img.paste(qrcode, box=(img.width-100, img.height-100))
         plotid_object.figs[i] = img
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)

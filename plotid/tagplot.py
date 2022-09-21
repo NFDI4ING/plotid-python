@@ -80,8 +80,7 @@ def tagplot(figs, engine, location='east', **kwargs):
             position = (0.75, 0.015)
         case 'custom':
             # TODO: Get rotation and position from user input & check if valid
-            rotation = 0
-            position = (0.5, 0.5)
+            pass
         case _:
             warnings.warn(f'Location "{location}" is not a defined '
                           'location, TagPlot uses location "east" '

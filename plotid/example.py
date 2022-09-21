@@ -37,7 +37,7 @@ plt.plot(x, y, color='blue')
 plt.plot(x, y_2, color='red')
 plt.savefig(IMG2)
 
-# %% TagPlot
+# %% tagplot
 
 # If multiple figures should be tagged, figures must be provided as list.
 FIGS_AS_LIST = [FIG1, FIG2]
@@ -50,6 +50,7 @@ IMGS_AS_LIST = [IMG1, IMG2]
 # Example for how to use tagplot with image files
 FIGS_AND_IDS = tagplot(IMGS_AS_LIST, 'image', prefix=PROJECT_ID,
                        id_method='time', location='west')
+
 
 # %% Publish
 # Arguments: Source directory or files as list, destination directory, figures,

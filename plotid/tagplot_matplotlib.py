@@ -8,7 +8,8 @@ Functions:
 
 import matplotlib
 import matplotlib.pyplot as plt
-from plotid.create_id import create_id
+from PIL import Image
+from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
@@ -51,7 +52,12 @@ def tagplot_matplotlib(plotid_object):
                     s=fig_id, ha='left', wrap=True,
                     rotation=plotid_object.rotation,
                     fontsize=fontsize, color=color)
-        fig.tight_layout()
+
+        if plotid_object.qrcode:
+            qrcode = create_qrcode(fig_id)
+            qrcode.thumbnail((100, 100), Image.ANTIALIAS)
+            fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap='bone')
+            fig.tight_layout()
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)
     return figs_and_ids

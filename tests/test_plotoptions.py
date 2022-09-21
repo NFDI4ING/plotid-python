@@ -44,7 +44,7 @@ class TestTagplot(unittest.TestCase):
                          "<class 'plotid.plotoptions.PlotOptions'>: {'figs': "
                          "'FIG', 'figure_ids': [], 'rotation': 270, 'position'"
                          ": (100, 200), 'prefix': 'xyz', 'id_method': "
-                         "'random'}")
+                         "'random', 'qrcode': False}")
 
     def test_str_plotidtransfer(self):
         """

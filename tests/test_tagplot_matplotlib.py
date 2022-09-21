@@ -30,7 +30,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
     def test_mplfigures(self):
         """ Test of returned objects. Check if they are matplotlib figures. """
         options = PlotOptions(FIGS_AS_LIST, ROTATION, POSITION,
-                              prefix=PROJECT_ID, id_method=METHOD)
+                              prefix=PROJECT_ID, id_method=METHOD, qrcode=True)
         options.validate_input()
         figs_and_ids = tagplot_matplotlib(options)
         self.assertIsInstance(figs_and_ids.figs[0], Figure)
