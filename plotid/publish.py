@@ -8,7 +8,8 @@ the plot is based on. Additionally, the script that produced the plot will be
 copied to the destination directory.
 
 Functions:
-    publish(str, str, figure, str, str) -> None
+    publish(PlotIDTransfer object, str or list of str, str or list of str)
+    -> None
 """
 
 import os
@@ -16,6 +17,7 @@ import shutil
 import sys
 import warnings
 from plotid.save_plot import save_plot
+from plotid.plotoptions import PlotIDTransfer
 
 
 class PublishOptions:
@@ -25,35 +27,36 @@ class PublishOptions:
     Methods
     -------
     __init__
-    validate_input: Check if input is correct type.
-
-    Attributes
-    ----------
-    src_datapaths : str or list of str
-        Path(s) to data that should be published.
-    dst_path : str
-        Path to the destination directory.
-    figure : figure object
-        Figure that was tagged and now should be saved as picture.
-    plot_name : str
-        Name for the exported plot.
-    data_storage : str
-        Method how the data should be stored. Available options:
-            centralized : The data files will copied only once. All other plots
-                will reference this data via sym link.
-            individual [default]: The complete data files will be copied to a
-                separate folder for every plot.
+    validate_input
+        Check if input is correct type.
+    export
+        Export the plot and copy specified files to the destiantion folder.
     """
 
-    def __init__(self, src_datapaths, dst_path, figure, plot_names,
-                 data_storage='individual'):
+    def __init__(self, figs_and_ids, src_datapaths, dst_path, plot_names,
+                 **kwargs):
 
+        if not isinstance(figs_and_ids, PlotIDTransfer):
+            raise RuntimeError('figs_and_ids is not an instance of '
+                               'PlotIDTransfer.')
+        self.figure = figs_and_ids.figs
+        self.figure_ids = figs_and_ids.figure_ids
         self.src_datapaths = src_datapaths
         self.dst_path = dst_path
-        self.figure = figure
         self.plot_names = plot_names
-        self.data_storage = data_storage
+        self.data_storage = kwargs.get('data_storage', 'individual')
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
+
+        # If the second string after os.path.split is empty,
+        # a trailing slash was given.
+        # To get the dir name correctly, split the first string again.
+        if not self.dst_dirname:
+            self.dst_path_head, self.dst_dirname = os.path.split(
+                self.dst_path_head)
+
+    def __str__(self):
+        """Representation if an object of this class is printed."""
+        return str(self.__class__) + ": " + str(self.__dict__)
 
     def validate_input(self):
         """
@@ -72,6 +75,18 @@ class PublishOptions:
         None.
 
         """
+        # Check if IDs are str
+        if isinstance(self.figure_ids, str):
+            self.figure_ids = [self.figure_ids]
+        if isinstance(self.figure_ids, list):
+            for identifier in self.figure_ids:
+                if not isinstance(identifier, str):
+                    raise TypeError('The list of figure_ids contains an object'
+                                    ' which is not a string.')
+        else:
+            raise TypeError('The specified figure_ids are neither a string nor'
+                            ' a list of strings.')
+
         if not os.path.isfile(sys.argv[0]):
             raise FileNotFoundError('Cannot copy original python script. '
                                     'Running publish from a shell is not '
@@ -115,7 +130,7 @@ class PublishOptions:
 
     def export(self):
         """
-        Export the plot and copy specified files to the destiantion folder.
+        Export the plot and copy specified files to the destination folder.
 
         Raises
         ------
@@ -131,50 +146,57 @@ class PublishOptions:
         """
         # Export plot figure to picture.
         plot_paths = save_plot(self.figure, self.plot_names)
-
-        # If dst dir already exists ask user if it should be overwritten.
-        if os.path.isdir(self.dst_path):
-            warnings.warn(f'Folder "{self.dst_dirname}" already exists – '
-                          'plot has already been published.')
-            overwrite_dir = input('Do you want to overwrite the existing'
-                                  ' folder? (yes/no[default])\n')
-
-            if overwrite_dir in ('yes', 'y'):
-                shutil.rmtree(self.dst_path)
-            else:
-                raise RuntimeError('publish has finished without an export.\n'
-                                   'Rerun TagPlot if you need a new ID or '
-                                   'consider overwriting.')
-
-        # Create invisible folder
-        dst_path_invisible = os.path.join(self.dst_path_head,
-                                          '.' + self.dst_dirname)
-
+        print(plot_paths)
         match self.data_storage:
             case 'centralized':
                 self.centralized_data_storage()
             case 'individual':
-                try:
-                    self.individual_data_storage(dst_path_invisible,
-                                                 plot_paths)
-                except Exception as exc:
-                    delete_dir = input('There was an error while publishing'
-                                       ' the data. Should the partially copied'
-                                       f' data at {dst_path_invisible} be'
-                                       ' removed? (yes/no[default])\n')
-                    if delete_dir in ('yes', 'y'):
-                        shutil.rmtree(dst_path_invisible)
-                    raise RuntimeError('Publishing was unsuccessful. '
-                                       'Try re-running publish.') from exc
+                for i, plot in enumerate(plot_paths):
+                    try:
+                        # Create folder with ID as name
+                        dst_path = os.path.join(self.dst_path,
+                                                self.figure_ids[i])
+                        dst_path_invisible = os.path.join(self.dst_path, '.'
+                                                          + self.figure_ids[i])
+
+                        # If dir with the same ID already exists ask user
+                        # if it should be overwritten.
+                        if os.path.isdir(dst_path):
+                            warnings.warn(f'Folder "{dst_path}" already exists'
+                                          ' – plot has already been published.'
+                                          )
+                            overwrite_dir = input('Do you want to overwrite '
+                                                  'the existing folder? '
+                                                  '(yes/no[default])\n')
+                            if overwrite_dir in ('yes', 'y'):
+                                shutil.rmtree(dst_path)
+                            else:
+                                raise RuntimeError('publish has finished '
+                                                   'without an export.\nRerun '
+                                                   'tagplot if you need a new'
+                                                   ' ID or consider '
+                                                   'overwriting.')
+
+                        self.individual_data_storage(dst_path_invisible, plot)
+                        # If export was successful, make the directory visible
+                        os.rename(dst_path_invisible, dst_path)
+                    except FileExistsError as exc:
+                        delete_dir = input('There was an error while '
+                                           'publishing the data. Should the '
+                                           'partially copied data at '
+                                           f'{dst_path_invisible} be'
+                                           ' removed? (yes/no[default])\n')
+                        if delete_dir in ('yes', 'y'):
+                            shutil.rmtree(dst_path_invisible)
+                        raise RuntimeError('Publishing was unsuccessful. '
+                                           'Try re-running publish.') from exc
             case _:
                 raise ValueError(f'The data storage method {self.data_storage}'
                                  ' is not available.')
 
-        # If export was successful, make the directory visible
-        os.rename(dst_path_invisible, self.dst_path)
-        print(f'Publish was successful.\nYour plot(s) {plot_paths},\nyour'
-              f' data {self.src_datapaths}\nand your script {sys.argv[0]}\n'
-              f'were copied to {self.dst_path}\nin {self.data_storage} mode.')
+        print(f'Publish was successful.\nYour plot(s), your'
+              f' data and your\nscript {sys.argv[0]}'
+              f'\nwere copied to {self.dst_path}.')
 
     def centralized_data_storage(self):
         """
@@ -189,13 +211,13 @@ class PublishOptions:
         """
         # Does nothing, not implemented yet
 
-    def individual_data_storage(self, destination, pic_paths):
+    def individual_data_storage(self, destination, pic_path):
         """
         Store all the data in an individual directory.
 
         Parameters
         ----------
-        destination : string
+        destination : str
             Directory where the data should be stored.
         pic_paths : list
             Paths to the picture file that will be stored in destination.
@@ -218,29 +240,40 @@ class PublishOptions:
 
         # Copy script that calls this function to folder
         shutil.copy2(sys.argv[0], destination)
-        # Copy plot files to folder
-        for path in pic_paths:
-            if os.path.isfile(path):
-                shutil.copy2(path, destination)
-                os.remove(path)
+
+        if os.path.isfile(pic_path):
+            # Copy plot file to folder
+            shutil.copy2(pic_path, destination)
+            # Remove by plotID exported .tmp plot
+            os.remove(pic_path)
+            # Remove .tmp. from file name in destinaion
+            name_tmp, orig_ext = os.path.splitext(pic_path)
+            orig_name, _ = os.path.splitext(name_tmp)
+            final_file_path = orig_name + orig_ext
+            os.rename(os.path.join(destination, pic_path),
+                      os.path.join(destination, final_file_path))
 
 
-def publish(src_datapath, dst_path, figure, plot_name,
-            data_storage='individual'):
+def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
     """
     Save plot, data and measuring script.
 
     Parameters
     ----------
-    src_datapath : str
+    figs_and_ids : PlotIDTransfer object
+        Contains figures tagged by tagplot() and their corresponding IDs.
+    src_datapath : str or list of str
         Path to data that should be published.
     dst_path : str
         Path to the destination directory.
-    figure : figure object
-        Figure that was tagged and now should be saved as picture.
-    plot_name : str
+     plot_name : str or list of str
         Name for the exported plot.
-    data_storage : str
+    **kwargs : dict, optional
+        Extra arguments for additional publish options.
+
+    Other Parameters
+    ----------------
+    data_storage : str, optional
         Method how the data should be stored. Available options:
             centralized : The raw data will copied only once. All other plots
                 will reference this data via sym link.
@@ -252,7 +285,7 @@ def publish(src_datapath, dst_path, figure, plot_name,
     None.
 
     """
-    publish_container = PublishOptions(src_datapath, dst_path, figure,
-                                       plot_name, data_storage)
+    publish_container = PublishOptions(figs_and_ids, src_datapath, dst_path,
+                                       plot_name, **kwargs)
     publish_container.validate_input()
     publish_container.export()

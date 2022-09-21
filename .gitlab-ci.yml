@@ -63,7 +63,6 @@ test:
 
 pages:
   stage: docs
-  when: manual
   script:
   - pip install -U sphinx sphinx-autoapi sphinx_rtd_theme # sphinx_panels
   - cd docs
@@ -72,7 +71,9 @@ pages:
   artifacts:
     paths:
     - public
-
+  rules:
+   - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+   - when: manual
 
 # Commenting out all other stages and jobs
 #run:

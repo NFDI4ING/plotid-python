@@ -16,27 +16,32 @@ from plotid.tagplot_matplotlib import tagplot_matplotlib
 from plotid.tagplot_image import tagplot_image
 
 
-def tagplot(figs, engine, prefix='', id_method='time', location='east'):
+def tagplot(figs, engine, location='east', **kwargs):
     """
     Tag your figure/plot with an ID.
 
-    After determining the plot engine, TagPlot calls the corresponding
+    After determining the plot engine, tagplot calls the corresponding
     function which tags the plot.
 
     Parameters
     ----------
     figs : list
         Figures that should be tagged.
-    engine : string
+    engine : str
         Plot engine which should be used to tag the plot.
-    prefix : string
+    location : str, optional
+        Location for ID to be displayed on the plot. Default is 'east'.
+    **kwargs : dict, optional
+        Extra arguments for additional plot options.
+
+    Other Parameters
+    ----------------
+    prefix : str, optional
         Will be added as prefix to the ID.
-    id_method : string, optional
+    id_method : str, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
         as 'time', create a random ID with id_method='random'.
         The default is 'time'.
-    location : string, optional
-        Location for ID to be displayed on the plot. Default is 'east'.
 
     Raises
     ------
@@ -75,8 +80,7 @@ def tagplot(figs, engine, prefix='', id_method='time', location='east'):
             position = (0.75, 0.015)
         case 'custom':
             # TODO: Get rotation and position from user input & check if valid
-            rotation = 0
-            position = (0.5, 0.5)
+            pass
         case _:
             warnings.warn(f'Location "{location}" is not a defined '
                           'location, TagPlot uses location "east" '
@@ -84,8 +88,7 @@ def tagplot(figs, engine, prefix='', id_method='time', location='east'):
             rotation = 90
             position = (0.975, 0.35)
 
-    option_container = PlotOptions(figs, prefix, id_method,
-                                   rotation, position)
+    option_container = PlotOptions(figs, rotation, position, **kwargs)
     option_container.validate_input()
 
     match engine:
