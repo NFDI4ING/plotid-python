@@ -42,6 +42,8 @@ def tagplot(figs, engine, location='east', **kwargs):
         id_method for creating the ID. Create an ID by Unix time is referenced
         as 'time', create a random ID with id_method='random'.
         The default is 'time'.
+    qcode : boolean, optional
+        Experimental support for encoding the ID in a QR Code.
 
     Raises
     ------

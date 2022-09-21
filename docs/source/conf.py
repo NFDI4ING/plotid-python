@@ -36,7 +36,8 @@ release = __version__
 # ones.
 extensions = [
     'sphinx.ext.napoleon',
-    'autoapi.extension'
+    'autoapi.extension',
+    "myst_parser"
 ]
 autoapi_type = 'python'
 autoapi_dirs = ['../../plotid', '../../tests']
