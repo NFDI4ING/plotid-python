@@ -10,6 +10,8 @@ Welcome to PlotID's documentation!
    :maxdepth: 2
    :caption: Contents:
 
+    README <readme_link.rst>
+
 
 Indices and tables
 ==================
