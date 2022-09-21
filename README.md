@@ -25,7 +25,7 @@ venv\Scripts\Activate.ps1 # Windows PowerShell
 
 ### From PyPi with pip
 2. Install plotID  
-`pip install plotid --extra-index-url=https://test.pypi.org/simple/`  
+`pip install plotid`  
 If you also want to run the unittests use `plotid[test]` instead of `plotid`.
 
 ### From source
