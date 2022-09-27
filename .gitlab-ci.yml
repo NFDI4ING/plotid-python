@@ -12,6 +12,7 @@ variables:
 
 before_script:
 - python --version  # For debugging
+- pip install --upgrade pip
 - pip install -r requirements.txt  # install dependencies from file
 PEP8:
   stage: linting
@@ -44,6 +45,7 @@ pages:
   - if: "$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH"
   - when: manual
 sast:
+  image: python:latest
   variables:
     SAST_EXCLUDED_PATHS: spec, test, tmp
   stage: security
