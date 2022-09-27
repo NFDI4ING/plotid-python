@@ -2,8 +2,8 @@ image: python:latest
 stages:
 - linting
 - testing
+- security
 - docs
-- test
 
 # Change pip's cache directory to be inside the project directory since we can
 # only cache local items.
@@ -46,7 +46,9 @@ pages:
 sast:
   variables:
     SAST_EXCLUDED_PATHS: spec, test, tmp
-  stage: test
+  stage: security
+  tags:
+  - docker
 include:
 - template: Security/SAST.gitlab-ci.yml
 # You can override the included template(s) by including variable overrides
