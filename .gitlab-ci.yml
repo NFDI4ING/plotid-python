@@ -54,6 +54,8 @@ sast:
   - docker
 include:
 - template: Security/SAST.gitlab-ci.yml
+
+include:
 - template: Security/Dependency-Scanning.gitlab-ci.yml
 
 # You can override the included template(s) by including variable overrides
