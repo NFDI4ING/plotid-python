@@ -46,20 +46,19 @@ pages:
   - if: "$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH"
   - when: manual
 sast:
-  image: python:latest
   variables:
     SAST_EXCLUDED_PATHS: spec, test, tmp
   stage: security
   tags:
   - docker
-include:
-- template: Security/SAST.gitlab-ci.yml
 
-include:
-- template: Security/Dependency-Scanning.gitlab-ci.yml
-
-gemnasium-dependency_scanning:
+dependency_scanning:
   stage: security
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+
 
 # You can override the included template(s) by including variable overrides
 # SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
