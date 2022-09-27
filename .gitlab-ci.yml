@@ -13,8 +13,7 @@ variables:
 before_script:
 - python --version  # For debugging
 - pip install --upgrade pip
-- pip install --user
-- pip install -r requirements.txt  # install dependencies from file
+- pip install --user -r requirements.txt  # install dependencies from file
 PEP8:
   stage: linting
   script:
