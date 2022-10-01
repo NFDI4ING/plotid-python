@@ -8,12 +8,12 @@ plotID is a program connected to Research Data Management (RDM). It has two main
 **Note:** To run plotID python version &ge; 3.10 is required.
 
 ## Installation
-Currently there are two options to run plotID. Either install it via pip from the Python Package Index (PyPi) or install plotID from the source code.
+Currently there are two options to run plotID. Either install it via pip from the Python Package Index (PyPi) or install plotID from the source code. Apart from setting up an optional virtual environment, installation is the same for Windows and Unix systems.
 
 1. [Optional] Create a virtual environment and activate it:  
 ```bash
 pip install venv
-mkdir venv  
+mkdir venv
 python3 -m venv venv
 
 source venv/bin/activate  # Unix
@@ -98,6 +98,9 @@ If you want to build plotID yourself, follow these steps:
 `python3 tests/runner_tests.py`
 4. Build the package
 `python3 -m build`
+
+## Contributing
+Contributions to plotID are very welcome. If you encounter any issues with plotID please report them in our [issue tracker](https://git.rwth-aachen.de/plotid/plotid_python/-/issues). Code contributions via merge request are also highly appreciated. Please have a look at [CONTRIBUTING](https://git.rwth-aachen.de/plotid/plotid_python/-/blob/main/CONTRIBUTING.md) first.
 
 
 ## Documentation
