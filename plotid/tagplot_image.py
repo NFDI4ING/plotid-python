@@ -3,7 +3,7 @@
 Tag your picture with an ID.
 
 Functions:
-    tagplot_image(PlotOptions instance) -> list
+    tagplot_image(PlotOptions instance) -> PlotIDTransfer instance
 """
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageOps

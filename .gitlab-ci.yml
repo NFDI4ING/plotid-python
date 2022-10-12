@@ -2,8 +2,8 @@ image: python:latest
 stages:
 - linting
 - testing
+- security
 - docs
-- test
 
 # Change pip's cache directory to be inside the project directory since we can
 # only cache local items.
@@ -12,7 +12,8 @@ variables:
 
 before_script:
 - python --version  # For debugging
-- pip install -r requirements.txt  # install dependencies from file
+- pip install --upgrade pip
+- pip install --user -r requirements.txt  # install dependencies from file
 PEP8:
   stage: linting
   script:
@@ -46,9 +47,18 @@ pages:
 sast:
   variables:
     SAST_EXCLUDED_PATHS: spec, test, tmp
-  stage: test
+  stage: security
+  tags:
+  - docker
+
+dependency_scanning:
+  stage: security
+
 include:
-- template: Security/SAST.gitlab-ci.yml
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+
+
 # You can override the included template(s) by including variable overrides
 # SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
 # Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/#customizing-settings

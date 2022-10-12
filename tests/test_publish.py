@@ -110,9 +110,13 @@ class TestPublish(unittest.TestCase):
             publish(FIGS_AND_IDS, 4, DST_PATH, PIC_NAME)
 
     def test_dst_directory(self):
-        """ Test if Error is raised when destination dir does not exist."""
+        """
+        Test if Error is raised when the directory above the
+        destination dir does not exist.
+        """
         with self.assertRaises(FileNotFoundError):
-            publish(FIGS_AND_IDS, SRC_DIR, 'not_existing_folder', PIC_NAME)
+            publish(FIGS_AND_IDS, SRC_DIR, 'not_existing_folder/data',
+                    PIC_NAME)
 
     def test_script_exists(self):
         """
@@ -251,16 +255,13 @@ class TestPublish(unittest.TestCase):
         """
         self.maxDiff = None
         publish_obj = PublishOptions(FIGS_AND_IDS, SRC_DIR, DST_PATH, PIC_NAME)
-        self.assertEqual(str(publish_obj),
-                         "<class 'plotid.publish.PublishOptions'>: {'figure': "
-                         "[<Figure size 640x480 with 0 Axes>, <Figure size"
-                         " 640x480 with 0 Axes>], 'figure_ids': "
-                         "['MR05_0x63203c6f', 'MR05_0x63203c70'], "
-                         "'src_datapaths': 'test_src_folder', 'dst_path': "
-                         "'test_parent/test_dst_folder', 'plot_names': "
-                         "'test_picture', 'data_storage': 'individual', "
-                         "'dst_path_head': 'test_parent', 'dst_dirname': "
-                         "'test_dst_folder'}")
+        self.assertIn(
+            "<class 'plotid.publish.PublishOptions'>: {'figure': "
+            "[<Figure size 640x480 with 0 Axes>, <Figure size"
+            " 640x480 with 0 Axes>], 'figure_ids': "
+            "['MR05_0x63203c6f', 'MR05_0x63203c70'], "
+            "'src_datapaths': 'test_src_folder'",
+            str(publish_obj))
 
     def tearDown(self):
         """ Delete all files created in setUp. """
