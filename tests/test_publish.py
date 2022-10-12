@@ -47,7 +47,10 @@ class TestPublish(unittest.TestCase):
                      'from a Python script. Therefore, the script cannot be '
                      'copied.')
     def test_publish(self):
-        """ Test publish and check if an exported picture file exists. """
+        """
+        Test publish and check if an exported picture file exists.
+        The destination path is given with trailing slash.
+        """
         publish(PlotIDTransfer(FIG, 'testID'), SRC_DIR, DST_PATH + '/',
                 PIC_NAME, data_storage='individual')
         assert os.path.isfile(os.path.join(DST_PATH, 'testID',
