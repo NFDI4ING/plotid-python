@@ -87,7 +87,6 @@ class PlotIDTransfer:
     Methods
     -------
     __init__
-    validate_input : Check if input is correct type.
 
     Attributes
     ----------

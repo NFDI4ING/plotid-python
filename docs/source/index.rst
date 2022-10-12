@@ -1,9 +1,9 @@
-.. PlotID documentation master file, created by
+.. plotID documentation master file, created by
    sphinx-quickstart on Tue Jun 21 14:09:27 2022.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Welcome to PlotID's documentation!
+Welcome to plotID's documentation!
 ==================================
 
 .. toctree::
@@ -11,6 +11,7 @@ Welcome to PlotID's documentation!
    :caption: Contents:
 
     README <readme_link.rst>
+    Structure and architecture <structure.rst>
 
 
 Indices and tables
