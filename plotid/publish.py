@@ -42,17 +42,10 @@ class PublishOptions:
         self.figure = figs_and_ids.figs
         self.figure_ids = figs_and_ids.figure_ids
         self.src_datapaths = src_datapaths
-        self.dst_path = dst_path
+        self.dst_path = os.path.abspath(dst_path)
         self.plot_names = plot_names
         self.data_storage = kwargs.get('data_storage', 'individual')
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
-
-        # If the second string after os.path.split is empty,
-        # a trailing slash was given.
-        # To get the dir name correctly, split the first string again.
-        if not self.dst_dirname:
-            self.dst_path_head, self.dst_dirname = os.path.split(
-                self.dst_path_head)
 
     def __str__(self):
         """Representation if an object of this class is printed."""
@@ -109,7 +102,7 @@ class PublishOptions:
         # Check if destination directory is allowed path
         if not os.path.exists(self.dst_path_head):
             raise FileNotFoundError('The specified destination directory '
-                                    'does not exist.')
+                                    f'{self.dst_path_head} does not exist.')
 
         # Check if plot_name is a string or a list of strings
         if isinstance(self.plot_names, str):

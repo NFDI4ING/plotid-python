@@ -46,6 +46,6 @@ FIGS_AND_IDS = tagplot(FIGS_AS_LIST, 'matplotlib', location='west',
 # %% Publish
 
 publish(FIGS_AND_IDS, ['../README.md', '../docs', '../LICENSE'],
-        './data', 'my_plot')
+        'data', 'my_plot')
 # Required arguments: publish(output of tagplot(), list of files,
 # path to destination folder, name(s) for the resulting images)
