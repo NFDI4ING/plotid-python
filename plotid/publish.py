@@ -17,7 +17,7 @@ import shutil
 import sys
 import warnings
 from plotid.save_plot import save_plot
-from plotid.plotoptions import PlotIDTransfer
+from plotid.plotoptions import PlotIDTransfer, validate_list
 
 
 class PublishOptions:
@@ -69,52 +69,24 @@ class PublishOptions:
 
         """
         # Check if IDs are str
-        if isinstance(self.figure_ids, str):
-            self.figure_ids = [self.figure_ids]
-        if isinstance(self.figure_ids, list):
-            for identifier in self.figure_ids:
-                if not isinstance(identifier, str):
-                    raise TypeError('The list of figure_ids contains an object'
-                                    ' which is not a string.')
-        else:
-            raise TypeError('The specified figure_ids are neither a string nor'
-                            ' a list of strings.')
+        self.figure_ids = validate_list(self.figure_ids)
+
+        # Check if plot_name is a string or a list of strings
+        self.plot_names = validate_list(self.plot_names)
 
         if not os.path.isfile(sys.argv[0]):
             raise FileNotFoundError('Cannot copy original python script. '
                                     'Running publish from a shell is not '
                                     'possible.')
 
-        if isinstance(self.src_datapaths, str):
-            self.src_datapaths = [self.src_datapaths]
-        if isinstance(self.src_datapaths, list):
-            for path in self.src_datapaths:
-                if not isinstance(path, str):
-                    raise TypeError(f'{path} is not a string.')
-                # Check if source directory and files exist
-                if not os.path.exists(path):
-                    raise FileNotFoundError('The specified source directory'
-                                            f'/file {path} does not exist.')
-        else:
-            raise TypeError('The source directory/files are neither '
-                            'a string nor a list.')
+        # Check if self.src_datapaths are strings and existing files.
+        self.src_datapaths = validate_list(self.src_datapaths,
+                                           is_file=True)
 
         # Check if destination directory is allowed path
         if not os.path.exists(self.dst_path_head):
             raise FileNotFoundError('The specified destination directory '
                                     f'{self.dst_path_head} does not exist.')
-
-        # Check if plot_name is a string or a list of strings
-        if isinstance(self.plot_names, str):
-            self.plot_names = [self.plot_names]
-        if isinstance(self.plot_names, list):
-            for name in self.plot_names:
-                if not isinstance(name, str):
-                    raise TypeError('The list of plot_names contains an object'
-                                    ' which is not a string.')
-        else:
-            raise TypeError('The specified plot_names is neither a string nor'
-                            ' a list of strings.')
 
         # Check if data_storage is a string
         if not isinstance(self.data_storage, str):
@@ -139,7 +111,6 @@ class PublishOptions:
         """
         # Export plot figure to picture.
         plot_paths = save_plot(self.figure, self.plot_names)
-        print(plot_paths)
         match self.data_storage:
             case 'centralized':
                 self.centralized_data_storage()
