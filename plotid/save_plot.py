@@ -27,7 +27,7 @@ def save_plot(figures, plot_names, extension='png'):
 
     Returns
     -------
-    plot_path : str or list of str
+    plot_path : list of str
         Names of the created pictures.
     """
     # Check if figs is a valid figure or a list of valid figures
