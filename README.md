@@ -1,5 +1,7 @@
 # plotID for Python
 
+![The plotID logo](docs/source/_static/plotID_logo_small.png)
+
 This is the python plotID project.  
 plotID is a program connected to Research Data Management (RDM). It has two main functionalities:
 1. Tag your plot with an identifier.

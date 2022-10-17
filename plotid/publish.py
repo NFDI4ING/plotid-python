@@ -132,7 +132,7 @@ class PublishOptions:
                             overwrite_dir = input('Do you want to overwrite '
                                                   'the existing folder? '
                                                   '(yes/no[default])\n')
-                            if overwrite_dir in ('yes', 'y'):
+                            if overwrite_dir in ('yes', 'y', 'Yes', 'YES'):
                                 shutil.rmtree(dst_path)
                             else:
                                 raise RuntimeError('publish has finished '
@@ -150,7 +150,7 @@ class PublishOptions:
                                            'partially copied data at '
                                            f'{dst_path_invisible} be'
                                            ' removed? (yes/no[default])\n')
-                        if delete_dir in ('yes', 'y'):
+                        if delete_dir in ('yes', 'y', 'Yes', 'YES'):
                             shutil.rmtree(dst_path_invisible)
                         raise RuntimeError('Publishing was unsuccessful. '
                                            'Try re-running publish.') from exc
