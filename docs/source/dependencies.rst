@@ -1,7 +1,7 @@
 Dependencies of plotID
 ==================================
 
-The plotID package depends on other software for its full funcionality. Since plotID is a Python program, Python >3.10 is needed. A list of all dependencies and their connection to plotID is provided here.
+The plotID package depends on other software for its full funcionality. Since plotID is a Python program, Python ≥ 3.10 is needed. A list of all dependencies and their connection to plotID is provided here.
 
 - `matplotlib <https://matplotlib.org/stable/index.html>`_: Famous plotting engine. matplotlib plots and figures can be tagged and published with plotID.
 - `Pillow <https://pillow.readthedocs.io/en/stable/>`_: Library for image processing. If no plotting engine was used that is supported by plotID, image files can be tagged as well. This is done with Pillow. Additionally, Pillow is used to print the QR codes on the plots.
