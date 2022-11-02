@@ -12,6 +12,8 @@ Welcome to plotID's documentation!
 
     README <readme_link.rst>
     Structure and architecture <structure.rst>
+    Dependencies <dependencies.rst>
+
 
 
 Indices and tables
