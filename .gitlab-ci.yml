@@ -14,16 +14,19 @@ before_script:
 - python --version  # For debugging
 - pip install --upgrade pip
 - pip install --user -r requirements.txt  # install dependencies from file
+
 PEP8:
   stage: linting
   script:
   - pip install flake8
   - flake8 --count .
+
 Pylint:
   stage: linting
   script:
   - pip install pylint
   - find . -type f -name '*.py' | xargs pylint -rn --rcfile='plotid/.pylintrc'  # Find all python files and check the code with pylint
+
 test:
   stage: testing
   tags:
@@ -31,6 +34,7 @@ test:
   script:
   - python tests/runner_tests.py
   coverage: "/TOTAL.*\\s+(\\d+\\.\\d+%)$/"
+
 pages:
   stage: docs
   script:
@@ -44,7 +48,10 @@ pages:
   rules:
   - if: "$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH"
   - when: manual
+
 sast:
+  before_script:
+      - echo "No before script pls"
   variables:
     SAST_EXCLUDED_PATHS: spec, test, tmp
   stage: security
@@ -52,6 +59,8 @@ sast:
   - docker
 
 dependency_scanning:
+  before_script:
+      - echo "No before script pls"
   stage: security
 
 include:
