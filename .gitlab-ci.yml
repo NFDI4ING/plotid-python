@@ -19,13 +19,26 @@ PEP8:
   stage: linting
   script:
   - pip install flake8
-  - flake8 --count .
+  - flake8 --count --max-line-length=88 .
 
 Pylint:
   stage: linting
   script:
   - pip install pylint
   - find . -type f -name '*.py' | xargs pylint -rn --rcfile='plotid/.pylintrc'  # Find all python files and check the code with pylint
+
+Autoformatting:
+  stage: linting
+  script:
+  - pip install black
+  - black --check --verbose --diff --color .
+
+Typechecker:
+  stage: linting
+  script:
+  - pip install mypy
+  - mypy --ignore-missing-imports --strict plotid tests examples
+  allow_failure: true
 
 test:
   stage: testing

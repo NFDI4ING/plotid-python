@@ -30,16 +30,17 @@ def tagplot_matplotlib(plotid_object):
     """
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
-        raise TypeError('The given options container is not an instance'
-                        'of PlotOptions.')
+        raise TypeError(
+            "The given options container is not an instance" "of PlotOptions."
+        )
 
     # Check if figs is a list of valid figures
     for figure in plotid_object.figs:
         if not isinstance(figure, matplotlib.figure.Figure):
-            raise TypeError('Figure is not a valid matplotlib-figure.')
+            raise TypeError("Figure is not a valid matplotlib-figure.")
 
-    fontsize = 'small'
-    color = 'grey'
+    fontsize = "small"
+    color = "grey"
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
@@ -48,15 +49,21 @@ def tagplot_matplotlib(plotid_object):
         plotid_object.figure_ids.append(fig_id)
 
         plt.figure(fig)
-        plt.figtext(x=plotid_object.position[0], y=plotid_object.position[1],
-                    s=fig_id, ha='left', wrap=True,
-                    rotation=plotid_object.rotation,
-                    fontsize=fontsize, color=color)
+        plt.figtext(
+            x=plotid_object.position[0],
+            y=plotid_object.position[1],
+            s=fig_id,
+            ha="left",
+            wrap=True,
+            rotation=plotid_object.rotation,
+            fontsize=fontsize,
+            color=color,
+        )
 
         if plotid_object.qrcode:
             qrcode = create_qrcode(fig_id)
             qrcode.thumbnail((100, 100), Image.ANTIALIAS)
-            fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap='bone')
+            fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap="bone")
             fig.tight_layout()
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)

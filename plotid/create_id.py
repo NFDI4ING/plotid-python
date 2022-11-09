@@ -27,19 +27,20 @@ def create_id(id_method):
     figure_id : str
     """
     match id_method:
-        case 'time':
+        case "time":
             figure_id = time.time()  # UNIX Time
             figure_id = hex(int(figure_id))  # convert time to hexadecimal str
-            time.sleep(1)   # break for avoiding duplicate IDs
-        case 'random':
+            time.sleep(1)  # break for avoiding duplicate IDs
+        case "random":
             figure_id = str(uuid.uuid4())  # creates a random UUID
-            figure_id = figure_id[0:8]            # only use first 8 numbers
+            figure_id = figure_id[0:8]  # only use first 8 numbers
         case _:
             raise ValueError(
                 f'Your chosen ID method "{id_method}" is not supported.\n'
-                'At the moment these methods are available:\n'
+                "At the moment these methods are available:\n"
                 '"time": Unix time converted to hexadecimal\n'
-                '"random": Random UUID')
+                '"random": Random UUID'
+            )
     return figure_id
 
 

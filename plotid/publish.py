@@ -33,18 +33,16 @@ class PublishOptions:
         Export the plot and copy specified files to the destiantion folder.
     """
 
-    def __init__(self, figs_and_ids, src_datapaths, dst_path, plot_names,
-                 **kwargs):
+    def __init__(self, figs_and_ids, src_datapaths, dst_path, plot_names, **kwargs):
 
         if not isinstance(figs_and_ids, PlotIDTransfer):
-            raise RuntimeError('figs_and_ids is not an instance of '
-                               'PlotIDTransfer.')
+            raise RuntimeError("figs_and_ids is not an instance of " "PlotIDTransfer.")
         self.figure = figs_and_ids.figs
         self.figure_ids = figs_and_ids.figure_ids
         self.src_datapaths = src_datapaths
         self.dst_path = os.path.abspath(dst_path)
         self.plot_names = plot_names
-        self.data_storage = kwargs.get('data_storage', 'individual')
+        self.data_storage = kwargs.get("data_storage", "individual")
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
 
     def __str__(self):
@@ -75,23 +73,25 @@ class PublishOptions:
         self.plot_names = validate_list(self.plot_names)
 
         if not os.path.isfile(sys.argv[0]):
-            raise FileNotFoundError('Cannot copy original python script. '
-                                    'Running publish from a shell is not '
-                                    'possible.')
+            raise FileNotFoundError(
+                "Cannot copy original python script. "
+                "Running publish from a shell is not "
+                "possible."
+            )
 
         # Check if self.src_datapaths are strings and existing files.
-        self.src_datapaths = validate_list(self.src_datapaths,
-                                           is_file=True)
+        self.src_datapaths = validate_list(self.src_datapaths, is_file=True)
 
         # Check if destination directory is allowed path
         if not os.path.exists(self.dst_path_head):
-            raise FileNotFoundError('The specified destination directory '
-                                    f'{self.dst_path_head} does not exist.')
+            raise FileNotFoundError(
+                "The specified destination directory "
+                f"{self.dst_path_head} does not exist."
+            )
 
         # Check if data_storage is a string
         if not isinstance(self.data_storage, str):
-            raise TypeError('The specified data_storage method is not a '
-                            'string.')
+            raise TypeError("The specified data_storage method is not a " "string.")
 
     def export(self):
         """
@@ -112,55 +112,66 @@ class PublishOptions:
         # Export plot figure to picture.
         plot_paths = save_plot(self.figure, self.plot_names)
         match self.data_storage:
-            case 'centralized':
+            case "centralized":
                 self.centralized_data_storage()
-            case 'individual':
+            case "individual":
                 for i, plot in enumerate(plot_paths):
                     try:
                         # Create folder with ID as name
-                        dst_path = os.path.join(self.dst_path,
-                                                self.figure_ids[i])
-                        dst_path_invisible = os.path.join(self.dst_path, '.'
-                                                          + self.figure_ids[i])
+                        dst_path = os.path.join(self.dst_path, self.figure_ids[i])
+                        dst_path_invisible = os.path.join(
+                            self.dst_path, "." + self.figure_ids[i]
+                        )
 
                         # If dir with the same ID already exists ask user
                         # if it should be overwritten.
                         if os.path.isdir(dst_path):
-                            warnings.warn(f'Folder "{dst_path}" already exists'
-                                          ' – plot has already been published.'
-                                          )
-                            overwrite_dir = input('Do you want to overwrite '
-                                                  'the existing folder? '
-                                                  '(yes/no[default])\n')
-                            if overwrite_dir in ('yes', 'y', 'Yes', 'YES'):
+                            warnings.warn(
+                                f'Folder "{dst_path}" already exists'
+                                " – plot has already been published."
+                            )
+                            overwrite_dir = input(
+                                "Do you want to overwrite "
+                                "the existing folder? "
+                                "(yes/no[default])\n"
+                            )
+                            if overwrite_dir in ("yes", "y", "Yes", "YES"):
                                 shutil.rmtree(dst_path)
                             else:
-                                raise RuntimeError('publish has finished '
-                                                   'without an export.\nRerun '
-                                                   'tagplot if you need a new'
-                                                   ' ID or consider '
-                                                   'overwriting.')
+                                raise RuntimeError(
+                                    "publish has finished "
+                                    "without an export.\nRerun "
+                                    "tagplot if you need a new"
+                                    " ID or consider "
+                                    "overwriting."
+                                )
 
                         self.individual_data_storage(dst_path_invisible, plot)
                         # If export was successful, make the directory visible
                         os.rename(dst_path_invisible, dst_path)
                     except FileExistsError as exc:
-                        delete_dir = input('There was an error while '
-                                           'publishing the data. Should the '
-                                           'partially copied data at '
-                                           f'{dst_path_invisible} be'
-                                           ' removed? (yes/no[default])\n')
-                        if delete_dir in ('yes', 'y', 'Yes', 'YES'):
+                        delete_dir = input(
+                            "There was an error while "
+                            "publishing the data. Should the "
+                            "partially copied data at "
+                            f"{dst_path_invisible} be"
+                            " removed? (yes/no[default])\n"
+                        )
+                        if delete_dir in ("yes", "y", "Yes", "YES"):
                             shutil.rmtree(dst_path_invisible)
-                        raise RuntimeError('Publishing was unsuccessful. '
-                                           'Try re-running publish.') from exc
+                        raise RuntimeError(
+                            "Publishing was unsuccessful. " "Try re-running publish."
+                        ) from exc
             case _:
-                raise ValueError(f'The data storage method {self.data_storage}'
-                                 ' is not available.')
+                raise ValueError(
+                    f"The data storage method {self.data_storage}" " is not available."
+                )
 
-        print(f'Publish was successful.\nYour plot(s), your'
-              f' data and your\nscript {sys.argv[0]}'
-              f'\nwere copied to {self.dst_path}.')
+        print(
+            f"Publish was successful.\nYour plot(s), your"
+            f" data and your\nscript {sys.argv[0]}"
+            f"\nwere copied to {self.dst_path}."
+        )
 
     def centralized_data_storage(self):
         """
@@ -192,8 +203,10 @@ class PublishOptions:
 
         """
         # Copy all files to destination directory
-        print('Copying data has been started. Depending on the size of'
-              ' your data this may take a while...')
+        print(
+            "Copying data has been started. Depending on the size of"
+            " your data this may take a while..."
+        )
         os.makedirs(destination)
         # Copy data to destination folder
         for path in self.src_datapaths:
@@ -214,8 +227,10 @@ class PublishOptions:
             name_tmp, orig_ext = os.path.splitext(pic_path)
             orig_name, _ = os.path.splitext(name_tmp)
             final_file_path = orig_name + orig_ext
-            os.rename(os.path.join(destination, pic_path),
-                      os.path.join(destination, final_file_path))
+            os.rename(
+                os.path.join(destination, pic_path),
+                os.path.join(destination, final_file_path),
+            )
 
 
 def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
@@ -249,7 +264,8 @@ def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
     None.
 
     """
-    publish_container = PublishOptions(figs_and_ids, src_datapath, dst_path,
-                                       plot_name, **kwargs)
+    publish_container = PublishOptions(
+        figs_and_ids, src_datapath, dst_path, plot_name, **kwargs
+    )
     publish_container.validate_input()
     publish_container.export()
