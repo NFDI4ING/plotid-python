@@ -47,18 +47,19 @@ def tagplot_matplotlib(plotid_object):
         fig_id = create_id(plotid_object.id_method)
         fig_id = plotid_object.prefix + fig_id
         plotid_object.figure_ids.append(fig_id)
-
         plt.figure(fig)
-        plt.figtext(
-            x=plotid_object.position[0],
-            y=plotid_object.position[1],
-            s=fig_id,
-            ha="left",
-            wrap=True,
-            rotation=plotid_object.rotation,
-            fontsize=fontsize,
-            color=color,
-        )
+
+        if plotid_object.id_on_plot:
+            plt.figtext(
+                x=plotid_object.position[0],
+                y=plotid_object.position[1],
+                s=fig_id,
+                ha="left",
+                wrap=True,
+                rotation=plotid_object.rotation,
+                fontsize=fontsize,
+                color=color,
+            )
 
         if plotid_object.qrcode:
             qrcode = create_qrcode(fig_id)

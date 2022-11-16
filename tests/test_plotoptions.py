@@ -39,14 +39,19 @@ class TestTagplot(unittest.TestCase):
         Test if the string representation of a PlotOptions object is correct.
         """
         plot_obj = PlotOptions(
-            "FIG", ROTATION, POSITION, prefix="xyz", id_method="random"
+            "FIG",
+            ROTATION,
+            POSITION,
+            prefix="xyz",
+            id_method="random",
+            id_on_plot=False,
         )
         self.assertEqual(
             str(plot_obj),
             "<class 'plotid.plotoptions.PlotOptions'>: {'figs': "
             "'FIG', 'figure_ids': [], 'rotation': 270, 'position'"
             ": (100, 200), 'prefix': 'xyz', 'id_method': "
-            "'random', 'qrcode': False}",
+            "'random', 'qrcode': False, 'id_on_plot': False}",
         )
 
     def test_str_plotidtransfer(self):
