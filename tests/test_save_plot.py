@@ -14,6 +14,7 @@ FIGURE = plt.figure()
 PLOT_NAME = "PLOT_NAME"
 IMG1 = "image1.png"
 IMG2 = "image2.jpg"
+IDS = ["ID0", "ID1", "ID2"]
 
 
 class TestSavePlot(unittest.TestCase):
@@ -27,44 +28,57 @@ class TestSavePlot(unittest.TestCase):
 
     def test_save_plot_matplotlib(self):
         """
-        Test if save_plot succeeds with valid arguments
-        using the matplotlib engine.
+        Test if save_plot succeeds with valid arguments using the matplotlib engine.
+        Check if ID was NOT set in metadata.
         """
         plot_paths = save_plot(FIGURE, [PLOT_NAME], extension="jpg")
         self.assertIsInstance(plot_paths, list)
+        img_exif = Image.open(plot_paths[0]).getexif()
+        assert 270 not in img_exif
         os.remove(PLOT_NAME + ".tmp.jpg")
 
     def test_save_plot_image_png(self):
         """
         Test if save_plot succeeds with valid arguments using the image engine
-        and a png file.
+        and a png file. Check if IDs are in metadata.
         """
         img1 = Image.open(IMG1)
-        plot_paths = save_plot(img1, [PLOT_NAME])
+        plot_paths = save_plot(img1, [PLOT_NAME], figure_ids=[IDS[1]])
         self.assertIsInstance(plot_paths, list)
+        img_exif = Image.open(plot_paths[0]).getexif()
+        assert img_exif[270] == IDS[1]
         os.remove(PLOT_NAME + ".tmp.png")
 
     def test_save_plot_image_jpg(self):
         """
         Test if save_plot succeeds with valid arguments using the image engine
-        and a list of jpg files.
+        and a list of jpg files. Check if IDs are in metadata.
         """
         img2 = Image.open(IMG2)
         imgs_as_list = [img2, img2]
-        plot_paths = save_plot(imgs_as_list, [PLOT_NAME], extension="jpg")
+        plot_paths = save_plot(
+            imgs_as_list, [PLOT_NAME], extension="jpg", figure_ids=IDS[0:2]
+        )
         self.assertIsInstance(plot_paths, list)
-        os.remove(PLOT_NAME + "1.tmp.jpg")
-        os.remove(PLOT_NAME + "2.tmp.jpg")
+        for i in (1, 2):
+            img_exif = Image.open(plot_paths[i - 1]).getexif()
+            assert img_exif[270] == IDS[i - 1]
+            os.remove(PLOT_NAME + f"{i}.tmp.jpg")
 
     def test_more_figs_than_names(self):
         """
         Test if a warning is raised if more figures than plot names are given.
-        Additionally, check if files are named correctly.
+        Additionally, check if files are named correctly and IDs are set in exif
+        metadata.
         """
         with self.assertWarns(Warning):
-            save_plot([FIGURE, FIGURE, FIGURE], [PLOT_NAME])
+            plot_paths = save_plot(
+                [FIGURE, FIGURE, FIGURE], [PLOT_NAME], figure_ids=IDS
+            )
         for i in (1, 2, 3):
             assert os.path.isfile(PLOT_NAME + f"{i}.tmp.png")
+            img_exif = Image.open(plot_paths[i]).getexif()
+            assert img_exif[270] == IDS[i - 1]
             os.remove(PLOT_NAME + f"{i}.tmp.png")
 
     def test_more_names_than_figs(self):

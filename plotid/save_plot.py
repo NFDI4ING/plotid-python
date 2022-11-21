@@ -12,7 +12,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 
 
-def save_plot(figures, plot_names, extension="png"):
+def save_plot(figures, plot_names, figure_ids=[], extension="png"):
     """
     Export plot(s).
 
@@ -22,8 +22,10 @@ def save_plot(figures, plot_names, extension="png"):
         Figure that was tagged and now should be saved as picture.
     plot_name : str or list of str
         Names of the files where the plots will be saved to.
-    extension : str
-        File extension for the plot export.
+    figure_ids: str or list of str, optional
+        IDs of the figures that will be added to the metadata of the exported images.
+    extension : str, optional
+        File extension for the plot export. Default is png.
 
     Returns
     -------
@@ -71,7 +73,7 @@ def save_plot(figures, plot_names, extension="png"):
         elif all(x in str(type(fig)) for x in ["PIL", "ImageFile"]):
             plot_path.append(plot_names[i] + ".tmp." + extension)
             img_exif = fig.getexif()
-            img_exif[270] = "Identiplier2"
+            img_exif[270] = figure_ids[i]
             fig.save(plot_path[i], exif=img_exif)
         else:
             raise TypeError(f"Figure number {i} is not a valid figure object.")
