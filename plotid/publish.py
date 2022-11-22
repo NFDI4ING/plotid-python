@@ -245,7 +245,7 @@ def publish(figs_and_ids, src_datapath, dst_path, plot_name, **kwargs):
         Path to data that should be published.
     dst_path : str
         Path to the destination directory.
-     plot_name : str or list of str
+    plot_name : str or list of str
         Name for the exported plot.
     **kwargs : dict, optional
         Extra arguments for additional publish options.
