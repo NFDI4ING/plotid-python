@@ -64,6 +64,8 @@ Optional parameters can be used to customize the tag process.
         Location for ID to be displayed on the plot. Default is 'east'.
 - *qrcode* : boolean, optional
         Experimental support for encoding the ID in a QR Code.
+- *id_on_plot* : boolean, optional
+        Print ID on the plot. Default: True.
 
 Example:  
 ```python

@@ -48,18 +48,19 @@ def tagplot_image(plotid_object):
         plotid_object.figure_ids.append(img_id)
         img = Image.open(img)
 
-        img_txt = Image.new("L", font.getsize(img_id))
-        draw_txt = ImageDraw.Draw(img_txt)
-        draw_txt.text((0, 0), img_id, font=font, fill=255)
-        txt = img_txt.rotate(plotid_object.rotation, expand=1)
-        img.paste(
-            ImageOps.colorize(txt, (0, 0, 0), color),
-            (
-                int(img.width * plotid_object.position[0]),
-                int(img.height * (1 - plotid_object.position[1])),
-            ),
-            txt,
-        )
+        if plotid_object.id_on_plot:
+            img_txt = Image.new("L", font.getsize(img_id))
+            draw_txt = ImageDraw.Draw(img_txt)
+            draw_txt.text((0, 0), img_id, font=font, fill=255)
+            txt = img_txt.rotate(plotid_object.rotation, expand=1)
+            img.paste(
+                ImageOps.colorize(txt, (0, 0, 0), color),
+                (
+                    int(img.width * plotid_object.position[0]),
+                    int(img.height * (1 - plotid_object.position[1])),
+                ),
+                txt,
+            )
 
         if plotid_object.qrcode:
             qrcode = create_qrcode(img_id)
