@@ -38,6 +38,8 @@ release = __version__
 extensions = ["sphinx.ext.napoleon", "autoapi.extension", "myst_parser"]
 autoapi_type = "python"
 autoapi_dirs = ["../../plotid", "../../tests"]
+# autoapi_keep_files = True
+myst_heading_anchors = 2
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]

@@ -245,7 +245,6 @@ def publish(figs_and_ids, src_datapath, dst_path, **kwargs):
         Path to data that should be published.
     dst_path : str
         Path to the destination directory.
-
     **kwargs : dict, optional
         Extra arguments for additional publish options.
 
