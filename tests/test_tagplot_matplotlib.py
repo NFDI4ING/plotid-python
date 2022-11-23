@@ -17,7 +17,7 @@ FIGS_AS_LIST = [FIG1, FIG2]
 
 # Constants for tests
 PROJECT_ID = "MR01"
-METHOD = 'time'
+METHOD = "time"
 ROTATION = 90
 POSITION = (0.975, 0.35)
 
@@ -28,9 +28,15 @@ class TestTagplotMatplotlib(unittest.TestCase):
     """
 
     def test_mplfigures(self):
-        """ Test of returned objects. Check if they are matplotlib figures. """
-        options = PlotOptions(FIGS_AS_LIST, ROTATION, POSITION,
-                              prefix=PROJECT_ID, id_method=METHOD, qrcode=True)
+        """Test of returned objects. Check if they are matplotlib figures."""
+        options = PlotOptions(
+            FIGS_AS_LIST,
+            ROTATION,
+            POSITION,
+            prefix=PROJECT_ID,
+            id_method=METHOD,
+            qrcode=True,
+        )
         options.validate_input()
         figs_and_ids = tagplot_matplotlib(options)
         self.assertIsInstance(figs_and_ids.figs[0], Figure)
@@ -47,7 +53,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
         self.assertIsInstance(figs_and_ids.figs[0], Figure)
 
     def test_mplerror(self):
-        """ Test if Error is raised if wrong type of figures is given. """
+        """Test if Error is raised if wrong type of figures is given."""
         options = PlotOptions(3, ROTATION, POSITION)
         options.validate_input()
         with self.assertRaises(TypeError):
@@ -58,8 +64,8 @@ class TestTagplotMatplotlib(unittest.TestCase):
         Test if Error is raised if not an instance of PlotOptions is passed.
         """
         with self.assertRaises(TypeError):
-            tagplot_matplotlib('wrong_object')
+            tagplot_matplotlib("wrong_object")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

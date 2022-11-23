@@ -16,7 +16,7 @@ from plotid.tagplot_matplotlib import tagplot_matplotlib
 from plotid.tagplot_image import tagplot_image
 
 
-def tagplot(figs, engine, location='east', **kwargs):
+def tagplot(figs, engine, location="east", **kwargs):
     """
     Tag your figure/plot with an ID.
 
@@ -65,28 +65,30 @@ def tagplot(figs, engine, location='east', **kwargs):
         raise TypeError("Location is not a string.")
 
     match location:
-        case 'north':
+        case "north":
             rotation = 0
             position = (0.35, 0.975)
-        case 'east':
+        case "east":
             rotation = 90
             position = (0.975, 0.35)
-        case 'south':
+        case "south":
             rotation = 0
             position = (0.35, 0.015)
-        case 'west':
+        case "west":
             rotation = 90
             position = (0.025, 0.35)
-        case 'southeast':
+        case "southeast":
             rotation = 0
             position = (0.75, 0.015)
-        case 'custom':
+        case "custom":
             # TODO: Get rotation and position from user input & check if valid
             pass
         case _:
-            warnings.warn(f'Location "{location}" is not a defined '
-                          'location, TagPlot uses location "east" '
-                          'instead.')
+            warnings.warn(
+                f'Location "{location}" is not a defined '
+                'location, TagPlot uses location "east" '
+                "instead."
+            )
             rotation = 90
             position = (0.975, 0.35)
 
@@ -94,10 +96,9 @@ def tagplot(figs, engine, location='east', **kwargs):
     option_container.validate_input()
 
     match engine:
-        case 'matplotlib' | 'pyplot':
+        case "matplotlib" | "pyplot":
             return tagplot_matplotlib(option_container)
-        case 'image' | 'fallback':
+        case "image" | "fallback":
             return tagplot_image(option_container)
         case _:
-            raise ValueError(
-                f'The plot engine "{engine}" is not supported.')
+            raise ValueError(f'The plot engine "{engine}" is not supported.')

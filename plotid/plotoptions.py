@@ -40,17 +40,20 @@ class PlotOptions:
         The default is 'time'.
     qrcode : bool, optional
         Experimental status. Print qrcode on exported plot. Default: False.
+    id_on_plot: bool, optional
+        Print ID on the plot. Default: True.
     """
 
     def __init__(self, figs, rotation, position, **kwargs):
 
         self.figs = figs
-        self.figure_ids = kwargs.get('figure_ids', [])
+        self.figure_ids = kwargs.get("figure_ids", [])
         self.rotation = rotation
         self.position = position
-        self.prefix = kwargs.get('prefix', '')
-        self.id_method = kwargs.get('id_method', 'time')
-        self.qrcode = kwargs.get('qrcode', False)
+        self.prefix = kwargs.get("prefix", "")
+        self.id_method = kwargs.get("id_method", "time")
+        self.qrcode = kwargs.get("qrcode", False)
+        self.id_on_plot = kwargs.get("id_on_plot", True)
 
     def __str__(self):
         """Representation if an object of this class is printed."""
@@ -76,7 +79,7 @@ class PlotOptions:
             raise TypeError("Prefix is not a string.")
 
         if not isinstance(self.id_method, str):
-            raise TypeError('The chosen id_method is not a string.')
+            raise TypeError("The chosen id_method is not a string.")
 
         # Store figs in a list, even if it is only one.
         if not isinstance(self.figs, list):
@@ -145,14 +148,19 @@ def validate_list(list_var, elt_type=str, is_file=False):
     if isinstance(list_var, list):
         for elt in list_var:
             if not isinstance(elt, elt_type):
-                raise TypeError(f'The list of {list_var} contains an '
-                                f'object which is not of type {elt_type}.')
+                raise TypeError(
+                    f"The list of {list_var} contains an "
+                    f"object which is not of type {elt_type}."
+                )
             if is_file:
                 # Check if directory and files exist
                 if not os.path.exists(elt):
-                    raise FileNotFoundError('The specified directory'
-                                            f'/file {elt} does not exist.')
+                    raise FileNotFoundError(
+                        "The specified directory" f"/file {elt} does not exist."
+                    )
     else:
-        raise TypeError(f'The specified {list_var} are neither a '
-                        f'{elt_type} nor a list of {elt_type}.')
+        raise TypeError(
+            f"The specified {list_var} are neither a "
+            f"{elt_type} nor a list of {elt_type}."
+        )
     return list_var

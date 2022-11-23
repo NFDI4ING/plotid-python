@@ -20,42 +20,52 @@ class TestTagplot(unittest.TestCase):
         """
         Test if input validation runs successful.
         """
-        PlotOptions('FIG', ROTATION, POSITION, prefix='xyz',
-                    id_method='random').validate_input()
+        PlotOptions(
+            "FIG", ROTATION, POSITION, prefix="xyz", id_method="random"
+        ).validate_input()
 
     def test_prefix(self):
-        """ Test if Error is raised if prefix is not a string. """
+        """Test if Error is raised if prefix is not a string."""
         with self.assertRaises(TypeError):
-            PlotOptions(['FIG'], ROTATION, POSITION, prefix=3).validate_input()
+            PlotOptions(["FIG"], ROTATION, POSITION, prefix=3).validate_input()
 
     def test_data_storage(self):
-        """ Test if Error is raised if id_method is not a string. """
+        """Test if Error is raised if id_method is not a string."""
         with self.assertRaises(TypeError):
-            PlotOptions(['FIG'], ROTATION, POSITION,
-                        id_method=4).validate_input()
+            PlotOptions(["FIG"], ROTATION, POSITION, id_method=4).validate_input()
 
     def test_str_plotoptions(self):
         """
         Test if the string representation of a PlotOptions object is correct.
         """
-        plot_obj = PlotOptions('FIG', ROTATION, POSITION, prefix='xyz',
-                               id_method='random')
-        self.assertEqual(str(plot_obj),
-                         "<class 'plotid.plotoptions.PlotOptions'>: {'figs': "
-                         "'FIG', 'figure_ids': [], 'rotation': 270, 'position'"
-                         ": (100, 200), 'prefix': 'xyz', 'id_method': "
-                         "'random', 'qrcode': False}")
+        plot_obj = PlotOptions(
+            "FIG",
+            ROTATION,
+            POSITION,
+            prefix="xyz",
+            id_method="random",
+            id_on_plot=False,
+        )
+        self.assertEqual(
+            str(plot_obj),
+            "<class 'plotid.plotoptions.PlotOptions'>: {'figs': "
+            "'FIG', 'figure_ids': [], 'rotation': 270, 'position'"
+            ": (100, 200), 'prefix': 'xyz', 'id_method': "
+            "'random', 'qrcode': False, 'id_on_plot': False}",
+        )
 
     def test_str_plotidtransfer(self):
         """
         Test if the string representation of a PlotIDTransfer object is
         correct.
         """
-        transfer_obj = PlotIDTransfer('FIG', [])
-        self.assertEqual(str(transfer_obj),
-                         "<class 'plotid.plotoptions.PlotIDTransfer'>: "
-                         "{'figs': 'FIG', 'figure_ids': []}")
+        transfer_obj = PlotIDTransfer("FIG", [])
+        self.assertEqual(
+            str(transfer_obj),
+            "<class 'plotid.plotoptions.PlotIDTransfer'>: "
+            "{'figs': 'FIG', 'figure_ids': []}",
+        )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
