@@ -74,9 +74,8 @@ class PublishOptions:
 
         if not os.path.isfile(sys.argv[0]):
             raise FileNotFoundError(
-                "Cannot copy original python script. "
-                "Running publish from a shell is not "
-                "possible."
+                "Cannot copy original python script. Running publish from a shell is "
+                "not possible."
             )
 
         # Check if self.src_datapaths are strings and existing files.
