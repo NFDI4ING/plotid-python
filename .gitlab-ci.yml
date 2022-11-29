@@ -19,24 +19,28 @@ before_script:
 
 PEP8:
   stage: linting
+  needs: []
   script:
   - pip install flake8
   - flake8 --count --max-line-length=88 .
 
 Pylint:
   stage: linting
+  needs: []
   script:
   - pip install pylint
   - find . -type f -name '*.py' | xargs pylint -rn --rcfile='plotid/.pylintrc'  # Find all python files and check the code with pylint
 
 Autoformatting:
   stage: linting
+  needs: []
   script:
   - pip install black
   - black --check --verbose --diff --color .
 
 Typechecker:
   stage: linting
+  needs: []
   script:
   - pip install mypy
   - mypy --ignore-missing-imports --strict plotid tests examples
@@ -44,6 +48,7 @@ Typechecker:
 
 test:
   stage: testing
+  needs: []
   tags:
   - docker
   script:
@@ -90,11 +95,13 @@ include:
 
 build_and_upload:
   stage: package
+  needs: []
   script:
     - pip install build twine
     - python3 -m build
     - TWINE_PASSWORD=${CI_JOB_TOKEN} TWINE_USERNAME=gitlab-ci-token python3 -m twine upload --repository-url https://test.pypi.org/simple/ dist/* 
   rules:
+  - if: "$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH"
   - when: manual
 
 release_job:
