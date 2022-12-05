@@ -16,7 +16,7 @@ from plotid.tagplot_matplotlib import tagplot_matplotlib
 from plotid.tagplot_image import tagplot_image
 
 
-def tagplot(figs, engine, location="east", **kwargs):
+def tagplot(figs, engine, **kwargs):
     """
     Tag your figure/plot with an ID.
 
@@ -29,18 +29,24 @@ def tagplot(figs, engine, location="east", **kwargs):
         Figures that should be tagged.
     engine : str
         Plot engine which should be used to tag the plot.
-    location : str, optional
-        Location for ID to be displayed on the plot. Default is 'east'.
     **kwargs : dict, optional
         Extra arguments for additional plot options.
 
     Other Parameters
     ----------------
+    location : str, optional
+        Location for ID to be displayed on the plot. Default is "east".
+    rotation: float or int, optional
+        Rotation of the printed ID in degree. Overwrites the value defined by location.
+    position: tuple of float, optional
+        Position of the ID given as (x,y). x and y are relative coordinates in respect
+        to the figure size and must be in the intervall[0,1]. Overwrites the value
+        defined by location.
     prefix : str, optional
         Will be added as prefix to the ID.
     id_method : str, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
-        as 'time', create a random ID with id_method='random'.
+        as "time", create a random ID with id_method="random".
         The default is 'time'.
     qcode : boolean, optional
         Experimental support for encoding the ID in a QR Code.
@@ -59,9 +65,8 @@ def tagplot(figs, engine, location="east", **kwargs):
         figures were given. The first list contains the tagged figures.
         The second list contains the corresponding IDs as strings.
     """
-    if isinstance(location, str):
-        pass
-    else:
+    location = kwargs.get("location", "east")
+    if not isinstance(location, str):
         raise TypeError("Location is not a string.")
 
     match location:
@@ -80,9 +85,6 @@ def tagplot(figs, engine, location="east", **kwargs):
         case "southeast":
             rotation = 0
             position = (0.75, 0.015)
-        case "custom":
-            # TODO: Get rotation and position from user input & check if valid
-            pass
         case _:
             warnings.warn(
                 f'Location "{location}" is not a defined '
@@ -91,6 +93,19 @@ def tagplot(figs, engine, location="east", **kwargs):
             )
             rotation = 90
             position = (0.975, 0.35)
+
+    if "rotation" in kwargs:
+        rotation = kwargs.pop("rotation")
+        if not isinstance(rotation, (int, float)):
+            raise TypeError("Rotation is not a float or integer.")
+    if "position" in kwargs:
+        position = kwargs.pop("position")
+        if not isinstance(position, tuple):
+            raise TypeError("Position is not a tuple of floats.")
+        if not len(position) == 2:
+            raise ValueError("Position does not contain two items.")
+        if not all([isinstance(item, float) for item in position]):
+            raise TypeError("Position is not a tuple of floats.")
 
     option_container = PlotOptions(figs, rotation, position, **kwargs)
     option_container.validate_input()
