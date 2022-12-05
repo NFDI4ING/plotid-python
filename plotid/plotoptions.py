@@ -36,10 +36,11 @@ class PlotOptions:
         Will be added as prefix to the ID.
     id_method : str, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
-        as 'time', create a random ID with id_method='random'.
+        as "time", create a random ID with id_method="random".
         The default is 'time'.
     qrcode : bool, optional
-        Experimental status. Print qrcode on exported plot. Default: False.
+        Experimental support to encode the ID in a QR code on the exported plot.
+        Default: False.
     id_on_plot: bool, optional
         Print ID on the plot. Default: True.
     """

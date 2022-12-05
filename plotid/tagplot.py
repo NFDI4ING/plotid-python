@@ -48,15 +48,21 @@ def tagplot(figs, engine, **kwargs):
         id_method for creating the ID. Create an ID by Unix time is referenced
         as "time", create a random ID with id_method="random".
         The default is 'time'.
-    qcode : boolean, optional
-        Experimental support for encoding the ID in a QR Code.
+    qrcode : bool, optional
+         Experimental support to encode the ID in a QR code on the exported plot.
+         Default: False.
+     id_on_plot: bool, optional
+         Print ID on the plot. Default: True.
 
     Raises
     ------
     TypeError
         If specified location is not given as string.
+        If rotation was not given as number.
+        If position was not given as tuple containing two floats.
     ValueError
         If an unsupported plot engine is given.
+        If position tuple does not contain two items.
 
     Returns
     -------
@@ -104,7 +110,7 @@ def tagplot(figs, engine, **kwargs):
             raise TypeError("Position is not a tuple of floats.")
         if not len(position) == 2:
             raise ValueError("Position does not contain two items.")
-        if not all([isinstance(item, float) for item in position]):
+        if not all(isinstance(item, float) for item in position):
             raise TypeError("Position is not a tuple of floats.")
 
     option_container = PlotOptions(figs, rotation, position, **kwargs)

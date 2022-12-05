@@ -6,6 +6,7 @@ Functions:
     tagplot_image(PlotOptions instance) -> PlotIDTransfer instance
 """
 import os
+import warnings
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
@@ -29,7 +30,7 @@ def tagplot_image(plotid_object):
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
         raise TypeError(
-            "The given options container is not an instance" "of PlotOptions."
+            "The given options container is not an instance of PlotOptions."
         )
 
     # Check if figs is a list of files
@@ -41,7 +42,15 @@ def tagplot_image(plotid_object):
             # Check if figs is a valid file is done by pillow internally
 
     color = (128, 128, 128)  # grey
+    fontsize = 12
     font = ImageFont.load_default()
+
+    if plotid_object.font:
+        try:
+            # Absolute path to font file (.ttf or .otf) has to be given
+            font = ImageFont.truetype(plotid_object.font, fontsize)
+        except OSError:
+            warnings.warn("Font was not found.\nplotID continues with fallback font.")
 
     for i, img in enumerate(plotid_object.figs):
         img_id = plotid_object.prefix + create_id(plotid_object.id_method)
