@@ -40,7 +40,7 @@ def tagplot(figs, engine, **kwargs):
         Rotation of the printed ID in degree. Overwrites the value defined by location.
     position: tuple of float, optional
         Position of the ID given as (x,y). x and y are relative coordinates in respect
-        to the figure size and must be in the intervall[0,1]. Overwrites the value
+        to the figure size and must be in the intervall [0,1]. Overwrites the value
         defined by location.
     prefix : str, optional
         Will be added as prefix to the ID.
