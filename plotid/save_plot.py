@@ -10,9 +10,12 @@ Functions:
 import warnings
 import matplotlib
 import matplotlib.pyplot as plt
+from PIL.Image import Image
 
 
-def save_plot(figures, plot_names, extension="png"):
+def save_plot(
+    figures: plt.Figure | Image, plot_names: str | list[str], extension: str = "png"
+) -> list[str]:
     """
     Export plot(s).
 
@@ -48,7 +51,7 @@ def save_plot(figures, plot_names, extension="png"):
             " will be taken for all plots with an appended number."
         )
         first_name = plot_names[0]
-        plot_names = [None] * len(figures)
+        plot_names = [""] * len(figures)
         for i, _ in enumerate(plot_names):
             plot_names[i] = first_name + f"{i+1}"
     elif len(plot_names) > len(figures):

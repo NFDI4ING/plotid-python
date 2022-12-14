@@ -35,7 +35,7 @@ class TestPublish(unittest.TestCase):
     Class for all unittests of the publish module.
     """
 
-    def setUp(self):
+    def setUp(self) -> None:
         """Generate source and destination directory and source files."""
         os.makedirs(SRC_DIR, exist_ok=True)
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
@@ -48,7 +48,7 @@ class TestPublish(unittest.TestCase):
         "Publish is not called from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_publish(self):
+    def test_publish(self) -> None:
         """
         Test publish and check if an exported picture file exists.
         The destination path is given with trailing slash.
@@ -69,7 +69,7 @@ class TestPublish(unittest.TestCase):
         "from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_publish_multiple_figs_custom_name(self):
+    def test_publish_multiple_figs_custom_name(self) -> None:
         """
         Test publish with multiple figures and check if all exported picture
         files exist with the provided strings as their names.
@@ -85,7 +85,7 @@ class TestPublish(unittest.TestCase):
         "from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_publish_multiple_figs_standard_name(self):
+    def test_publish_multiple_figs_standard_name(self) -> None:
         """
         Test publish with multiple figures and check if all exported picture
         files exist with the IDs as their names.
@@ -96,7 +96,7 @@ class TestPublish(unittest.TestCase):
                 os.path.join(DST_PATH, identifier, identifier + ".png")
             )
 
-    def test_figs_and_ids(self):
+    def test_figs_and_ids(self) -> None:
         """
         Test if RuntimeError is raised when figs_and_ids is not an
         PlotIDTransfer object.
@@ -104,7 +104,7 @@ class TestPublish(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             publish("FIGS_AND_IDS", SRC_DIR, DST_PATH)
 
-    def test_wrong_ids(self):
+    def test_wrong_ids(self) -> None:
         """Test if Error is raised if IDs are of wrong type."""
         with self.assertRaises(TypeError):
             publish(PlotIDTransfer(FIG, 3), SRC_DIR, DST_PATH)
@@ -117,7 +117,7 @@ class TestPublish(unittest.TestCase):
         "Publish is not called from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_publish_multiple_src_files(self):
+    def test_publish_multiple_src_files(self) -> None:
         """
         Test publish with multiple source files and check
         if the exported data files exist.
@@ -137,7 +137,7 @@ class TestPublish(unittest.TestCase):
                 assert os.path.isdir(path)
                 assert os.path.isfile(os.path.join(path, file))
 
-    def test_src_directory(self):
+    def test_src_directory(self) -> None:
         """Test if Error is raised when source directory does not exist."""
         with self.assertRaises(FileNotFoundError):
             publish(FIGS_AND_IDS, "not_existing_folder", DST_PATH)
@@ -148,14 +148,14 @@ class TestPublish(unittest.TestCase):
         "Publish is not called from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_src_directory_type(self):
+    def test_src_directory_type(self) -> None:
         """Test if Error is raised when source directory is not a string."""
         with self.assertRaises(TypeError):
             publish(FIGS_AND_IDS, [SRC_DIR, 4], DST_PATH)
         with self.assertRaises(TypeError):
             publish(FIGS_AND_IDS, 4, DST_PATH)
 
-    def test_dst_directory(self):
+    def test_dst_directory(self) -> None:
         """
         Test if Error is raised when the directory above the
         destination dir does not exist.
@@ -163,7 +163,7 @@ class TestPublish(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             publish(FIGS_AND_IDS, SRC_DIR, "not_existing_folder/data")
 
-    def test_script_exists(self):
+    def test_script_exists(self) -> None:
         """
         Test if Error is raised when publish is called from a shell.
 
@@ -217,7 +217,7 @@ class TestPublish(unittest.TestCase):
         "from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_dst_already_exists_yes(self):
+    def test_dst_already_exists_yes(self) -> None:
         """
         Test if publish succeeds if the user wants to overwrite an existing
         destination directory.
@@ -235,7 +235,7 @@ class TestPublish(unittest.TestCase):
         "from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_dst_already_exists_no(self):
+    def test_dst_already_exists_no(self) -> None:
         """
         Test if publish exits with error if the user does not want to overwrite
         an existing destination directory by user input 'no'.
@@ -255,7 +255,7 @@ class TestPublish(unittest.TestCase):
         "from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_dst_already_exists_empty(self):
+    def test_dst_already_exists_empty(self) -> None:
         """
         Test if publish exits with error if the user does not want to overwrite
         an existing destination directory by missing user input.
@@ -274,7 +274,7 @@ class TestPublish(unittest.TestCase):
         "Publish is not called from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_dst_invisible_already_exists(self):
+    def test_dst_invisible_already_exists(self) -> None:
         """
         Test if after a crash of publish the partially copied data is
         removed.
@@ -291,14 +291,20 @@ class TestPublish(unittest.TestCase):
         os.remove("test_picture1.tmp.png")
         os.remove("test_picture2.tmp.png")
 
-    def test_plot_names(self):
+    def test_plot_names(self) -> None:
         """Test if Error is raised if plot_name is not a string."""
         with self.assertRaises(TypeError):
-            publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, 7.6, data_storage="individual")
+            publish(
+                FIGS_AND_IDS,
+                SRC_DIR,
+                DST_PATH,
+                plot_names=7.6,
+                data_storage="individual",
+            )
         with self.assertRaises(TypeError):
-            publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, ())
+            publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, plot_names=())
         with self.assertRaises(TypeError):
-            publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, ["test", 3])
+            publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, plot_names=["test", 3])
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(
@@ -306,7 +312,7 @@ class TestPublish(unittest.TestCase):
         "Publish is not called from a Python script. Therefore, the script cannot be "
         "copied.",
     )
-    def test_data_storage(self):
+    def test_data_storage(self) -> None:
         """
         Test if Error is raised when unsupported storage method was chosen.
         """
@@ -319,7 +325,7 @@ class TestPublish(unittest.TestCase):
         with self.assertRaises(TypeError):
             publish(FIGS_AND_IDS, SRC_DIR, DST_PATH, data_storage=[])
 
-    def test_str(self):
+    def test_str(self) -> None:
         """
         Test if the string representation of a PublishOptions object is
         correct.
@@ -335,7 +341,7 @@ class TestPublish(unittest.TestCase):
             str(publish_obj),
         )
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         """Delete all files created in setUp."""
         shutil.rmtree(SRC_DIR)
         shutil.rmtree(DST_PARENT_DIR)

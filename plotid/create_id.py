@@ -8,9 +8,10 @@ Functions:
 import time
 import uuid
 import qrcode
+from PIL import Image
 
 
-def create_id(id_method):
+def create_id(id_method: str) -> str:
     """
     Create an Identifier (str).
 
@@ -28,8 +29,7 @@ def create_id(id_method):
     """
     match id_method:
         case "time":
-            figure_id = time.time()  # UNIX Time
-            figure_id = hex(int(figure_id))  # convert time to hexadecimal str
+            figure_id = hex(int(time.time()))  # convert UNIX Time to hexadecimal str
             time.sleep(1)  # break for avoiding duplicate IDs
         case "random":
             figure_id = str(uuid.uuid4())  # creates a random UUID
@@ -44,7 +44,7 @@ def create_id(id_method):
     return figure_id
 
 
-def create_qrcode(figure_id):
+def create_qrcode(figure_id: str) -> Image:
     """
     Create a QR Code from an identifier.
 

@@ -27,18 +27,18 @@ class TestTagplot(unittest.TestCase):
     Class for all unittests of the tagplot module.
     """
 
-    def setUp(self):
+    def setUp(self) -> None:
         plt.savefig(IMG1)
         plt.savefig(IMG2)
 
-    def test_tagplot(self):
+    def test_tagplot(self) -> None:
         """
         Test if tagplot runs successful.
         """
         tagplot(FIGS_AS_LIST, PLOT_ENGINE, prefix=PROJECT_ID, id_method=METHOD)
         tagplot(IMGS_AS_LIST, "image", location="north")
 
-    def test_prefix(self):
+    def test_prefix(self) -> None:
         """Test if Error is raised if prefix is not a string."""
         with self.assertRaises(TypeError):
             tagplot(
@@ -49,7 +49,7 @@ class TestTagplot(unittest.TestCase):
                 id_method=METHOD,
             )
 
-    def test_plotengine(self):
+    def test_plotengine(self) -> None:
         """
         Test if Errors are raised if the provided plot engine is not supported.
         """
@@ -58,7 +58,7 @@ class TestTagplot(unittest.TestCase):
         with self.assertRaises(ValueError):
             tagplot(FIGS_AS_LIST, "xyz", location="south")
 
-    def test_idmethod(self):
+    def test_idmethod(self) -> None:
         """
         Test if Errors are raised if the id_method is not an string.
         """
@@ -69,7 +69,7 @@ class TestTagplot(unittest.TestCase):
         with self.assertRaises(TypeError):
             tagplot(FIGS_AS_LIST, PLOT_ENGINE, id_method=[0, 1])
 
-    def test_location(self):
+    def test_location(self) -> None:
         """
         Test if Errors are raised if the provided location is not supported.
         """
@@ -78,7 +78,7 @@ class TestTagplot(unittest.TestCase):
         with self.assertWarns(Warning):
             tagplot(FIGS_AS_LIST, PLOT_ENGINE, location="up")
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         os.remove(IMG1)
         os.remove(IMG2)
 

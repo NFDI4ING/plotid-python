@@ -11,12 +11,21 @@ Functions:
 """
 
 import warnings
-from plotid.plotoptions import PlotOptions
+from typing import Any, Literal
+import matplotlib.pyplot as plt
+from PIL.Image import Image
+
+from plotid.plotoptions import PlotOptions, PlotIDTransfer
 from plotid.tagplot_matplotlib import tagplot_matplotlib
 from plotid.tagplot_image import tagplot_image
 
 
-def tagplot(figs, engine, location="east", **kwargs):
+def tagplot(
+    figs: plt.Figure | Image | list[plt.Figure | Image],
+    engine: Literal["matplotlib", "image"],
+    location: str = "east",
+    **kwargs: Any,
+) -> PlotIDTransfer:
     """
     Tag your figure/plot with an ID.
 
@@ -25,9 +34,9 @@ def tagplot(figs, engine, location="east", **kwargs):
 
     Parameters
     ----------
-    figs : list
+    figs :
         Figures that should be tagged.
-    engine : str
+    engine :
         Plot engine which should be used to tag the plot.
     location : str, optional
         Location for ID to be displayed on the plot. Default is 'east'.
@@ -42,7 +51,7 @@ def tagplot(figs, engine, location="east", **kwargs):
         id_method for creating the ID. Create an ID by Unix time is referenced
         as 'time', create a random ID with id_method='random'.
         The default is 'time'.
-    qcode : boolean, optional
+    qrcode : boolean, optional
         Experimental support for encoding the ID in a QR Code.
 
     Raises
