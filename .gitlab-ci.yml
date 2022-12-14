@@ -37,7 +37,7 @@ Typechecker:
   stage: linting
   script:
   - pip install mypy
-  - mypy --ignore-missing-imports --strict plotid tests examples
+  - mypy --ignore-missing-imports --strict plotid examples
   allow_failure: true
 
 test:
