@@ -16,7 +16,7 @@ class TestTagplot(unittest.TestCase):
     Class for all unittests of the plotoptions module.
     """
 
-    def test_validate_input(self):
+    def test_validate_input(self) -> None:
         """
         Test if input validation runs successful.
         """
@@ -24,17 +24,17 @@ class TestTagplot(unittest.TestCase):
             "FIG", ROTATION, POSITION, prefix="xyz", id_method="random"
         ).validate_input()
 
-    def test_prefix(self):
+    def test_prefix(self) -> None:
         """Test if Error is raised if prefix is not a string."""
         with self.assertRaises(TypeError):
             PlotOptions(["FIG"], ROTATION, POSITION, prefix=3).validate_input()
 
-    def test_data_storage(self):
+    def test_data_storage(self) -> None:
         """Test if Error is raised if id_method is not a string."""
         with self.assertRaises(TypeError):
             PlotOptions(["FIG"], ROTATION, POSITION, id_method=4).validate_input()
 
-    def test_str_plotoptions(self):
+    def test_str_plotoptions(self) -> None:
         """
         Test if the string representation of a PlotOptions object is correct.
         """
@@ -54,7 +54,7 @@ class TestTagplot(unittest.TestCase):
             "'random', 'qrcode': False, 'id_on_plot': False}",
         )
 
-    def test_str_plotidtransfer(self):
+    def test_str_plotidtransfer(self) -> None:
         """
         Test if the string representation of a PlotIDTransfer object is
         correct.

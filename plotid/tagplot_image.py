@@ -11,7 +11,7 @@ from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
-def tagplot_image(plotid_object):
+def tagplot_image(plotid_object: PlotOptions) -> PlotIDTransfer:
     """
     Add IDs to images/pictures with pillow.
 
@@ -29,7 +29,7 @@ def tagplot_image(plotid_object):
     # Check if plotid_object is a valid instance of PlotOptions
     if not isinstance(plotid_object, PlotOptions):
         raise TypeError(
-            "The given options container is not an instance" "of PlotOptions."
+            "The given options container is not an instance of PlotOptions."
         )
 
     # Check if figs is a list of files

@@ -6,16 +6,13 @@ Publish a tagged plot along the corresponding research data.
 Export the tagged figure to a directory that also contains the raw data where
 the plot is based on. Additionally, the script that produced the plot will be
 copied to the destination directory.
-
-Functions:
-    publish(PlotIDTransfer object, str or list of str, str or list of str)
-    -> None
 """
 
 import os
 import shutil
 import sys
 import warnings
+from typing import TypedDict, Any
 from plotid.save_plot import save_plot
 from plotid.plotoptions import PlotIDTransfer, validate_list
 
@@ -33,7 +30,13 @@ class PublishOptions:
         Export the plot and copy specified files to the destiantion folder.
     """
 
-    def __init__(self, figs_and_ids, src_datapaths, dst_path, **kwargs):
+    def __init__(
+        self,
+        figs_and_ids: PlotIDTransfer,
+        src_datapaths: str | list[str],
+        dst_path: str,
+        **kwargs: Any,
+    ) -> None:
 
         if not isinstance(figs_and_ids, PlotIDTransfer):
             raise RuntimeError("figs_and_ids is not an instance of PlotIDTransfer.")
@@ -45,11 +48,11 @@ class PublishOptions:
         self.dst_path_head, self.dst_dirname = os.path.split(self.dst_path)
         self.plot_names = kwargs.get("plot_names", self.figure_ids)
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Representation if an object of this class is printed."""
         return str(self.__class__) + ": " + str(self.__dict__)
 
-    def validate_input(self):
+    def validate_input(self) -> None:
         """
         Validate if input for PublishOptions is correct type.
 
@@ -74,9 +77,8 @@ class PublishOptions:
 
         if not os.path.isfile(sys.argv[0]):
             raise FileNotFoundError(
-                "Cannot copy original python script. "
-                "Running publish from a shell is not "
-                "possible."
+                "Cannot copy original python script. Running publish from a shell is "
+                "not possible."
             )
 
         # Check if self.src_datapaths are strings and existing files.
@@ -93,7 +95,7 @@ class PublishOptions:
         if not isinstance(self.data_storage, str):
             raise TypeError("The specified data_storage method is not a string.")
 
-    def export(self):
+    def export(self) -> None:
         """
         Export the plot and copy specified files to the destination folder.
 
@@ -173,7 +175,7 @@ class PublishOptions:
             f"\nwere copied to {self.dst_path}."
         )
 
-    def centralized_data_storage(self):
+    def centralized_data_storage(self) -> None:
         """
         [not implemented yet].
 
@@ -186,15 +188,15 @@ class PublishOptions:
         """
         # Does nothing, not implemented yet
 
-    def individual_data_storage(self, destination, pic_path):
+    def individual_data_storage(self, destination: str, pic_path: str) -> None:
         """
         Store all the data in an individual directory.
 
         Parameters
         ----------
-        destination : str
+        destination :
             Directory where the data should be stored.
-        pic_paths : list
+        pic_path :
             Paths to the picture file that will be stored in destination.
 
         Returns
@@ -238,19 +240,33 @@ class PublishOptions:
             )
 
 
-def publish(figs_and_ids, src_datapath, dst_path, **kwargs):
+kwargs_types_publish = TypedDict(
+    "kwargs_types_publish",
+    {
+        "data_storage": str,
+        "plot_names": str | list[str],
+    },
+)
+
+
+def publish(
+    figs_and_ids: PlotIDTransfer,
+    src_datapath: str | list[str],
+    dst_path: str,
+    **kwargs: kwargs_types_publish,
+) -> None:
     """
     Save plot, data and measuring script.
 
     Parameters
     ----------
-    figs_and_ids : PlotIDTransfer object
+    figs_and_ids :
         Contains figures tagged by tagplot() and their corresponding IDs.
-    src_datapath : str or list of str
+    src_datapath :
         Path to data that should be published.
-    dst_path : str
+    dst_path :
         Path to the destination directory.
-    **kwargs : dict, optional
+    **kwargs :
         Extra arguments for additional publish options.
 
     Other Parameters
