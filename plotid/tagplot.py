@@ -51,6 +51,11 @@ def tagplot(figs, engine, **kwargs):
     qrcode : bool, optional
          Experimental support to encode the ID in a QR code on the exported plot.
          Default: False.
+    qr_position : tuple, optional
+        Position of the bottom right corner of the QR Code on the plot in relative
+        (x, y) coordinates. Default: (1, 0).
+    qr_size: int or float, optional
+        Size of the QR code in arbitrary units. Default: 100.
      id_on_plot: bool, optional
          Print ID on the plot. Default: True.
 

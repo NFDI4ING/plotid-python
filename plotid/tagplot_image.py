@@ -45,12 +45,12 @@ def tagplot_image(plotid_object):
     fontsize = 12
     font = ImageFont.load_default()
 
-    if plotid_object.font:
-        try:
-            # Absolute path to font file (.ttf or .otf) has to be given
-            font = ImageFont.truetype(plotid_object.font, fontsize)
-        except OSError:
-            warnings.warn("Font was not found.\nplotID continues with fallback font.")
+    # if plotid_object.font:
+    #     try:
+    #         # Absolute path to font file (.ttf or .otf) has to be given
+    #         font = ImageFont.truetype(plotid_object.font, fontsize)
+    #     except OSError:
+    #         warnings.warn("Font was not found.\nplotID continues with fallback font.")
 
     for i, img in enumerate(plotid_object.figs):
         img_id = plotid_object.prefix + create_id(plotid_object.id_method)
@@ -73,8 +73,18 @@ def tagplot_image(plotid_object):
 
         if plotid_object.qrcode:
             qrcode = create_qrcode(img_id)
-            qrcode.thumbnail((100, 100), Image.ANTIALIAS)
-            img.paste(qrcode, box=(img.width - 100, img.height - 100))
+            qrcode.thumbnail(
+                (plotid_object.qr_size, plotid_object.qr_size), Image.ANTIALIAS
+            )
+            img.paste(
+                qrcode,
+                box=(
+                    img.width * plotid_object.position[0],
+                    img.height * (1 - plotid_object.position[1])
+                    # img.width * plotid_object.qr_position[0] - plotid_object.qr_size,
+                    # img.height * (1 - plotid_object.qr_position[1]),
+                ),
+            )
         plotid_object.figs[i] = img
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)

@@ -63,8 +63,16 @@ def tagplot_matplotlib(plotid_object):
 
         if plotid_object.qrcode:
             qrcode = create_qrcode(fig_id)
-            qrcode.thumbnail((100, 100), Image.ANTIALIAS)
-            fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap="bone")
+            qrcode.thumbnail(
+                (plotid_object.qr_size, plotid_object.qr_size), Image.ANTIALIAS
+            )
+            # fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap="bone")
+            fig.figimage(
+                qrcode,
+                fig.bbox.xmax * plotid_object.qr_position[0] - plotid_object.qr_size,
+                fig.bbox.ymax * plotid_object.qr_position[1],
+                cmap="bone",
+            )
             fig.tight_layout()
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)

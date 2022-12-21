@@ -41,6 +41,11 @@ class PlotOptions:
     qrcode : bool, optional
         Experimental support to encode the ID in a QR code on the exported plot.
         Default: False.
+    qr_position : tuple, optional
+        Position of the bottom right corner of the QR Code on the plot in relative
+        (x, y) coordinates. Default: (1, 0).
+    qr_size: int or float, optional
+        Size of the QR code in arbitrary units. Default: 100.
     id_on_plot: bool, optional
         Print ID on the plot. Default: True.
     """
@@ -54,6 +59,8 @@ class PlotOptions:
         self.prefix = kwargs.get("prefix", "")
         self.id_method = kwargs.get("id_method", "time")
         self.qrcode = kwargs.get("qrcode", False)
+        self.qr_position = kwargs.get("qr_position", (1, 0))
+        self.qr_size = kwargs.get("qr_size", 100)
         self.id_on_plot = kwargs.get("id_on_plot", True)
 
     def __str__(self):
