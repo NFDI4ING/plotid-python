@@ -30,8 +30,7 @@ FIGS_AND_IDS = tagplot(
     prefix=PROJECT_ID,
     id_method="time",
     location="west",
-    qr_size=70,
-    qr_position=(0.5, 0.5),
+    qrcode=True,
 )
 # Required arguments: tagplot(images as list, desired plot engine)
 

@@ -79,10 +79,13 @@ def tagplot_image(plotid_object):
             img.paste(
                 qrcode,
                 box=(
-                    img.width * plotid_object.position[0],
-                    img.height * (1 - plotid_object.position[1])
-                    # img.width * plotid_object.qr_position[0] - plotid_object.qr_size,
-                    # img.height * (1 - plotid_object.qr_position[1]),
+                    int(
+                        img.width * plotid_object.qr_position[0] - plotid_object.qr_size
+                    ),
+                    int(
+                        img.height * (1 - plotid_object.qr_position[1])
+                        - plotid_object.qr_size
+                    ),
                 ),
             )
         plotid_object.figs[i] = img

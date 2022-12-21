@@ -46,8 +46,6 @@ FIGS_AND_IDS = tagplot(
     id_method="random",
     prefix=PROJECT_ID,
     qrcode=True,
-    # qr_position=(0.5, 0.5),
-    qr_size=50.5,
 )
 # Required arguments: tagplot(images as list, desired plot engine)
 
