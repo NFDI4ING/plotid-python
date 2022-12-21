@@ -48,6 +48,11 @@ class PlotOptions:
         Size of the QR code in arbitrary units. Default: 100.
     id_on_plot: bool, optional
         Print ID on the plot. Default: True.
+    font: str, optional
+        Font that will be used to print the ID. An absolute path to an .otf or a .ttf
+        file has to be given.
+    fontsize: int, optional
+        Fontsize for the displayed ID. Default: 12.
     """
 
     def __init__(self, figs, rotation, position, **kwargs):
@@ -62,6 +67,8 @@ class PlotOptions:
         self.qr_position = kwargs.get("qr_position", (1, 0))
         self.qr_size = kwargs.get("qr_size", 100)
         self.id_on_plot = kwargs.get("id_on_plot", True)
+        self.font = kwargs.get("font", False)
+        self.fontsize = kwargs.get("fontsize", 12)
 
     def __str__(self):
         """Representation if an object of this class is printed."""

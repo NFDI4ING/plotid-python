@@ -39,7 +39,6 @@ def tagplot_matplotlib(plotid_object):
         if not isinstance(figure, matplotlib.figure.Figure):
             raise TypeError("Figure is not a valid matplotlib-figure.")
 
-    fontsize = 12
     color = "grey"
 
     # Loop to create and position the IDs
@@ -57,7 +56,8 @@ def tagplot_matplotlib(plotid_object):
                 ha="left",
                 wrap=True,
                 rotation=plotid_object.rotation,
-                fontsize=fontsize,
+                fontsize=plotid_object.fontsize,
+                # TODO: font=plotid_object.font,
                 color=color,
             )
 
@@ -66,7 +66,6 @@ def tagplot_matplotlib(plotid_object):
             qrcode.thumbnail(
                 (plotid_object.qr_size, plotid_object.qr_size), Image.ANTIALIAS
             )
-            # fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap="bone")
             fig.figimage(
                 qrcode,
                 fig.bbox.xmax * plotid_object.qr_position[0] - plotid_object.qr_size,

@@ -42,15 +42,14 @@ def tagplot_image(plotid_object):
             # Check if figs is a valid file is done by pillow internally
 
     color = (128, 128, 128)  # grey
-    fontsize = 12
     font = ImageFont.load_default()
 
-    # if plotid_object.font:
-    #     try:
-    #         # Absolute path to font file (.ttf or .otf) has to be given
-    #         font = ImageFont.truetype(plotid_object.font, fontsize)
-    #     except OSError:
-    #         warnings.warn("Font was not found.\nplotID continues with fallback font.")
+    if plotid_object.font:
+        try:
+            # Absolute path to font file (.ttf or .otf) has to be given
+            font = ImageFont.truetype(plotid_object.font, plotid_object.fontsize)
+        except OSError:
+            warnings.warn("Font was not found.\nplotID continues with fallback font.")
 
     for i, img in enumerate(plotid_object.figs):
         img_id = plotid_object.prefix + create_id(plotid_object.id_method)
