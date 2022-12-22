@@ -43,11 +43,12 @@ class TestTagplotImage(unittest.TestCase):
             IMGS_AS_LIST,
             ROTATION,
             POSITION,
+            figure_ids=["test123456", "654321tset"],
             prefix=PROJECT_ID,
             id_method=METHOD,
             qrcode=True,
             fontsize=10,
-            font="fonts/xolonium-fonts-4.1/ttf/Xolonium-Bold.ttf",
+            font="tests/fonts/xolonium-fonts-4.1/ttf/Xolonium-Bold.ttf",
             fontcolor=(0, 1, 0),
         )
         options.validate_input()

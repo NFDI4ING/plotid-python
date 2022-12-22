@@ -33,6 +33,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
             FIGS_AS_LIST,
             ROTATION,
             POSITION,
+            figure_ids=["test123456", "654321tset"],
             prefix=PROJECT_ID,
             id_method=METHOD,
             qrcode=True,
