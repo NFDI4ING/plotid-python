@@ -53,6 +53,9 @@ class PlotOptions:
         file has to be given.
     fontsize: int, optional
         Fontsize for the displayed ID. Default: 12.
+    fontcolor: tuple, optional
+        Fontcolor for the ID. Must be given as tuple containing three rgb values with
+        each value between [0, 1]. Default: (0, 0, 0).
     """
 
     def __init__(self, figs, rotation, position, **kwargs):
@@ -71,6 +74,7 @@ class PlotOptions:
         if self.font:
             self.font = os.path.abspath(self.font)
         self.fontsize = kwargs.get("fontsize", 12)
+        self.fontcolor = kwargs.get("fontcolor", (0, 0, 0))
 
     def __str__(self):
         """Representation if an object of this class is printed."""

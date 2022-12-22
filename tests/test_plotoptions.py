@@ -46,13 +46,13 @@ class TestTagplot(unittest.TestCase):
             id_method="random",
             id_on_plot=False,
         )
-        print(str(plot_obj))
         self.assertEqual(
             str(plot_obj),
             "<class 'plotid.plotoptions.PlotOptions'>: {'figs': 'FIG', 'figure_ids': "
             "[], 'rotation': 270, 'position': (100, 200), 'prefix': 'xyz', 'id_method':"
             " 'random', 'qrcode': False, 'qr_position': (1, 0), 'qr_size': 100, "
-            "'id_on_plot': False, 'font': False, 'fontsize': 12}",
+            "'id_on_plot': False, 'font': False, 'fontsize': 12, 'fontcolor': "
+            "(0, 0, 0)}",
         )
 
     def test_str_plotidtransfer(self):

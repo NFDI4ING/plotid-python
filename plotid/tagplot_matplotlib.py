@@ -39,8 +39,6 @@ def tagplot_matplotlib(plotid_object):
         if not isinstance(figure, matplotlib.figure.Figure):
             raise TypeError("Figure is not a valid matplotlib-figure.")
 
-    color = "grey"
-
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
         fig_id = create_id(plotid_object.id_method)
@@ -63,7 +61,7 @@ def tagplot_matplotlib(plotid_object):
                 wrap=True,
                 rotation=plotid_object.rotation,
                 fontsize=plotid_object.fontsize,
-                color=color,
+                color=plotid_object.fontcolor,
                 font=font,
             )
 

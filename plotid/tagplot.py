@@ -63,6 +63,9 @@ def tagplot(figs, engine, **kwargs):
         file has to be given.
     fontsize: int, optional
         Fontsize for the displayed ID. Default: 12.
+    fontcolor: tuple, optional
+        Fontcolor for the ID. Must be given as tuple containing three rgb values with
+        each value between [0, 1]. Default: (0, 0, 0).
 
     Raises
     ------

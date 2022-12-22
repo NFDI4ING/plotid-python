@@ -41,7 +41,7 @@ def tagplot_image(plotid_object):
             raise TypeError("File does not exist.")
             # Check if figs is a valid file is done by pillow internally
 
-    color = (128, 128, 128)  # grey
+    color = tuple(rgb_value * 255 for rgb_value in plotid_object.fontcolor)
     font = ImageFont.load_default()
 
     if plotid_object.font:

@@ -38,6 +38,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
             qrcode=True,
             fontsize=10,
             font="tests/fonts/xolonium-fonts-4.1/otf/Xolonium-Regular.otf",
+            fontcolor=(0, 0, 1),
         )
         options.validate_input()
         figs_and_ids = tagplot_matplotlib(options)

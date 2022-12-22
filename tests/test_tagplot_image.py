@@ -48,6 +48,7 @@ class TestTagplotImage(unittest.TestCase):
             qrcode=True,
             fontsize=10,
             font="fonts/xolonium-fonts-4.1/ttf/Xolonium-Bold.ttf",
+            fontcolor=(0, 1, 0),
         )
         options.validate_input()
         figs_and_ids = tagplot_image(options)
