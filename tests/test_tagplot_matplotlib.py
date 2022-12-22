@@ -4,7 +4,6 @@
 Unittests for tagplot_matplotlib
 """
 
-import os
 import unittest
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure

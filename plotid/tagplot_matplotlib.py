@@ -5,10 +5,9 @@ Tag your matplotlib plot with an ID.
 Functions:
     tagplot_matplotlib(PlotOptions instance) -> PlotIDTransfer instance
 """
-import os
+
 import matplotlib
 import matplotlib.pyplot as plt
-from pathlib import Path
 from PIL import Image
 from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
