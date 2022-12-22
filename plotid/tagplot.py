@@ -5,9 +5,6 @@ Tag your plot with an ID.
 
 For publishing the tagged plot along your research data have a look at the
 module publish.
-
-Functions:
-    tagplot(figure object, string) -> list
 """
 
 import warnings
@@ -23,7 +20,6 @@ from plotid.tagplot_image import tagplot_image
 def tagplot(
     figs: plt.Figure | Image | list[plt.Figure | Image],
     engine: Literal["matplotlib", "image"],
-    location: str = "east",
     **kwargs: Any,
 ) -> PlotIDTransfer:
     """
