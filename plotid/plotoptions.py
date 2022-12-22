@@ -85,6 +85,9 @@ class PlotOptions:
         self.position = position
         self.prefix = kwargs.get("prefix", "")
         self.id_method = kwargs.get("id_method", "time")
+        # Overwrite id_method if figure_ids were defined by the user
+        if self.figure_ids:
+            self.id_method = "custom"
         self.qrcode = kwargs.get("qrcode", False)
         self.qr_position = kwargs.get("qr_position", (1, 0))
         self.qr_size = kwargs.get("qr_size", 100)

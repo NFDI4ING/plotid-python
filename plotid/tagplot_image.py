@@ -51,9 +51,15 @@ def tagplot_image(plotid_object: PlotOptions) -> PlotIDTransfer:
         except OSError:
             warnings.warn("Font was not found.\nplotID continues with fallback font.")
 
-    for i, img in enumerate(plotid_object.figs):
-        img_id = plotid_object.prefix + create_id(plotid_object.id_method)
-        plotid_object.figure_ids.append(img_id)
+    for j, img in enumerate(plotid_object.figs):
+        if plotid_object.id_method == "custom":
+            # If IDs were given by the user, use them
+            img_id: str = str(plotid_object.figure_ids[j])
+        else:
+            # Create ID with given method
+            img_id = plotid_object.prefix + create_id(plotid_object.id_method)
+            plotid_object.figure_ids.append(img_id)
+
         img = Image.open(img)
 
         if plotid_object.id_on_plot:
@@ -87,7 +93,7 @@ def tagplot_image(plotid_object: PlotOptions) -> PlotIDTransfer:
                     ),
                 ),
             )
-        plotid_object.figs[i] = img
+        plotid_object.figs[j] = img
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)
     return figs_and_ids
