@@ -5,9 +5,10 @@ Tag your matplotlib plot with an ID.
 Functions:
     tagplot_matplotlib(PlotOptions instance) -> PlotIDTransfer instance
 """
-
+import os
 import matplotlib
 import matplotlib.pyplot as plt
+from pathlib import Path
 from PIL import Image
 from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
@@ -49,6 +50,12 @@ def tagplot_matplotlib(plotid_object):
         plt.figure(fig)
 
         if plotid_object.id_on_plot:
+            font = "DejaVu Sans"
+            if plotid_object.font:
+                # Load custom font into matplotlib
+                matplotlib.font_manager.fontManager.addfont(plotid_object.font)
+                font = matplotlib.font_manager.FontProperties(fname=plotid_object.font)
+
             plt.figtext(
                 x=plotid_object.position[0],
                 y=plotid_object.position[1],
@@ -57,8 +64,8 @@ def tagplot_matplotlib(plotid_object):
                 wrap=True,
                 rotation=plotid_object.rotation,
                 fontsize=plotid_object.fontsize,
-                # TODO: font=plotid_object.font,
                 color=color,
+                font=font,
             )
 
         if plotid_object.qrcode:
