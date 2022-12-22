@@ -21,11 +21,11 @@ class TestSavePlot(unittest.TestCase):
     Class for all unittests of the save_plot module.
     """
 
-    def setUp(self):
+    def setUp(self) -> None:
         plt.savefig(IMG1)
         plt.savefig(IMG2)
 
-    def test_save_plot_matplotlib(self):
+    def test_save_plot_matplotlib(self) -> None:
         """
         Test if save_plot succeeds with valid arguments
         using the matplotlib engine.
@@ -34,7 +34,7 @@ class TestSavePlot(unittest.TestCase):
         self.assertIsInstance(plot_paths, list)
         os.remove(PLOT_NAME + ".tmp.jpg")
 
-    def test_save_plot_image_png(self):
+    def test_save_plot_image_png(self) -> None:
         """
         Test if save_plot succeeds with valid arguments using the image engine
         and a png file.
@@ -44,7 +44,7 @@ class TestSavePlot(unittest.TestCase):
         self.assertIsInstance(plot_paths, list)
         os.remove(PLOT_NAME + ".tmp.png")
 
-    def test_save_plot_image_jpg(self):
+    def test_save_plot_image_jpg(self) -> None:
         """
         Test if save_plot succeeds with valid arguments using the image engine
         and a list of jpg files.
@@ -56,7 +56,7 @@ class TestSavePlot(unittest.TestCase):
         os.remove(PLOT_NAME + "1.tmp.jpg")
         os.remove(PLOT_NAME + "2.tmp.jpg")
 
-    def test_more_figs_than_names(self):
+    def test_more_figs_than_names(self) -> None:
         """
         Test if a warning is raised if more figures than plot names are given.
         Additionally, check if files are named correctly.
@@ -67,17 +67,17 @@ class TestSavePlot(unittest.TestCase):
             assert os.path.isfile(PLOT_NAME + f"{i}.tmp.png")
             os.remove(PLOT_NAME + f"{i}.tmp.png")
 
-    def test_more_names_than_figs(self):
+    def test_more_names_than_figs(self) -> None:
         """Test if  Error is raised if more names than figures are given."""
         with self.assertRaises(IndexError):
             save_plot([FIGURE, FIGURE], [PLOT_NAME, PLOT_NAME, PLOT_NAME])
 
-    def test_wrong_fig_type(self):
+    def test_wrong_fig_type(self) -> None:
         """Test if Error is raised when not a figure object is given."""
         with self.assertRaises(TypeError):
             save_plot("figure", "PLOT_NAME", extension="jpg")
 
-    def test_wrong_fig_in_list(self):
+    def test_wrong_fig_in_list(self) -> None:
         """
         Test if Error is raised when one figure is invalid in a list of
         valid figures.
@@ -86,7 +86,7 @@ class TestSavePlot(unittest.TestCase):
             save_plot([FIGURE, "figure", FIGURE], "PLOT_NAME", extension="jpg")
         os.remove("PLOT_NAME1.tmp.jpg")
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         os.remove(IMG1)
         os.remove(IMG2)
 

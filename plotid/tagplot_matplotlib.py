@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Tag your matplotlib plot with an ID.
-
-Functions:
-    tagplot_matplotlib(PlotOptions instance) -> PlotIDTransfer instance
-"""
+"""Tag your matplotlib plot with an ID."""
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -13,7 +8,7 @@ from plotid.create_id import create_id, create_qrcode
 from plotid.plotoptions import PlotOptions, PlotIDTransfer
 
 
-def tagplot_matplotlib(plotid_object):
+def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
     """
     Add IDs to figures with matplotlib.
 
@@ -22,7 +17,8 @@ def tagplot_matplotlib(plotid_object):
 
     Parameters
     ----------
-    plotid_object : instance of PlotOptions
+    plotid_object :
+        Object containing the figures and all additional options.
 
     Returns
     -------
@@ -41,7 +37,7 @@ def tagplot_matplotlib(plotid_object):
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
-        fig_id = create_id(plotid_object.id_method)
+        fig_id: str = create_id(plotid_object.id_method)
         fig_id = plotid_object.prefix + fig_id
         plotid_object.figure_ids.append(fig_id)
         plt.figure(fig)

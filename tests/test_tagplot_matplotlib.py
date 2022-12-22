@@ -27,7 +27,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
     Class for all unittests of the tagplot_matplotlib module.
     """
 
-    def test_mplfigures(self):
+    def test_mplfigures(self) -> None:
         """Test of returned objects. Check if they are matplotlib figures."""
         options = PlotOptions(
             FIGS_AS_LIST,
@@ -45,7 +45,7 @@ class TestTagplotMatplotlib(unittest.TestCase):
         self.assertIsInstance(figs_and_ids.figs[0], Figure)
         self.assertIsInstance(figs_and_ids.figs[1], Figure)
 
-    def test_single_mplfigure(self):
+    def test_single_mplfigure(self) -> None:
         """
         Test of returned objects. Check if matplotlib figures are returned,
         if a single matplot figure is given (not as a list).
@@ -55,14 +55,14 @@ class TestTagplotMatplotlib(unittest.TestCase):
         figs_and_ids = tagplot_matplotlib(options)
         self.assertIsInstance(figs_and_ids.figs[0], Figure)
 
-    def test_mplerror(self):
+    def test_mplerror(self) -> None:
         """Test if Error is raised if wrong type of figures is given."""
         options = PlotOptions(3, ROTATION, POSITION)
         options.validate_input()
         with self.assertRaises(TypeError):
             tagplot_matplotlib(options)
 
-    def test_mpl_plotoptions(self):
+    def test_mpl_plotoptions(self) -> None:
         """
         Test if Error is raised if not an instance of PlotOptions is passed.
         """

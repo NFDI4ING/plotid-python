@@ -11,12 +11,21 @@ Functions:
 """
 
 import warnings
-from plotid.plotoptions import PlotOptions
+from typing import Any, Literal
+import matplotlib.pyplot as plt
+from PIL.Image import Image
+
+from plotid.plotoptions import PlotOptions, PlotIDTransfer
 from plotid.tagplot_matplotlib import tagplot_matplotlib
 from plotid.tagplot_image import tagplot_image
 
 
-def tagplot(figs, engine, **kwargs):
+def tagplot(
+    figs: plt.Figure | Image | list[plt.Figure | Image],
+    engine: Literal["matplotlib", "image"],
+    location: str = "east",
+    **kwargs: Any,
+) -> PlotIDTransfer:
     """
     Tag your figure/plot with an ID.
 
@@ -25,9 +34,9 @@ def tagplot(figs, engine, **kwargs):
 
     Parameters
     ----------
-    figs : list
+    figs :
         Figures that should be tagged.
-    engine : str
+    engine :
         Plot engine which should be used to tag the plot.
     **kwargs : dict, optional
         Extra arguments for additional plot options.

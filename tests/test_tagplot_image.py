@@ -30,11 +30,11 @@ class TestTagplotImage(unittest.TestCase):
     Class for all unittests of the tagplot_image module.
     """
 
-    def setUp(self):
+    def setUp(self) -> None:
         plt.savefig(IMG1)
         plt.savefig(IMG2)
 
-    def test_images(self):
+    def test_images(self) -> None:
         """
         Test of returned objects. Check if they are png and jpg files,
         respectively.
@@ -55,7 +55,7 @@ class TestTagplotImage(unittest.TestCase):
         self.assertIsInstance(figs_and_ids.figs[0], PngImagePlugin.PngImageFile)
         self.assertIsInstance(figs_and_ids.figs[1], JpegImagePlugin.JpegImageFile)
 
-    def test_single_image(self):
+    def test_single_image(self) -> None:
         """
         Test of returned objects. Check if png files are returned,
         if a single matplot figure is given (not as a list).
@@ -65,7 +65,7 @@ class TestTagplotImage(unittest.TestCase):
         figs_and_ids = tagplot_image(options)
         self.assertIsInstance(figs_and_ids.figs[0], PngImagePlugin.PngImageFile)
 
-    def test_image_not_str(self):
+    def test_image_not_str(self) -> None:
         """Test if Error is raised if wrong type of image is given."""
         options = PlotOptions(
             3, ROTATION, POSITION, prefix=PROJECT_ID, id_method=METHOD
@@ -74,21 +74,21 @@ class TestTagplotImage(unittest.TestCase):
         with self.assertRaises(TypeError):
             tagplot_image(options)
 
-    def test_image_not_file(self):
+    def test_image_not_file(self) -> None:
         """Test if Error is raised if the image file does not exist."""
         options = PlotOptions("xyz", ROTATION, POSITION)
         options.validate_input()
         with self.assertRaises(TypeError):
             tagplot_image(options)
 
-    def test_image_plotoptions(self):
+    def test_image_plotoptions(self) -> None:
         """
         Test if Error is raised if not an instance of PlotOptions is passed.
         """
         with self.assertRaises(TypeError):
             tagplot_image("wrong_object")
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         os.remove(IMG1)
         os.remove(IMG2)
 
