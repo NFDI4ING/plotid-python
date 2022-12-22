@@ -4,6 +4,7 @@
 Unittests for tagplot_matplotlib
 """
 
+import os
 import unittest
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
@@ -36,6 +37,8 @@ class TestTagplotMatplotlib(unittest.TestCase):
             prefix=PROJECT_ID,
             id_method=METHOD,
             qrcode=True,
+            fontsize=10,
+            font="tests/fonts/xolonium-fonts-4.1/otf/Xolonium-Regular.otf",
         )
         options.validate_input()
         figs_and_ids = tagplot_matplotlib(options)

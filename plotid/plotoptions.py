@@ -49,7 +49,7 @@ class PlotOptions:
     id_on_plot: bool, optional
         Print ID on the plot. Default: True.
     font: str, optional
-        Font that will be used to print the ID. An absolute path to an .otf or a .ttf
+        Font that will be used to print the ID. A path to an .otf or a .ttf
         file has to be given.
     fontsize: int, optional
         Fontsize for the displayed ID. Default: 12.
@@ -68,6 +68,8 @@ class PlotOptions:
         self.qr_size = kwargs.get("qr_size", 100)
         self.id_on_plot = kwargs.get("id_on_plot", True)
         self.font = kwargs.get("font", False)
+        if self.font:
+            self.font = os.path.abspath(self.font)
         self.fontsize = kwargs.get("fontsize", 12)
 
     def __str__(self):

@@ -46,6 +46,8 @@ class TestTagplotImage(unittest.TestCase):
             prefix=PROJECT_ID,
             id_method=METHOD,
             qrcode=True,
+            fontsize=10,
+            font="fonts/xolonium-fonts-4.1/ttf/Xolonium-Bold.ttf",
         )
         options.validate_input()
         figs_and_ids = tagplot_image(options)

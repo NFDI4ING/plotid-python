@@ -31,7 +31,6 @@ FIGS_AND_IDS = tagplot(
     id_method="time",
     location="west",
     qrcode=True,
-    font="OctinSportsHv.otf",
 )
 # Required arguments: tagplot(images as list, desired plot engine)
 
