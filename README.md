@@ -56,6 +56,8 @@ The argument "plot_engine" defines which plot engine was used to create the figu
 tagplot returns a PlotIDTransfer object that contains the tagged figures and the corresponding IDs as strings.
 
 Optional parameters can be used to customize the tag process.
+- *figure_ids*: list of str, optional
+        IDs that will be printed on the plot. If empty, IDs will be generated for each plot. If this option is used, an ID for each plot has to be specified. Default: [].
 - *prefix* : str, optional
         Will be added as prefix to the ID.
 - *id_method* : str, optional

@@ -41,7 +41,8 @@ def tagplot(
     ----------------
     figure_ids: list of str, optional
         IDs that will be printed on the plot. If empty, IDs will be generated for each
-        plot. Default: [].
+        plot. If this option is used, an ID for each plot has to be specified.
+        Default: [].
     location : str, optional
         Location for ID to be displayed on the plot. Default is "east".
     rotation: float or int, optional
