@@ -103,7 +103,7 @@ def tagplot(
             position = (0.35, 0.975)
         case "east":
             rotation = 90
-            position = (0.975, 0.35)
+            position = (0.95, 0.35)
         case "south":
             rotation = 0
             position = (0.35, 0.015)
