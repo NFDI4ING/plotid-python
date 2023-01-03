@@ -58,8 +58,6 @@ def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
                 x=plotid_object.position[0],
                 y=plotid_object.position[1],
                 s=fig_id,
-                ha="left",
-                wrap=True,
                 rotation=plotid_object.rotation,
                 fontsize=plotid_object.fontsize,
                 color=plotid_object.fontcolor,
