@@ -353,7 +353,7 @@ class TestPublish(unittest.TestCase):
             "unittest\n",
             "subprocess\n",
             "platform\n",
-            "matplotlib\n",
+            "matplotlib==3.6.2\n",
             "os\n",
             "sys\n",
             "plotid\n",

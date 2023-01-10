@@ -13,7 +13,7 @@ import os
 import shutil
 import sys
 import warnings
-from importlib.metadata import version
+from importlib.metadata import version, PackageNotFoundError
 from typing import TypedDict, Any
 from plotid.save_plot import save_plot
 from plotid.plotoptions import PlotIDTransfer, validate_list
@@ -285,8 +285,11 @@ class Analyzer(ast.NodeVisitor):
         # Write every item of the set to one line.
         with open(output_file, "w", encoding="utf-8") as output:
             for item in imports_as_set:
-                module_version = version(item)
-                output.write(f"{item}=={module_version}\n")
+                try:
+                    module_version = version(item)
+                    output.write(f"{item}=={module_version}\n")
+                except PackageNotFoundError:
+                    output.write(f"{item}\n")
             output.close()
 
 
