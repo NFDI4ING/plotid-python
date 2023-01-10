@@ -9,6 +9,7 @@ import os
 import sys
 import platform
 import shutil
+from collections import Counter
 from subprocess import run, CalledProcessError
 from unittest.mock import patch
 import matplotlib.pyplot as plt
@@ -340,6 +341,33 @@ class TestPublish(unittest.TestCase):
             "'src_datapaths': 'test_src_folder'",
             str(publish_obj),
         )
+
+    def test_export_imports(self) -> None:
+        """
+        Test if imports of the calling script are correctly written to file.
+        This test only works if called from the parent directory, since the path to the
+        file to test the behaviour has to be specified correctly.
+        """
+        expected_modules = [
+            "shutil\n",
+            "unittest\n",
+            "subprocess\n",
+            "platform\n",
+            "matplotlib\n",
+            "os\n",
+            "sys\n",
+            "plotid\n",
+            "collections\n",
+        ]
+        folder = os.path.join("test_parent", "test_dst_folder")
+        os.mkdir(folder)
+        file_path = os.path.join(folder, "required_imports.txt")
+        publish_obj = PublishOptions(FIGS_AND_IDS, SRC_DIR, DST_PATH)
+        publish_obj.export_imports(os.path.join("tests", "test_publish.py"))
+        with open(file_path, "r", encoding="utf-8") as file:
+            modules = file.readlines()
+        assert Counter(modules) == Counter(expected_modules)
+        assert os.path.isfile(file_path)
 
     def tearDown(self) -> None:
         """Delete all files created in setUp."""
