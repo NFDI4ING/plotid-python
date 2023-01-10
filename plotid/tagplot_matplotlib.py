@@ -50,10 +50,15 @@ def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
         font = matplotlib.font_manager.FontProperties(fname=font)
 
     # Loop to create and position the IDs
-    for fig in plotid_object.figs:
-        fig_id: str = create_id(plotid_object.id_method)
-        fig_id = plotid_object.prefix + fig_id
-        plotid_object.figure_ids.append(fig_id)
+    for j, fig in enumerate(plotid_object.figs):
+        if plotid_object.id_method == "custom":
+            # If IDs were given by the user, use them
+            fig_id: str = str(plotid_object.figure_ids[j])
+        else:
+            # Create ID with given method
+            fig_id = create_id(plotid_object.id_method)
+            fig_id = plotid_object.prefix + fig_id
+            plotid_object.figure_ids.append(fig_id)
         plt.figure(fig)
 
         if plotid_object.id_on_plot:
