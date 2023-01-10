@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tag your matplotlib plot with an ID."""
 
+from importlib.resources import files
 import matplotlib
 import matplotlib.pyplot as plt
 from PIL import Image
@@ -35,8 +36,18 @@ def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
         if not isinstance(figure, matplotlib.figure.Figure):
             raise TypeError("Figure is not a valid matplotlib-figure.")
 
-    fontsize = "small"
-    color = "grey"
+    if plotid_object.font:
+        # Load custom font into matplotlib
+        matplotlib.font_manager.fontManager.addfont(plotid_object.font)
+        font = matplotlib.font_manager.FontProperties(fname=plotid_object.font)
+    else:
+        font = (
+            files("plotid.resources")
+            .joinpath("OpenSans")
+            .joinpath("OpenSans-Regular.ttf")
+        )
+        matplotlib.font_manager.fontManager.addfont(str(font))
+        font = matplotlib.font_manager.FontProperties(fname=font)
 
     # Loop to create and position the IDs
     for fig in plotid_object.figs:
@@ -46,6 +57,7 @@ def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
         plt.figure(fig)
 
         if plotid_object.id_on_plot:
+
             plt.figtext(
                 x=plotid_object.position[0],
                 y=plotid_object.position[1],
@@ -53,14 +65,22 @@ def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
                 ha="left",
                 wrap=True,
                 rotation=plotid_object.rotation,
-                fontsize=fontsize,
-                color=color,
+                fontsize=plotid_object.fontsize,
+                color=plotid_object.fontcolor,
+                font=font,
             )
 
         if plotid_object.qrcode:
             qrcode = create_qrcode(fig_id)
-            qrcode.thumbnail((100, 100), Image.ANTIALIAS)
-            fig.figimage(qrcode, fig.bbox.xmax - 100, 0, cmap="bone")
+            qrcode.thumbnail(
+                (plotid_object.qr_size, plotid_object.qr_size), Image.ANTIALIAS
+            )
+            fig.figimage(
+                qrcode,
+                fig.bbox.xmax * plotid_object.qr_position[0] - plotid_object.qr_size,
+                fig.bbox.ymax * plotid_object.qr_position[1],
+                cmap="bone",
+            )
             fig.tight_layout()
 
     figs_and_ids = PlotIDTransfer(plotid_object.figs, plotid_object.figure_ids)

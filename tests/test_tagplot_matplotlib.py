@@ -36,6 +36,9 @@ class TestTagplotMatplotlib(unittest.TestCase):
             prefix=PROJECT_ID,
             id_method=METHOD,
             qrcode=True,
+            fontsize=10,
+            font="plotid/resources/OpenSans/OpenSans-Bold.ttf",
+            fontcolor=(0, 0, 1),
         )
         options.validate_input()
         figs_and_ids = tagplot_matplotlib(options)

@@ -49,12 +49,27 @@ class PlotOptions:
         Will be added as prefix to the ID.
     id_method : str, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
-        as 'time', create a random ID with id_method='random'.
-        The default is 'time'.
+        as "time", create a random ID with id_method="random".
+        The default is "time".
     qrcode : bool, optional
-        Experimental status. Print qrcode on exported plot. Default: False.
+        Encode the ID in a QR code on the exported plot. Default: False.
+    qr_position : tuple, optional
+        Position of the bottom right corner of the QR Code on the plot in relative
+        (x, y) coordinates. Default: (1, 0).
+    qr_size: int or float, optional
+        Size of the QR code in arbitrary units. Default: 100.
     id_on_plot: bool, optional
         Print ID on the plot. Default: True.
+    font: str, optional
+        Font that will be used to print the ID. A path to an .otf or a .ttf
+        file has to be given. To use already installed fonts, you can search for the
+        standard path of fonts on your operating system and give then the path of the
+        desired font file to this parameter.
+    fontsize: int, optional
+        Fontsize for the displayed ID. Default: 12.
+    fontcolor: tuple, optional
+        Fontcolor for the ID. Must be given as tuple containing three rgb values with
+        each value between [0, 1]. Default: (0, 0, 0).
     """
 
     def __init__(
@@ -72,7 +87,14 @@ class PlotOptions:
         self.prefix = kwargs.get("prefix", "")
         self.id_method = kwargs.get("id_method", "time")
         self.qrcode = kwargs.get("qrcode", False)
+        self.qr_position = kwargs.get("qr_position", (1, 0))
+        self.qr_size = kwargs.get("qr_size", 100)
         self.id_on_plot = kwargs.get("id_on_plot", True)
+        self.font = kwargs.get("font", False)
+        if self.font:
+            self.font = os.path.abspath(self.font)
+        self.fontsize = kwargs.get("fontsize", 12)
+        self.fontcolor = kwargs.get("fontcolor", (0, 0, 0))
 
     def __str__(self) -> str:
         """Representation if an object of this class is printed."""

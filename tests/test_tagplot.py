@@ -36,7 +36,22 @@ class TestTagplot(unittest.TestCase):
         Test if tagplot runs successful.
         """
         tagplot(FIGS_AS_LIST, PLOT_ENGINE, prefix=PROJECT_ID, id_method=METHOD)
+        tagplot(FIGS_AS_LIST, PLOT_ENGINE, rotation=42, position=(0.3, 0.14))
         tagplot(IMGS_AS_LIST, "image", location="north")
+
+    def test_rotation(self) -> None:
+        """Test if Error is raised if rotation is not a number."""
+        with self.assertRaises(TypeError):
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, rotation="42")
+
+    def test_position(self) -> None:
+        """Test if Error is raised if position is not a tuple containing two numbers."""
+        with self.assertRaises(ValueError):
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, position=(0.3, 0.14, 5))
+        with self.assertRaises(TypeError):
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, position=0.3)
+        with self.assertRaises(TypeError):
+            tagplot(FIGS_AS_LIST, PLOT_ENGINE, position=(0.3, True))
 
     def test_prefix(self) -> None:
         """Test if Error is raised if prefix is not a string."""
