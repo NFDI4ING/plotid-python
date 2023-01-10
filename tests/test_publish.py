@@ -361,13 +361,15 @@ class TestPublish(unittest.TestCase):
         ]
         folder = os.path.join("test_parent", "test_dst_folder")
         os.mkdir(folder)
-        file_path = os.path.join(folder, "required_imports.txt")
         publish_obj = PublishOptions(FIGS_AND_IDS, SRC_DIR, DST_PATH)
-        publish_obj.export_imports(os.path.join("tests", "test_publish.py"))
+
+        publish_obj.export_imports(os.path.join("tests", "test_publish.py"), folder)
+
+        file_path = os.path.join(folder, "required_imports.txt")
+        assert os.path.isfile(file_path)
         with open(file_path, "r", encoding="utf-8") as file:
             modules = file.readlines()
         assert Counter(modules) == Counter(expected_modules)
-        assert os.path.isfile(file_path)
 
     def tearDown(self) -> None:
         """Delete all files created in setUp."""

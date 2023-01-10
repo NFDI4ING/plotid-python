@@ -150,6 +150,7 @@ class PublishOptions:
                                 )
 
                         self.individual_data_storage(dst_path_invisible, plot)
+                        self.export_imports(sys.argv[0], dst_path_invisible)
                         # If export was successful, make the directory visible
                         os.rename(dst_path_invisible, dst_path)
                     except FileExistsError as exc:
@@ -240,14 +241,14 @@ class PublishOptions:
                 os.path.join(destination, final_file_path),
             )
 
-    def export_imports(self, file: str) -> None:
+    def export_imports(self, file: str, destination: str) -> None:
         """Export all imported modules of a python script to file."""
         with open(file, "r", encoding="utf-8") as source:
             tree = ast.parse(source.read())
 
         analyzer = Analyzer()
         analyzer.visit(tree)
-        analyzer.report(self.dst_path)
+        analyzer.report(destination)
 
 
 class Analyzer(ast.NodeVisitor):
@@ -338,4 +339,3 @@ def publish(
     publish_container = PublishOptions(figs_and_ids, src_datapath, dst_path, **kwargs)
     publish_container.validate_input()
     publish_container.export()
-    publish_container.export_imports(sys.argv[0])
