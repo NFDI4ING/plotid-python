@@ -55,8 +55,7 @@ def tagplot(
         Will be added as prefix to the ID.
     id_method : str, optional
         id_method for creating the ID. Create an ID by Unix time is referenced
-        as "time", create a random ID with id_method="random".
-        The default is "time".
+        as "time", create a random ID with id_method="random". The default is "time".
     qrcode : bool, optional
          Encode the ID in a QR code on the exported plot. Default: False.
     qr_position : tuple, optional
@@ -104,7 +103,7 @@ def tagplot(
             position = (0.35, 0.975)
         case "east":
             rotation = 90
-            position = (0.975, 0.35)
+            position = (0.95, 0.35)
         case "south":
             rotation = 0
             position = (0.35, 0.015)
