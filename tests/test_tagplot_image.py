@@ -46,6 +46,9 @@ class TestTagplotImage(unittest.TestCase):
             prefix=PROJECT_ID,
             id_method=METHOD,
             qrcode=True,
+            fontsize=10,
+            font="plotid/resources/OpenSans/OpenSans-Bold.ttf",
+            fontcolor=(0, 1, 0),
         )
         options.validate_input()
         figs_and_ids = tagplot_image(options)
@@ -84,6 +87,13 @@ class TestTagplotImage(unittest.TestCase):
         """
         with self.assertRaises(TypeError):
             tagplot_image("wrong_object")
+
+    def test_font_file_not_defined(self) -> None:
+        """Test if a Warning is raised if an invalid font file was specified."""
+        options = PlotOptions(IMG1, ROTATION, POSITION, font="font")
+        options.validate_input()
+        with self.assertWarns(Warning):
+            tagplot_image(options)
 
     def tearDown(self) -> None:
         os.remove(IMG1)
