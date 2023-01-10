@@ -369,7 +369,12 @@ class TestPublish(unittest.TestCase):
         assert os.path.isfile(file_path)
         with open(file_path, "r", encoding="utf-8") as file:
             modules = file.readlines()
-        assert Counter(modules) == Counter(expected_modules)
+        print(modules, expected_modules)
+        self.assertEqual(
+            Counter(modules),
+            Counter(expected_modules),
+            msg=f"{modules}, {expected_modules}",
+        )
 
     def tearDown(self) -> None:
         """Delete all files created in setUp."""
