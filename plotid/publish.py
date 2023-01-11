@@ -259,13 +259,13 @@ class Analyzer(ast.NodeVisitor):
             "from": [],
         }
 
-    def visit_import(self, node: ast.Import) -> None:
+    def visit_Import(self, node: ast.Import) -> None:
         """Get modules that are imported with the 'import' statement."""
         for alias in node.names:
             self.stats["import"].append(alias.name)
         self.generic_visit(node)
 
-    def visit_import_from(self, node: ast.ImportFrom) -> None:
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
         """Get modules that are imported with the 'from X import Y' statement."""
         self.stats["from"].append(str(node.module))
         self.generic_visit(node)
