@@ -8,10 +8,12 @@ the plot is based on. Additionally, the script that produced the plot will be
 copied to the destination directory.
 """
 
+import ast
 import os
 import shutil
 import sys
 import warnings
+from importlib.metadata import version, PackageNotFoundError
 from typing import TypedDict, Any
 from plotid.save_plot import save_plot
 from plotid.plotoptions import PlotIDTransfer, validate_list
@@ -133,8 +135,7 @@ class PublishOptions:
                                 " – plot has already been published."
                             )
                             overwrite_dir = input(
-                                "Do you want to overwrite "
-                                "the existing folder? "
+                                "Do you want to overwrite the existing folder? "
                                 "(yes/no[default])\n"
                             )
                             if overwrite_dir in ("yes", "y", "Yes", "YES"):
@@ -149,14 +150,13 @@ class PublishOptions:
                                 )
 
                         self.individual_data_storage(dst_path_invisible, plot)
+                        self.export_imports(sys.argv[0], dst_path_invisible)
                         # If export was successful, make the directory visible
                         os.rename(dst_path_invisible, dst_path)
                     except FileExistsError as exc:
                         delete_dir = input(
-                            "There was an error while "
-                            "publishing the data. Should the "
-                            "partially copied data at "
-                            f"{dst_path_invisible} be"
+                            "There was an error while publishing the data. Should the "
+                            f"partially copied data at {dst_path_invisible} be"
                             " removed? (yes/no[default])\n"
                         )
                         if delete_dir in ("yes", "y", "Yes", "YES"):
@@ -238,6 +238,59 @@ class PublishOptions:
                 os.path.join(destination, pic_path),
                 os.path.join(destination, final_file_path),
             )
+
+    def export_imports(self, file: str, destination: str) -> None:
+        """Export all imported modules of a python script to file."""
+        with open(file, "r", encoding="utf-8") as source:
+            tree = ast.parse(source.read())
+
+        analyzer = Analyzer()
+        analyzer.visit(tree)
+        analyzer.report(destination)
+
+
+class Analyzer(ast.NodeVisitor):
+    """Visit and analyze nodes of Abstract Syntax Trees (AST)."""
+
+    def __init__(self) -> None:
+        self.stats: dict[str, list[str]] = {
+            "import": [],
+            "from_module": [],
+            "from": [],
+        }
+
+    def visit_Import(self, node: ast.Import) -> None:
+        """Get modules that are imported with the 'import' statement."""
+        for alias in node.names:
+            self.stats["import"].append(alias.name)
+        self.generic_visit(node)
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        """Get modules that are imported with the 'from X import Y' statement."""
+        self.stats["from"].append(str(node.module))
+        self.generic_visit(node)
+
+    def report(self, dst_dir: str) -> None:
+        """Create summary of imported modules."""
+        # Save the first part of import statement since it references the installed
+        # module.
+        imports_as_set = {module.split(".", 1)[0] for module in self.stats["import"]}
+
+        imports_as_set.update(
+            # Add modules imported with "from X import Y".
+            {module.split(".", 1)[0] for module in self.stats["from"]}
+        )
+
+        output_file = os.path.join(dst_dir, "required_imports.txt")
+        # Write every item of the set to one line.
+        with open(output_file, "w", encoding="utf-8") as output:
+            for item in imports_as_set:
+                try:
+                    module_version = version(item)
+                    output.write(f"{item}=={module_version}\n")
+                except PackageNotFoundError:
+                    output.write(f"{item}\n")
+            output.close()
 
 
 kwargs_types_publish = TypedDict(

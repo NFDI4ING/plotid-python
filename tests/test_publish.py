@@ -9,6 +9,8 @@ import os
 import sys
 import platform
 import shutil
+from collections import Counter
+from importlib.metadata import version
 from subprocess import run, CalledProcessError
 from unittest.mock import patch
 import matplotlib.pyplot as plt
@@ -339,6 +341,42 @@ class TestPublish(unittest.TestCase):
             "['MR05_0x63203c6f', 'MR05_0x63203c70'], "
             "'src_datapaths': 'test_src_folder'",
             str(publish_obj),
+        )
+
+    def test_export_imports(self) -> None:
+        """
+        Test if imports of the calling script are correctly written to file.
+        This test only works if called from the parent directory, since the path to the
+        file to test the behaviour has to be specified correctly.
+        """
+        mpl_version = version("matplotlib")
+        expected_modules = [
+            "shutil\n",
+            "unittest\n",
+            "subprocess\n",
+            "platform\n",
+            f"matplotlib=={mpl_version}\n",
+            "os\n",
+            "sys\n",
+            "plotid\n",
+            "collections\n",
+            "importlib\n",
+        ]
+        folder = os.path.join("test_parent", "test_dst_folder")
+        os.mkdir(folder)
+        publish_obj = PublishOptions(FIGS_AND_IDS, SRC_DIR, DST_PATH)
+
+        publish_obj.export_imports(os.path.join("tests", "test_publish.py"), folder)
+
+        file_path = os.path.join(folder, "required_imports.txt")
+        assert os.path.isfile(file_path)
+        with open(file_path, "r", encoding="utf-8") as file:
+            modules = file.readlines()
+        print(modules, expected_modules)
+        self.assertEqual(
+            Counter(modules),
+            Counter(expected_modules),
+            msg=f"{modules}, {expected_modules}",
         )
 
     def tearDown(self) -> None:

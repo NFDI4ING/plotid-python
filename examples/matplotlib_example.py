@@ -40,7 +40,12 @@ FIGS_AS_LIST = [FIG1, FIG2]
 
 # Example for how to use tagplot with matplotlib figures
 FIGS_AND_IDS = tagplot(
-    FIGS_AS_LIST, "matplotlib", location="west", id_method="random", prefix=PROJECT_ID
+    FIGS_AS_LIST,
+    "matplotlib",
+    location="west",
+    id_method="random",
+    prefix=PROJECT_ID,
+    qrcode=True,
 )
 # Required arguments: tagplot(images as list, desired plot engine)
 

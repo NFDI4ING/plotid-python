@@ -12,6 +12,7 @@ Welcome to plotID's documentation!
 
     Overview <readme_link.rst>
     Installation <installation.rst>
+    Customization <customization.rst>
     Dependencies <dependencies.rst>
     Structure and architecture <structure.rst>
     About <about.rst>
