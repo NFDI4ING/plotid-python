@@ -13,8 +13,15 @@ from collections import Counter
 from importlib.metadata import version
 from subprocess import run, CalledProcessError
 from unittest.mock import patch
+import re
 import matplotlib.pyplot as plt
-from plotid.publish import publish, PublishOptions
+from plotid.publish import (
+    publish,
+    PublishOptions,
+    find_plotid_calls,
+    find_pattern,
+    comment_lines,
+)
 from plotid.plotoptions import PlotIDTransfer
 
 
@@ -30,6 +37,9 @@ FIGS_AS_LIST = [FIG, FIG2]
 IDS_AS_LIST = ["MR05_0x63203c6f", "MR05_0x63203c70"]
 FIGS_AND_IDS = PlotIDTransfer(FIGS_AS_LIST, IDS_AS_LIST)
 PIC_NAME_LIST = [PIC_NAME, "second_picture"]
+DST_DIR = os.path.abspath(os.path.join("tests", "test_comment"))
+TEXT_FILE = "tmp_test_find_lines.txt"
+PYTHON_FILE = "tmp_test_find_calls.py"
 
 
 class TestPublish(unittest.TestCase):
@@ -43,6 +53,21 @@ class TestPublish(unittest.TestCase):
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
         for file in SRC_FILES:
             open(file, "w", encoding="utf-8").close()
+
+        os.mkdir(DST_DIR)
+        with open(TEXT_FILE, "x", encoding="utf-8") as file:
+            content = (
+                "Lorem ipsum(\ndolor\nsit() amet(,\nconsectetur) adipisici )elit, sed "
+                "eiusmod tempor\nincidunt ut\nlab\nore et dolore\nmagna aliqua."
+            )
+            file.write(content)
+        with open(PYTHON_FILE, "x", encoding="utf-8") as file:
+            content = (
+                "import sys\nfrom plotid.tagplot import tagplot\nimport plotid\n"
+                "x=123\ns='abc'\npublish(\n'Lorem ipsum',\nx+1 (\n)  )"
+                "  \ntagplot()\n \n\n\ntagplot(()) \nsys.exit()"
+            )
+            file.write(content)
 
     # Skip test if tests are run from command line.
     @unittest.skipIf(
@@ -357,8 +382,8 @@ class TestPublish(unittest.TestCase):
             "platform\n",
             f"matplotlib=={mpl_version}\n",
             "os\n",
+            "re\n",
             "sys\n",
-            "plotid\n",
             "collections\n",
             "importlib\n",
         ]
@@ -379,10 +404,49 @@ class TestPublish(unittest.TestCase):
             msg=f"{modules}, {expected_modules}",
         )
 
+    def test_find_plotid_calls(self) -> None:
+        """Test if all calls to plotID in a file are found."""
+        find_plotid_calls(PYTHON_FILE, DST_DIR)
+        copied_file = os.path.join(DST_DIR, PYTHON_FILE)
+        expected = (
+            "# This script was automatically processed by plotID to comment "
+            "all\n# function calls to plotID.\nimport sys\n# from plotid.tagplot import"
+            " tagplot\n# import plotid\nx=123\ns='abc'\n# publish(\n# 'Lorem ipsum',"
+            "\n# x+1 (\n# )  )  \n# tagplot()\n \n\n\n# tagplot(()) \nsys.exit()"
+        )
+        with open(copied_file, "r", encoding="utf-8") as file:
+            new_content = file.read()
+        self.assertEqual(new_content, expected)
+
+    def test_find_pattern(self) -> None:
+        """Test if RegEx pattern is found and correct list of lines is returned."""
+        pattern_simple = re.compile(r"incidunt")
+        pattern_bracket = re.compile(r"ipsum\(")
+        lines_simple = find_pattern(TEXT_FILE, pattern_simple)
+        self.assertEqual(lines_simple, [4])
+        lines_bracket = find_pattern(TEXT_FILE, pattern_bracket)
+        self.assertEqual(lines_bracket, [0, 1, 2, 3])
+
+    def test_comment_lines(self) -> None:
+        """Test if correct lines get commented."""
+        expected = (
+            "# This script was automatically processed by plotID to comment "
+            "all\n# function calls to plotID.\n"
+            "Lorem ipsum(\n# dolor\nsit() amet(,\n# consectetur) adipisici )elit, sed"
+            " eiusmod tempor\nincidunt ut\nlab\n# ore et dolore\nmagna aliqua."
+        )
+        comment_lines(TEXT_FILE, {1, 3, 6}, DST_DIR)
+        with open(os.path.join(DST_DIR, TEXT_FILE), "r", encoding="utf-8") as file:
+            new_content = file.read()
+        self.assertEqual(new_content, expected)
+
     def tearDown(self) -> None:
         """Delete all files created in setUp."""
         shutil.rmtree(SRC_DIR)
         shutil.rmtree(DST_PARENT_DIR)
+        shutil.rmtree(DST_DIR)
+        os.remove(TEXT_FILE)
+        os.remove(PYTHON_FILE)
         for file in SRC_FILES:
             os.remove(file)
 
