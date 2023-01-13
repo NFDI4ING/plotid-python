@@ -48,10 +48,11 @@ class TestTagplot(unittest.TestCase):
         )
         self.assertEqual(
             str(plot_obj),
-            "<class 'plotid.plotoptions.PlotOptions'>: {'figs': "
-            "'FIG', 'figure_ids': [], 'rotation': 270, 'position'"
-            ": (100, 200), 'prefix': 'xyz', 'id_method': "
-            "'random', 'qrcode': False, 'id_on_plot': False}",
+            "<class 'plotid.plotoptions.PlotOptions'>: {'figs': 'FIG', 'figure_ids': "
+            "[], 'rotation': 270, 'position': (100, 200), 'prefix': 'xyz', 'id_method':"
+            " 'random', 'qrcode': False, 'qr_position': (1, 0), 'qr_size': 100, "
+            "'id_on_plot': False, 'font': False, 'fontsize': 12, 'fontcolor': "
+            "(0, 0, 0)}",
         )
 
     def test_str_plotidtransfer(self) -> None:

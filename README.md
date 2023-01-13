@@ -56,6 +56,8 @@ The argument "plot_engine" defines which plot engine was used to create the figu
 tagplot returns a PlotIDTransfer object that contains the tagged figures and the corresponding IDs as strings.
 
 Optional parameters can be used to customize the tag process.
+- *figure_ids*: list of str, optional
+        IDs that will be printed on the plot. If empty, IDs will be generated for each plot. If this option is used, an ID for each plot has to be specified. Default: [].
 - *prefix* : str, optional
         Will be added as prefix to the ID.
 - *id_method* : str, optional
@@ -77,7 +79,7 @@ FIGS_AND_IDS = tagplot(FIGS_AS_LIST, "matplotlib", prefix="XY23_", id_method="ra
 
 
 ### publish()
-Save plot, data and measuring script. It is possible to export multiple figures at once.
+Save plot, data and measuring script. Modules that are imported in the script which calls plotID are exported to the file "required_imports.txt". These can later be installed via pip with the command `pip install -r /path/to/required_imports.txt`. It is possible to export multiple figures at once.
 `publish(figs_and_ids, src_datapath, dst_path)`  
   
 - *figs_and_ids* must be a PlotIDTransfer object. Therefore, it can be directly passed from tagplot() to publish().  
