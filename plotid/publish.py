@@ -40,7 +40,6 @@ class PublishOptions:
         dst_path: str,
         **kwargs: Any,
     ) -> None:
-
         if not isinstance(figs_and_ids, PlotIDTransfer):
             raise RuntimeError("figs_and_ids is not an instance of PlotIDTransfer.")
         self.figure = figs_and_ids.figs

@@ -78,7 +78,7 @@ class TestTagplotImage(unittest.TestCase):
         """Test if Error is raised if the image file does not exist."""
         options = PlotOptions("xyz", ROTATION, POSITION)
         options.validate_input()
-        with self.assertRaises(TypeError):
+        with self.assertRaises(FileNotFoundError):
             tagplot_image(options)
 
     def test_image_plotoptions(self) -> None:
