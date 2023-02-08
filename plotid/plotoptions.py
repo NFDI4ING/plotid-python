@@ -27,8 +27,6 @@ class PlotOptions:
     __init__
     validate_input
         Check if input is correct type.
-    validate_list
-        Check if all elements of a given list are of certain type.
 
     Attributes
     ----------
@@ -78,7 +76,6 @@ class PlotOptions:
         position: tuple[float, float],
         **kwargs: Any,
     ) -> None:
-
         self.figs = figs
         self.figure_ids = kwargs.get("figure_ids", [])
         self.rotation = rotation

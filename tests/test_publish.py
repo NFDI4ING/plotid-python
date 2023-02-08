@@ -52,7 +52,8 @@ class TestPublish(unittest.TestCase):
         os.makedirs(SRC_DIR, exist_ok=True)
         os.makedirs(DST_PARENT_DIR, exist_ok=True)
         for file in SRC_FILES:
-            open(file, "w", encoding="utf-8").close()
+            with open(file, "w", encoding="utf-8"):
+                pass
 
         os.mkdir(DST_DIR)
         with open(TEXT_FILE, "x", encoding="utf-8") as file:

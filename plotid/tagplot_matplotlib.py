@@ -62,7 +62,6 @@ def tagplot_matplotlib(plotid_object: PlotOptions) -> PlotIDTransfer:
         plt.figure(fig)
 
         if plotid_object.id_on_plot:
-
             plt.figtext(
                 x=plotid_object.position[0],
                 y=plotid_object.position[1],
