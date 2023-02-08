@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 """Tag your picture with an ID."""
-import os
 import warnings
 from importlib.resources import files
 from PIL import Image, ImageDraw, ImageFont
 from plotid.create_id import create_id, create_qrcode
-from plotid.plotoptions import PlotOptions, PlotIDTransfer
+from plotid.plotoptions import PlotOptions, PlotIDTransfer, validate_list
 
 
 def tagplot_image(plotid_object: PlotOptions) -> PlotIDTransfer:
@@ -30,12 +29,8 @@ def tagplot_image(plotid_object: PlotOptions) -> PlotIDTransfer:
         )
 
     # Check if figs is a list of files
-    for img in plotid_object.figs:
-        if not isinstance(img, str):
-            raise TypeError("Name of the image is not a string.")
-        if not os.path.isfile(img):
-            raise TypeError(f"Image '{img}' does not exist.")
-            # Check if figs is a valid file is done by pillow internally
+    plotid_object.figs = validate_list(plotid_object.figs, is_file=True)
+    # Check if figs is a valid file is done by pillow internally
 
     color = tuple(rgb_value * 255 for rgb_value in plotid_object.fontcolor)
     # font = ImageFont.load_default()
