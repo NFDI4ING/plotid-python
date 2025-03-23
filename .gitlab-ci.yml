@@ -96,15 +96,11 @@ dependency_scanning:
       - echo "No before script pls"
   stage: security
 
-license_scanning:
-  before_script:
-      - echo "No before script pls"
-  stage: security
 
 include:
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
-  - template: Security/License-Scanning.gitlab-ci.yml
+  
 
 build_and_upload:
   stage: package
